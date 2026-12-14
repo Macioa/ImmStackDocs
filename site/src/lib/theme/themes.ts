@@ -10,6 +10,28 @@
  * ```
  */
 export const THEMES = {
+  "christmas": {
+    "label": "Christmas",
+    "dark": true,
+    "bg": "#0b2418",
+    "surface": "#12361f",
+    "surface2": "#0f2d1a",
+    "sunken": "rgba(5, 20, 12, 0.55)",
+    "text": "#f6f1e7",
+    "strong": "#ffffff",
+    "muted": "rgba(246, 241, 231, 0.65)",
+    "accent": "#e63946",
+    "accent2": "#f4c542",
+    "accent3": "#2a9d5c",
+    "success": "#7bd88f",
+    "danger": "#ff6b6b",
+    "warn": "#f4c542",
+    "info": "#9fd3ff",
+    "highlight": "#f4c542",
+    "onAccent": "#ffffff",
+    "line": "rgba(244, 197, 66, 0.3)",
+    "lineStrong": "rgba(244, 197, 66, 0.6)"
+  },
   default: {
     label: "Immutable Neon",
     dark: true,
@@ -169,7 +191,7 @@ export const THEMES = {
 export type ThemeName = keyof typeof THEMES;
 
 /** The theme a page starts with, and the one mobile uses */
-export const DEFAULT_THEME: ThemeName = "default";
+export const DEFAULT_THEME: ThemeName = "christmas";
 
 const STORAGE_KEY = "imm-theme";
 
