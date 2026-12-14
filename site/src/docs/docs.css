@@ -9,7 +9,7 @@
 .doc-frame {
   width: 100%;
   height: 70vh;
-  border: 1px solid var(--imm-line, #333);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 8px;
   background: #fff;
 }
@@ -38,7 +38,7 @@
 .docs-label-text {
   position: relative;
   display: inline-block;
-  filter: drop-shadow(0 0 3px rgba(97, 218, 251, 0.55)) drop-shadow(0 0 8px rgba(255, 69, 0, 0.35));
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--imm-cyan) 55%, transparent)) drop-shadow(0 0 8px color-mix(in srgb, var(--imm-orange) 35%, transparent));
 }
 
 .docs-label-do {
@@ -68,7 +68,7 @@
 
 .docs-label:hover .docs-label-text,
 .docs-label:focus-visible .docs-label-text {
-  filter: drop-shadow(0 0 5px var(--imm-cyan)) drop-shadow(0 0 16px rgba(255, 69, 0, 0.7));
+  filter: drop-shadow(0 0 5px var(--imm-cyan)) drop-shadow(0 0 16px color-mix(in srgb, var(--imm-orange) 70%, transparent));
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -100,16 +100,16 @@
 
 @keyframes docs-label-breathe {
   50% {
-    filter: drop-shadow(0 0 5px rgba(97, 218, 251, 0.85)) drop-shadow(0 0 14px rgba(255, 69, 0, 0.55));
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--imm-cyan) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--imm-orange) 55%, transparent));
   }
 }
 
 @keyframes docs-label-do-tone {
-  50% { color: #c4f3ff; }
+  50% { color: var(--imm-cyan); }
 }
 
 @keyframes docs-label-cs-tone {
-  50% { color: #ffb08a; }
+  50% { color: var(--imm-highlight); }
 }
 
 @keyframes docs-label-glitch-a {
@@ -166,7 +166,7 @@
   /* Sits at the bottom of a short page */
   margin-top: auto;
   padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
-  border-top: 1px solid var(--imm-line);
+  border-top: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
 }
 
 .doc-index {
@@ -243,9 +243,9 @@
   width: 100%;
   height: auto;
   margin: 0 0 1rem;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: var(--imm-radius);
-  background: rgba(13, 13, 26, 0.6);
+  background: color-mix(in srgb, var(--imm-ink) 60%, transparent);
 }
 
 /* a page not written yet, listed without a link */

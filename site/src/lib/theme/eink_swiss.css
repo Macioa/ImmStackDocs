@@ -1,0 +1,40 @@
+/* E-Ink / Swiss Minimal. Generated from the theme data; switch with setTheme("eink_swiss") from @theme/themes. */
+:root[data-theme="eink_swiss"] {
+  --imm-cyan: #111111;
+  --imm-purple: #6b6b6b;
+  --imm-orange: #e10600;
+  --imm-ink: #f7f7f2;
+  --imm-navy: #f7f7f2;
+  --imm-navy-2: #f7f7f2;
+  --imm-text: #111111;
+  --imm-text-strong: #000000;
+  --imm-muted: #6b6b6b;
+  --imm-danger: #e10600;
+  --imm-success: #111111;
+  --imm-warn: #e10600;
+  --imm-info: #111111;
+  --imm-highlight: #e10600;
+  --imm-on-accent: #f7f7f2;
+  --imm-line: #111111;
+  --imm-line-strong: #111111;
+  --imm-surface-sunken: #efefe8;
+  --imm-page-bg: #f7f7f2;
+  --imm-glow-sm: none;
+  --imm-glow: none;
+  --imm-glow-hot: none;
+  --imm-blur: none;
+  --imm-radius-sm: 0px;
+  --imm-radius: 0px;
+  --imm-radius-lg: 0px;
+  --imm-border-width: 1px;
+  --imm-border-style: solid;
+  --imm-line-width: 1px;
+  --imm-font-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --imm-font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --imm-rive-filter: grayscale(1) contrast(1.6);
+  --imm-color-scheme: light;
+  --imm-brand: linear-gradient(#111, #111);
+  --imm-accent: linear-gradient(#111, #111);
+  --imm-accent-hot: linear-gradient(#e10600, #e10600);
+  --imm-surface: linear-gradient(#f7f7f2, #f7f7f2);
+}

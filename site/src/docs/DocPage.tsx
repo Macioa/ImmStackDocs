@@ -15,6 +15,7 @@ import reactLogo from "../assets/react.svg";
 import immutablelogo from "../assets/logo3.webp";
 import "@components/styles.css";
 import "../App.css";
+import { ThemeSelect } from "@components/ThemeSelect";
 import { DocsMenu } from "./DocsMenu";
 import { DocFooter } from "./DocFooter";
 import { DOC_CONTENT } from "./pages";
@@ -48,6 +49,9 @@ const PageBody = ({ page }: { page?: PageData }) => {
 export const DocPage = ({ page }: { page?: PageData }) => (
   <>
     <DocsMenu root={ROOT} page={page} />
+    <div className="user-menu">
+      <ThemeSelect />
+    </div>
     <header className="hero doc-hero">
       <a href={ROOT} className="banner" aria-label="Immutable Stack home">
         <span className="logo-overlay-container">

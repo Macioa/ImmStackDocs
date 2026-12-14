@@ -12,12 +12,16 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/cinzel/latin-700.css";
+import "@theme/index.css";
+import { initTheme } from "@theme/themes";
 import "@components/styles.css";
 import "../index.css";
 import { Deck } from "../deck/Deck";
 import { usePointerVars } from "../pitches/shared";
 import { EvolutionOptions } from "./EvolutionOptions";
 import { FoundationOptions } from "./FoundationOptions";
+
+initTheme();
 
 const root = document.getElementById("root")!,
   pitch = root.dataset.pitch;

@@ -9,19 +9,19 @@
  * ```
  */
 
-const CYAN = "#61dafb",
-  ORANGE = "#ff4500",
-  PURPLE = "#b300ff",
-  MUTED = "rgba(230,251,255,.6)",
-  DIM = "rgba(230,251,255,.4)",
-  RED = "#ff5c7a";
+const CYAN = "var(--imm-cyan)",
+  ORANGE = "var(--imm-orange)",
+  PURPLE = "var(--imm-purple)",
+  MUTED = "color-mix(in srgb, var(--imm-text-strong) 60%, transparent)",
+  DIM = "color-mix(in srgb, var(--imm-text-strong) 40%, transparent)",
+  RED = "var(--imm-danger)";
 
 const Defs = ({ id }: { id: string }) => (
   <defs>
-    <marker id={`${id}-hc`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5 0 9z" fill="#61dafb"/></marker>
-    <marker id={`${id}-ho`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="#ff4500"/></marker>
-    <marker id={`${id}-hp`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="#b300ff"/></marker>
-    <marker id={`${id}-hm`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="rgba(230,251,255,.6)"/></marker>
+    <marker id={`${id}-hc`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-cyan)" }}/></marker>
+    <marker id={`${id}-ho`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-orange)" }}/></marker>
+    <marker id={`${id}-hp`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-purple)" }}/></marker>
+    <marker id={`${id}-hm`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "color-mix(in srgb, var(--imm-text-strong) 60%, transparent)" }}/></marker>
   </defs>
 );
 
@@ -49,7 +49,7 @@ const KeyFlow = () => (
     <path d="M262 110H331" className="join" markerEnd="url(#kf-hm)"/>
     <text x="297" y="102" textAnchor="middle" className="lbl">blank</text>
     <path d="M567 110H588" className="join"/>
-    <path d="M602 100L614 110 602 120 590 110z" fill="#121a33" stroke={ORANGE} strokeWidth="1.4"/>
+    <path d="M602 100L614 110 602 120 590 110z" style={{ fill: "var(--imm-navy-2)" }} stroke={ORANGE} strokeWidth="1.4"/>
     <path d="M616 110H636" className="join" markerEnd="url(#kf-hm)"/>
     <text x="602" y="90" textAnchor="middle" className="lbl">blank, not prod</text>
     <text x="602" y="172" textAnchor="middle" className="lbl" style={{ fill: ORANGE }}>prod: stops here</text>
@@ -199,7 +199,7 @@ const GrantTables = () => {
         <g key={w}>
           <rect x={20 + i * 290} y="290" width="270" height="64" rx="10" className="box" style={{ stroke: col }}/>
           <text x={155 + i * 290} y="315" textAnchor="middle" className="lbl">{w}</text>
-          <text x={155 + i * 290} y="337" textAnchor="middle" className="t" style={{ fill: col === ORANGE ? ORANGE : "#d27bff" }}>{r}</text>
+          <text x={155 + i * 290} y="337" textAnchor="middle" className="t" style={{ fill: col === ORANGE ? ORANGE : "var(--imm-purple)" }}>{r}</text>
         </g>
       ))}
       <text x="30" y="384" className="lbl">Alice → controller. Auditor → 403. Signed out → 401.</text>
@@ -222,11 +222,11 @@ const TokenStates = () => (
     <text x="515" y="146" textAnchor="middle" className="t">Consumed · grace</text>
     <text x="515" y="164" textAnchor="middle" className="lbl">first 30 s</text>
 
-    <rect x="700" y="115" width="170" height="70" rx="35" className="box" style={{ stroke: "rgba(230,251,255,.45)" }}/>
+    <rect x="700" y="115" width="170" height="70" rx="35" className="box" style={{ stroke: "color-mix(in srgb, var(--imm-text-strong) 45%, transparent)" }}/>
     <text x="785" y="146" textAnchor="middle" className="t">Consumed</text>
     <text x="785" y="164" textAnchor="middle" className="lbl">must never return</text>
 
-    <rect x="660" y="290" width="210" height="76" rx="12" className="box" style={{ stroke: RED, fill: "rgba(255,92,122,.12)" }}/>
+    <rect x="660" y="290" width="210" height="76" rx="12" className="box" style={{ stroke: RED, fill: "color-mix(in srgb, var(--imm-danger) 12%, transparent)" }}/>
     <text x="765" y="320" textAnchor="middle" className="t" style={{ fill: RED }}>Family revoked</text>
     <text x="765" y="340" textAnchor="middle" className="lbl">cookies max_age 0</text>
     <text x="765" y="355" textAnchor="middle" className="lbl">signed out on every device</text>

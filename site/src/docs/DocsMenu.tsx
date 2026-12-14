@@ -18,6 +18,7 @@ import { useEffect, useState } from "react";
 import { Avatar, ConfigProvider, Drawer, Menu } from "antd";
 import { BookOutlined } from "@ant-design/icons";
 import { authTheme } from "@components/auth/AuthModal";
+import { useThemeName } from "@components/ThemeSelect";
 import { DOC_SECTIONS, docUrl, isPending, MODULE_DOCS, MODULE_GROUPS, type OutlineSection } from "./sections";
 import { useDocLists, type ListEntry, type PageData } from "./doc_loader";
 import "./docs.css";
@@ -103,7 +104,8 @@ const openKeysOf = (page?: PageData) => {
 };
 
 export const DocsMenu = ({ root, page }: { root: string; page?: PageData }) => {
-  const [open, setOpen] = useState(openOnLoad),
+  const themeName = useThemeName(),
+    [open, setOpen] = useState(openOnLoad),
     { lists, load } = useDocLists(root),
     initialOpen = openKeysOf(page),
     loadOpened = (keys: string[]) =>
@@ -114,7 +116,7 @@ export const DocsMenu = ({ root, page }: { root: string; page?: PageData }) => {
 
   return (
     <div className="docs-menu">
-      <ConfigProvider theme={authTheme}>
+      <ConfigProvider theme={authTheme(themeName)}>
         <button
           type="button"
           className="user-menu-trigger"

@@ -2,7 +2,7 @@
    and coffered ceiling travelling with the columns. --p: -1 .. 0 (centred) .. 1; --mx / --my: pointer. */
 
 .deck-slide.fo2-d {
-  --flutes: repeating-linear-gradient(90deg, #c9d0e8 0 7px, #9ea7c4 7px 9px);
+  --flutes: repeating-linear-gradient(90deg, var(--imm-text) 0 7px, var(--imm-muted) 7px 9px);
 }
 
 .deck-slide.fo2-d {
@@ -34,8 +34,8 @@
   bottom: 4%;
   width: 7vw;
   background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.45)), var(--flutes);
-  border-top: 18px solid #dfe4f4;
-  border-bottom: 18px solid #dfe4f4;
+  border-top: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
 }
 
 .fo2-pair i:first-child {
@@ -66,9 +66,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 34% 30% at 50% 50%, rgba(13, 13, 26, 0.95), transparent 100%),
-    linear-gradient(rgba(13, 13, 26, 0.6), transparent 22%, transparent 78%, rgba(13, 13, 26, 0.6)),
-    linear-gradient(90deg, rgba(13, 13, 26, 0.6), transparent 18%, transparent 82%, rgba(13, 13, 26, 0.6));
+    radial-gradient(ellipse 34% 30% at 50% 50%, color-mix(in srgb, var(--imm-ink) 95%, transparent), transparent 100%),
+    linear-gradient(color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 22%, transparent 78%, color-mix(in srgb, var(--imm-ink) 60%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--imm-ink) 60%, transparent));
   pointer-events: none;
 }
 
@@ -82,7 +82,7 @@
       21% 0 / 8.2% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
       79% 0 / 8.2% auto repeat-y,
-    conic-gradient(#3a4166 25%, #262c47 0 50%, #3a4166 0 75%, #262c47 0) 0 0 / 320px 320px;
+    conic-gradient(var(--imm-line-strong) 25%, var(--imm-line-strong) 0 50%, var(--imm-line-strong) 0 75%, var(--imm-line-strong) 0) 0 0 / 320px 320px;
 }
 
 /* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
@@ -95,8 +95,8 @@
       21% 0 / 8.2% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
       79% 0 / 8.2% auto repeat-y,
-    radial-gradient(circle, rgba(97, 218, 251, 0.25) 0 10px, transparent 11px) 0 0 / 400px 400px,
-    linear-gradient(135deg, #1a1f36 0 30%, #2d3352 30% 70%, #1a1f36 70%) 0 0 / 400px 400px;
+    radial-gradient(circle, color-mix(in srgb, var(--imm-cyan) 25%, transparent) 0 10px, transparent 11px) 0 0 / 400px 400px,
+    linear-gradient(135deg, var(--imm-navy-2) 0 30%, var(--imm-line-strong) 30% 70%, var(--imm-navy-2) 70%) 0 0 / 400px 400px;
 }
 
 .fo2-d-copy {
@@ -106,7 +106,7 @@
   width: min(700px, 72vw);
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--imm-radius-lg);
-  background: rgba(13, 13, 26, 0.86);
+  background: color-mix(in srgb, var(--imm-ink) 86%, transparent);
   box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
   text-align: left;
 }

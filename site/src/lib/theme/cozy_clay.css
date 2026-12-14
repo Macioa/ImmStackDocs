@@ -1,0 +1,37 @@
+/* Cozy Pastel / Soft Clay. Generated from the theme data; switch with setTheme("cozy_clay") from @theme/themes. */
+:root[data-theme="cozy_clay"] {
+  --imm-cyan: #f4a6a0;
+  --imm-purple: #a9d8c4;
+  --imm-orange: #c7b8ea;
+  --imm-ink: #f6efe9;
+  --imm-navy: #fbf6f1;
+  --imm-navy-2: #f8f0e8;
+  --imm-text: #5b4a42;
+  --imm-text-strong: #3d2f29;
+  --imm-muted: #9b8a80;
+  --imm-danger: #e58c8a;
+  --imm-success: #7cc4a4;
+  --imm-warn: #e8b86b;
+  --imm-info: #9ec5e8;
+  --imm-highlight: #c0785a;
+  --imm-on-accent: #3d2f29;
+  --imm-line: rgba(176, 150, 130, 0.25);
+  --imm-line-strong: rgba(176, 150, 130, 0.45);
+  --imm-surface-sunken: #f1e6dc;
+  --imm-page-bg: #f6efe9;
+  --imm-glow-sm: 4px 4px 10px rgba(176, 150, 130, 0.3), -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --imm-glow: 8px 8px 18px rgba(176, 150, 130, 0.35), -8px -8px 18px rgba(255, 255, 255, 0.9);
+  --imm-glow-hot: inset 4px 4px 10px rgba(176, 150, 130, 0.35), inset -4px -4px 10px rgba(255, 255, 255, 0.9);
+  --imm-blur: none;
+  --imm-radius-sm: 14px;
+  --imm-radius: 20px;
+  --imm-radius-lg: 28px;
+  --imm-border-width: 0px;
+  --imm-border-style: solid;
+  --imm-line-width: 0px;
+  --imm-font-display: "Nunito", "Segoe UI Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-font-body: "Nunito", "Segoe UI Rounded", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-rive-filter: saturate(0.55) sepia(0.25) brightness(1.15);
+  --imm-color-scheme: light;
+  --imm-accent: linear-gradient(90deg, #f9c7b8, #f4a6a0);
+}

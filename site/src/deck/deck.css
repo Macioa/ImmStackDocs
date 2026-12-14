@@ -36,7 +36,7 @@
 }
 
 .deck-slide:nth-child(even) {
-  background: rgba(22, 33, 62, 0.55);
+  background: color-mix(in srgb, var(--imm-navy-2) 55%, transparent);
 }
 
 /* The home page's first screen as the start slide: the old #root column, unchanged */

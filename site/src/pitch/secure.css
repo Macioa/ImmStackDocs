@@ -26,7 +26,7 @@
 
 .se-rings-copy li {
   padding-left: 14px;
-  border-left: 2px solid var(--imm-orange);
+  border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-orange);
 }
 
 .se-rings-copy b {
@@ -47,22 +47,22 @@
   inset: calc(var(--i) / var(--n) * 40%);
   display: flex;
   justify-content: center;
-  border: 1px solid rgba(97, 218, 251, calc(0.15 + var(--i) * 0.07));
+  border: var(--imm-line-width) var(--imm-border-style) color-mix(in srgb, var(--imm-cyan) calc((0.15 + var(--i) * 0.07) * 100%), transparent);
   border-radius: 50%;
-  background: radial-gradient(circle, transparent 60%, rgba(97, 218, 251, 0.04));
+  background: radial-gradient(circle, transparent 60%, color-mix(in srgb, var(--imm-cyan) 4%, transparent));
   transform: scale(calc(1 + var(--a) * (var(--n) - var(--i)) * 0.12));
   opacity: calc(1 - var(--a) * 1.1);
 }
 
 .se-ring:nth-child(n + 5) {
-  border-color: rgba(255, 69, 0, 0.45);
+  border-color: color-mix(in srgb, var(--imm-orange) 45%, transparent);
 }
 
 .se-ring em {
   margin-top: -0.6em;
   padding: 0 6px;
   height: fit-content;
-  background: #1c2440;
+  background: var(--imm-navy-2);
   color: var(--imm-text-strong);
   font: 600 normal clamp(0.6rem, 0.8vw, 0.78rem) / 1.2 var(--imm-font-mono);
   letter-spacing: 0.08em;
@@ -76,7 +76,7 @@
 .se-lock {
   font-size: clamp(1.6rem, 3vw, 2.6rem);
   color: var(--imm-orange);
-  filter: drop-shadow(0 0 12px rgba(255, 69, 0, 0.6));
+  filter: drop-shadow(0 0 12px color-mix(in srgb, var(--imm-orange) 60%, transparent));
 }
 
 /* B: vault */
@@ -96,9 +96,9 @@
   width: calc(var(--r) * 2);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, #2a3150 30%, #1a2038 31%, #1a2038 62%, #252c48 63%);
-  border: 10px solid #39415f;
-  box-shadow: 0 0 0 12px rgba(57, 65, 95, 0.4), 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.6);
+  background: radial-gradient(circle, var(--imm-line-strong) 30%, var(--imm-navy-2) 31%, var(--imm-navy-2) 62%, var(--imm-line-strong) 63%);
+  border: calc(var(--imm-line-width) * 10) var(--imm-border-style) var(--imm-line-strong);
+  box-shadow: 0 0 0 12px color-mix(in srgb, var(--imm-navy-2) 40%, transparent), 0 30px 70px rgba(0, 0, 0, 0.6), inset 0 0 40px rgba(0, 0, 0, 0.6);
   transform: rotate(calc(var(--p) * 200deg));
 }
 
@@ -106,8 +106,8 @@
   position: absolute;
   padding: 6px 10px;
   border-radius: 6px;
-  background: linear-gradient(90deg, #8d97b8, #c9d1ea);
-  color: #1a2038;
+  background: linear-gradient(90deg, var(--imm-muted), var(--imm-text));
+  color: var(--imm-navy-2);
   font: 700 clamp(0.6rem, 0.8vw, 0.78rem) / 1 var(--imm-font-mono);
   text-transform: uppercase;
   transform: rotate(calc(var(--i) * 90deg)) translateY(calc(var(--r) * -0.78));
@@ -116,7 +116,7 @@
 .se-wheel {
   width: 30%;
   aspect-ratio: 1;
-  border: 6px solid var(--imm-orange);
+  border: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-orange);
   border-radius: 50%;
   background:
     linear-gradient(var(--imm-orange), var(--imm-orange)) center / 6px 100% no-repeat,
@@ -189,7 +189,7 @@
 
 .se-fix {
   padding-top: 10px;
-  border-top: 1px solid var(--imm-line);
+  border-top: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   opacity: calc(1 - var(--a) * 2);
   transform: translateY(calc(var(--a) * 30px));
 }
@@ -220,8 +220,8 @@
   display: grid;
   gap: 6px;
   padding: 14px;
-  border-left: 3px solid var(--imm-line-strong);
-  border-right: 3px solid var(--imm-line-strong);
+  border-left: calc(var(--imm-line-width) * 3) var(--imm-border-style) var(--imm-line-strong);
+  border-right: calc(var(--imm-line-width) * 3) var(--imm-border-style) var(--imm-line-strong);
 }
 
 .se-floor {
@@ -230,9 +230,9 @@
   gap: 10px;
   height: min(10svh, 74px);
   padding: 0 18px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 8px;
-  background: linear-gradient(90deg, rgba(22, 33, 62, 0.95), rgba(40, 24, 70, 0.8));
+  background: linear-gradient(90deg, color-mix(in srgb, var(--imm-navy-2) 95%, transparent), color-mix(in srgb, var(--imm-navy) 80%, transparent));
   color: var(--imm-text-strong);
   font: 600 clamp(0.82rem, 1vw, 0.95rem) / 1 var(--imm-font-mono);
   transform: translate(
@@ -278,7 +278,7 @@
 
 .se-practices span {
   padding: 8px 16px;
-  border: 1px solid var(--imm-line-strong);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
   border-radius: 999px;
   font-weight: 700;
   transform: scale(calc(1 - var(--a) * 0.4));
@@ -306,7 +306,7 @@
   width: 90px;
   height: 90px;
   margin-left: -45px;
-  border: 6px solid #9aa3c2;
+  border: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-muted);
   border-radius: 50%;
 }
 
@@ -332,7 +332,7 @@
   border-radius: 11px 11px 4px 4px;
   background:
     radial-gradient(circle at 50% 18px, var(--imm-ink) 6px, transparent 7px),
-    linear-gradient(180deg, #ffb347, #ff4500 60%, #c43a00);
+    linear-gradient(180deg, var(--imm-highlight), var(--imm-orange) 60%, var(--imm-orange));
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
   clip-path: polygon(0 0, 100% 0, 100% 70%, 60% 74%, 100% 78%, 100% 84%, 55% 88%, 100% 92%, 100% 100%, 0 100%);
 }
@@ -340,7 +340,7 @@
 .se-key:nth-child(odd) i {
   background:
     radial-gradient(circle at 50% 18px, var(--imm-ink) 6px, transparent 7px),
-    linear-gradient(180deg, #a6f0ff, var(--imm-cyan) 60%, #2a8db0);
+    linear-gradient(180deg, var(--imm-cyan), var(--imm-cyan) 60%, var(--imm-cyan));
 }
 
 .se-keys-copy {

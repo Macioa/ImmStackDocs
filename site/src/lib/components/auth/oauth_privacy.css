@@ -1,25 +1,25 @@
 /* Provider privacy notes */
 .oauth-privacy-popover {
-  --oauth-privacy-good: var(--imm-success, #3ef0a0);
-  --oauth-privacy-warn: #faad14;
-  --oauth-privacy-bad: var(--imm-danger, #ff6b81);
+  --oauth-privacy-good: var(--imm-success);
+  --oauth-privacy-warn: var(--imm-warn);
+  --oauth-privacy-bad: var(--imm-danger);
   max-width: min(300px, calc(100vw - 24px));
 }
 
 .oauth-privacy-popover .ant-popover-inner {
-  background: var(--imm-navy, #1a1a2e);
-  border: 1px solid var(--imm-line-strong, rgba(97, 218, 251, 0.5));
+  background: var(--imm-navy);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong, color-mix(in srgb, var(--imm-cyan) 50%, transparent));
   border-radius: var(--imm-radius, 12px);
-  box-shadow: var(--imm-glow-sm, 0 0 10px rgba(97, 218, 251, 0.35));
+  box-shadow: var(--imm-glow-sm, 0 0 10px color-mix(in srgb, var(--imm-cyan) 35%, transparent));
 }
 
 .oauth-privacy-popover .ant-popover-arrow::before {
-  background: var(--imm-navy, #1a1a2e);
+  background: var(--imm-navy);
 }
 
 .oauth-privacy-popover .ant-popover-title {
   margin-bottom: 6px;
-  color: var(--imm-text-strong, #e6fbff);
+  color: var(--imm-text-strong);
 }
 
 .oauth-privacy {
@@ -27,7 +27,7 @@
   gap: 6px;
   font-size: 0.8125rem;
   line-height: 1.4;
-  color: var(--imm-text, rgba(255, 255, 255, 0.87));
+  color: var(--imm-text, color-mix(in srgb, var(--imm-text) 87%, transparent));
 }
 
 .oauth-privacy__rating {
@@ -42,7 +42,7 @@
 .oauth-privacy--bad .oauth-privacy__rating { color: var(--oauth-privacy-bad); }
 
 .oauth-privacy__shares {
-  color: var(--imm-muted, rgba(230, 251, 255, 0.55));
+  color: var(--imm-muted, color-mix(in srgb, var(--imm-text-strong) 55%, transparent));
 }
 
 .oauth-privacy__concerns {
@@ -52,5 +52,5 @@
 
 .oauth-privacy__hint {
   font-size: 0.75rem;
-  color: var(--imm-cyan, #61dafb);
+  color: var(--imm-cyan);
 }

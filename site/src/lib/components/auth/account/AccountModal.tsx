@@ -22,6 +22,7 @@ import { useSelector } from "react-redux";
 import { selectUserdata } from "../../../state/User";
 import { getSecurity, type Security } from "../../../requests/Account";
 import { authTheme } from "../AuthModal";
+import { useThemeName } from "../../ThemeSelect";
 import { OverviewPanel } from "./OverviewPanel";
 import { EmailPanel } from "./EmailPanel";
 import { ConnectedAccountsPanel } from "./ConnectedAccountsPanel";
@@ -100,7 +101,8 @@ interface AccountModalProps {
 }
 
 export const AccountModal: React.FC<AccountModalProps> = ({ visible, onCancel }) => {
-  const userdata = useSelector(selectUserdata),
+  const themeName = useThemeName(),
+    userdata = useSelector(selectUserdata),
     [section, setSection] = useState<Section>("overview"),
     [security, setSecurity] = useState<Security | null>(null),
     refresh = () =>
@@ -114,7 +116,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({ visible, onCancel })
   }, [visible]);
 
   return (
-    <ConfigProvider theme={authTheme}>
+    <ConfigProvider theme={authTheme(themeName)}>
       <Modal
         title={<span className="auth-modal-title">Account</span>}
         open={visible}

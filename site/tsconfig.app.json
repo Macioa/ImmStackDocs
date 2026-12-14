@@ -6,7 +6,8 @@
     "@utils/*": ["./src/lib/utils/*"],
     "@state/*": ["./src/lib/state/*"],
     "@requests/*": ["./src/lib/requests/*"],
-    "@components/*": ["./src/lib/components/*"]
+    "@components/*": ["./src/lib/components/*"],
+    "@theme/*": ["./src/lib/theme/*"]
   },
 
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",

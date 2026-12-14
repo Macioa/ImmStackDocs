@@ -13,7 +13,7 @@
 }
 
 .evolution:focus-visible {
-  outline: 2px solid var(--imm-cyan);
+  outline: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-cyan);
   outline-offset: -2px;
 }
 
@@ -28,6 +28,7 @@
     linear-gradient(to right, transparent, #000 7% 93%, transparent),
     linear-gradient(transparent, #000 7% 93%, transparent);
   mask-composite: intersect;
+  filter: var(--imm-rive-filter);
 }
 
 .evolution canvas.ready {

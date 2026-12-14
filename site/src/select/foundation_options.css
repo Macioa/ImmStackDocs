@@ -2,8 +2,8 @@
    --mx / --my: pointer, -1..1. Every option fits one window (deck.css rule). */
 
 .deck-slide[class*="fo2-"] {
-  --stone: linear-gradient(90deg, #aeb6d2, #dfe4f4 45%, #b9c1dc 60%, #8f98b6);
-  --flutes: repeating-linear-gradient(90deg, #c9d0e8 0 7px, #9ea7c4 7px 9px);
+  --stone: linear-gradient(90deg, var(--imm-text), var(--imm-text) 45%, var(--imm-text) 60%, var(--imm-muted));
+  --flutes: repeating-linear-gradient(90deg, var(--imm-text) 0 7px, var(--imm-muted) 7px 9px);
 }
 
 /* A: temple */
@@ -21,8 +21,8 @@
   width: 100%;
   padding: clamp(2.4rem, 7svh, 4.5rem) 12% clamp(0.8rem, 2svh, 1.2rem);
   clip-path: polygon(50% 0, 100% 62%, 100% 100%, 0 100%, 0 62%);
-  background: linear-gradient(180deg, rgba(97, 218, 251, 0.22), rgba(179, 0, 255, 0.22));
-  border-bottom: 6px solid #9aa3c2;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--imm-cyan) 22%, transparent), color-mix(in srgb, var(--imm-purple) 22%, transparent));
+  border-bottom: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-muted);
   text-align: center;
   font-size: clamp(1.6rem, 3.4vw, 3.2rem);
   transform: translateY(calc(var(--p) * -24svh));
@@ -73,7 +73,7 @@
 .fo2-plaque {
   margin: 0;
   padding: 10px 12px;
-  border-top: 2px solid #9aa3c2;
+  border-top: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-muted);
   color: var(--imm-text-strong);
   font-size: clamp(0.95rem, 1.2vw, 1.2rem);
   line-height: 1.35;
@@ -85,7 +85,7 @@
   width: 100%;
   height: 10px;
   margin-top: 4px;
-  background: #8d97b8;
+  background: var(--imm-muted);
   border-radius: 2px;
 }
 
@@ -99,8 +99,8 @@
 .fo2-entablature {
   width: min(1100px, 100%);
   padding: clamp(10px, 2svh, 18px) 0;
-  border-top: 6px solid #9aa3c2;
-  border-bottom: 10px solid #9aa3c2;
+  border-top: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-muted);
+  border-bottom: calc(var(--imm-line-width) * 10) var(--imm-border-style) var(--imm-muted);
   text-align: center;
   font-size: clamp(1.8rem, 4vw, 3.6rem);
   transform: translateY(calc(var(--p) * -28svh));
@@ -121,11 +121,11 @@
   gap: 14px;
   height: min(56svh, 480px);
   padding: 24px clamp(10px, 1.4vw, 18px);
-  border-top: 14px solid #b9c1dc;
-  border-bottom: 14px solid #b9c1dc;
+  border-top: calc(var(--imm-line-width) * 14) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 14) var(--imm-border-style) var(--imm-text);
   background:
-    linear-gradient(90deg, rgba(13, 13, 26, 0.55), rgba(13, 13, 26, 0.25) 50%, rgba(13, 13, 26, 0.55)),
-    repeating-linear-gradient(90deg, rgba(201, 208, 232, 0.16) 0 10px, rgba(158, 167, 196, 0.08) 10px 13px);
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 55%, transparent), color-mix(in srgb, var(--imm-ink) 25%, transparent) 50%, color-mix(in srgb, var(--imm-ink) 55%, transparent)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--imm-muted) 16%, transparent) 0 10px, color-mix(in srgb, var(--imm-muted) 8%, transparent) 10px 13px);
   text-align: center;
   transform: translateY(calc(var(--a) * (var(--i) + 1) * 14svh));
 }
@@ -145,7 +145,7 @@
 .fo2-ground {
   width: min(1100px, 100%);
   height: 12px;
-  background: #8d97b8;
+  background: var(--imm-muted);
   border-radius: 2px;
 }
 
@@ -155,9 +155,9 @@
   text-align: center;
   gap: clamp(0.6rem, 2svh, 1.4rem);
   background:
-    linear-gradient(rgba(97, 218, 251, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, rgba(97, 218, 251, 0.07) 1px, transparent 1px) 0 0 / 24px 24px,
-    #0b2340 !important;
+    linear-gradient(color-mix(in srgb, var(--imm-cyan) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-cyan) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--imm-navy-2) !important;
 }
 
 .fo2-c-head {
@@ -187,7 +187,7 @@
 
 .fo2-drawing .draw {
   fill: none;
-  stroke: #cfefff;
+  stroke: var(--imm-cyan);
   stroke-width: 1.4;
   stroke-dasharray: 1200;
   stroke-dashoffset: calc(var(--a) * 1200);
@@ -206,8 +206,8 @@
   gap: 6px;
   margin: 18px 6px 0;
   padding-top: 12px;
-  border-top: 1px dashed rgba(207, 239, 255, 0.6);
-  color: #e6fbff;
+  border-top: 1px dashed color-mix(in srgb, var(--imm-text-strong) 60%, transparent);
+  color: var(--imm-text-strong);
   font-size: clamp(0.95rem, 1.2vw, 1.2rem);
   line-height: 1.35;
   text-align: left;
@@ -220,7 +220,7 @@
   left: 50%;
   top: -18px;
   height: 18px;
-  border-left: 1px dashed rgba(207, 239, 255, 0.6);
+  border-left: 1px dashed color-mix(in srgb, var(--imm-text-strong) 60%, transparent);
 }
 
 .fo2-callout b {
@@ -258,8 +258,8 @@
   bottom: 4%;
   width: 7vw;
   background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.45)), var(--flutes);
-  border-top: 18px solid #dfe4f4;
-  border-bottom: 18px solid #dfe4f4;
+  border-top: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
 }
 
 .fo2-pair i:first-child {
@@ -290,9 +290,9 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 34% 30% at 50% 50%, rgba(13, 13, 26, 0.95), transparent 100%),
-    linear-gradient(rgba(13, 13, 26, 0.6), transparent 22%, transparent 78%, rgba(13, 13, 26, 0.6)),
-    linear-gradient(90deg, rgba(13, 13, 26, 0.6), transparent 18%, transparent 82%, rgba(13, 13, 26, 0.6));
+    radial-gradient(ellipse 34% 30% at 50% 50%, color-mix(in srgb, var(--imm-ink) 95%, transparent), transparent 100%),
+    linear-gradient(color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 22%, transparent 78%, color-mix(in srgb, var(--imm-ink) 60%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--imm-ink) 60%, transparent));
   pointer-events: none;
 }
 
@@ -306,7 +306,7 @@
       21% 0 / 8.2% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
       79% 0 / 8.2% auto repeat-y,
-    conic-gradient(#3a4166 25%, #262c47 0 50%, #3a4166 0 75%, #262c47 0) 0 0 / 320px 320px;
+    conic-gradient(var(--imm-line-strong) 25%, var(--imm-line-strong) 0 50%, var(--imm-line-strong) 0 75%, var(--imm-line-strong) 0) 0 0 / 320px 320px;
 }
 
 /* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
@@ -319,8 +319,8 @@
       21% 0 / 8.2% auto repeat-y,
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
       79% 0 / 8.2% auto repeat-y,
-    radial-gradient(circle, rgba(97, 218, 251, 0.25) 0 10px, transparent 11px) 0 0 / 400px 400px,
-    linear-gradient(135deg, #1a1f36 0 30%, #2d3352 30% 70%, #1a1f36 70%) 0 0 / 400px 400px;
+    radial-gradient(circle, color-mix(in srgb, var(--imm-cyan) 25%, transparent) 0 10px, transparent 11px) 0 0 / 400px 400px,
+    linear-gradient(135deg, var(--imm-navy-2) 0 30%, var(--imm-line-strong) 30% 70%, var(--imm-navy-2) 70%) 0 0 / 400px 400px;
 }
 
 .fo2-d-copy {
@@ -330,7 +330,7 @@
   width: min(700px, 72vw);
   padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--imm-radius-lg);
-  background: rgba(13, 13, 26, 0.86);
+  background: color-mix(in srgb, var(--imm-ink) 86%, transparent);
   box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
   text-align: left;
 }
@@ -368,7 +368,7 @@
   justify-content: space-around;
   width: min(1000px, 100%);
   padding: 0 4%;
-  border-top: 12px solid #9aa3c2;
+  border-top: calc(var(--imm-line-width) * 12) var(--imm-border-style) var(--imm-muted);
   transform: translateY(calc(var(--p) * -8svh));
 }
 
@@ -390,9 +390,9 @@
   padding: clamp(14px, 3svh, 26px) clamp(14px, 2vw, 24px);
   border-radius: 4px;
   background:
-    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.06), transparent 40%),
-    linear-gradient(160deg, #3b4262, #262c45);
-  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.12), inset 0 -4px 0 rgba(0, 0, 0, 0.35);
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--imm-text) 6%, transparent), transparent 40%),
+    linear-gradient(160deg, var(--imm-line-strong), var(--imm-line-strong));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--imm-text) 12%, transparent), inset 0 -4px 0 rgba(0, 0, 0, 0.35);
   color: var(--imm-text-strong);
   font-size: clamp(0.95rem, 1.2vw, 1.2rem);
   line-height: 1.4;
@@ -418,7 +418,7 @@
   padding: clamp(10px, 2svh, 16px) 8%;
   border-radius: 40px 40px 6px 6px;
   background: var(--stone);
-  color: var(--imm-ink);
+  color: var(--imm-on-accent);
   text-align: center;
   font-size: clamp(1.4rem, 3vw, 2.6rem);
   transform: translateY(calc(var(--a) * -40svh));
@@ -428,11 +428,11 @@
   width: 76%;
   margin: 0;
   padding: clamp(10px, 2.2svh, 18px) 6%;
-  border-top: 2px solid #7c84a2;
+  border-top: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-muted);
   background:
-    linear-gradient(90deg, rgba(13, 13, 26, 0.7), rgba(13, 13, 26, 0.35) 50%, rgba(13, 13, 26, 0.7)),
-    repeating-linear-gradient(90deg, #c9d0e8 0 9px, #9ea7c4 9px 11px);
-  color: #fff;
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 70%, transparent), color-mix(in srgb, var(--imm-ink) 35%, transparent) 50%, color-mix(in srgb, var(--imm-ink) 70%, transparent)),
+    repeating-linear-gradient(90deg, var(--imm-text) 0 9px, var(--imm-muted) 9px 11px);
+  color: var(--imm-text-strong);
   font-size: clamp(0.95rem, 1.2vw, 1.2rem);
   line-height: 1.4;
   text-align: center;

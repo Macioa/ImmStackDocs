@@ -1,0 +1,14 @@
+/* Derived tokens shared by every theme. Raw colors live in the theme files. */
+:root {
+  --imm-surface: linear-gradient(135deg, var(--imm-navy) 0%, var(--imm-navy-2) 100%);
+  --imm-brand: linear-gradient(135deg, var(--imm-cyan), var(--imm-orange), var(--imm-purple));
+  --imm-accent: linear-gradient(90deg, var(--imm-cyan), var(--imm-purple));
+  --imm-accent-hot: linear-gradient(90deg, var(--imm-purple), var(--imm-orange));
+  --imm-rule: linear-gradient(90deg, transparent, var(--imm-cyan), var(--imm-purple), transparent);
+  --imm-ease: 0.2s ease;
+  --imm-font-mono: ui-monospace, Consolas, Menlo, monospace;
+}
+
+:root {
+  color-scheme: var(--imm-color-scheme);
+}

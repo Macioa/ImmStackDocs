@@ -1,0 +1,37 @@
+/* Frosted Dark Glass. Generated from the theme data; switch with setTheme("frosted_glass") from @theme/themes. */
+:root[data-theme="frosted_glass"] {
+  --imm-cyan: #67e8f9;
+  --imm-purple: #a78bfa;
+  --imm-orange: #f0abfc;
+  --imm-ink: #070b14;
+  --imm-navy: rgba(255, 255, 255, 0.07);
+  --imm-navy-2: rgba(255, 255, 255, 0.04);
+  --imm-text: rgba(226, 232, 240, 0.9);
+  --imm-text-strong: #ffffff;
+  --imm-muted: rgba(226, 232, 240, 0.5);
+  --imm-danger: #fda4af;
+  --imm-success: #5eead4;
+  --imm-warn: #fcd34d;
+  --imm-info: #67e8f9;
+  --imm-highlight: #fcd34d;
+  --imm-on-accent: #070b14;
+  --imm-line: rgba(255, 255, 255, 0.12);
+  --imm-line-strong: rgba(255, 255, 255, 0.24);
+  --imm-surface-sunken: rgba(255, 255, 255, 0.04);
+  --imm-page-bg: radial-gradient(circle at 15% 20%, #6d28d9 0, transparent 40%), radial-gradient(circle at 85% 80%, #0891b2 0, transparent 45%), #070b14;
+  --imm-glow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --imm-glow: 0 8px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  --imm-glow-hot: 0 0 24px rgba(167, 139, 250, 0.45);
+  --imm-blur: blur(18px) saturate(140%);
+  --imm-radius-sm: 12px;
+  --imm-radius: 16px;
+  --imm-radius-lg: 22px;
+  --imm-border-width: 1px;
+  --imm-border-style: solid;
+  --imm-line-width: 1px;
+  --imm-font-display: "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-font-body: "Segoe UI Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-rive-filter: hue-rotate(20deg) saturate(1.2) brightness(1.1);
+  --imm-color-scheme: dark;
+  --imm-brand: linear-gradient(rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.16));
+}

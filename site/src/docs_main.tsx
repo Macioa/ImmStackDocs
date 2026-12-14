@@ -14,9 +14,13 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@ant-design/v5-patch-for-react-19";
 import "@fontsource/cinzel/latin-700.css";
+import "@theme/index.css";
+import { initTheme } from "@theme/themes";
 import "./index.css";
 import { DocPage } from "./docs/DocPage";
 import { readPageData } from "./docs/doc_loader";
+
+initTheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
