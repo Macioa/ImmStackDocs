@@ -1,7 +1,7 @@
 /* Ghost wrapper (no frame) carries the label and back button; they straddle the smaller frame's
    top border at the left and right, with the page colour behind them cutting the line. */
 .install {
-  --page: rgb(36, 36, 36);
+  --page: var(--imm-page-bg);
   --line-y: 0.9rem;
   position: relative;
   width: 100%;
@@ -65,7 +65,7 @@
   min-width: 40px;
   height: 40px;
   padding: 0 6px;
-  border: 1px solid var(--imm-line, #333);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 10px;
   background: var(--imm-surface-sunken);
   color: inherit;
@@ -92,8 +92,8 @@
   min-width: 0;
   padding: 6px 8px;
   border-radius: 8px;
-  background: #0d0d10;
-  border: 1px solid var(--imm-line, #333);
+  background: var(--imm-ink);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
 }
 
 .install-command code {
@@ -109,7 +109,7 @@
 .install-command button {
   border: none;
   background: none;
-  color: var(--imm-cyan, #61dafb);
+  color: var(--imm-cyan);
   cursor: pointer;
   font-size: 1rem;
   flex-shrink: 0;
@@ -119,7 +119,7 @@
 .install-label,
 .install-back,
 .install-platform {
-  border: 1px solid transparent;
+  border: var(--imm-line-width) var(--imm-border-style) transparent;
   background: linear-gradient(var(--page), var(--page)) padding-box, var(--imm-brand) border-box;
 }
 

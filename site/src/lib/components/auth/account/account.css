@@ -11,7 +11,7 @@
   width: 220px;
   flex-shrink: 0;
   background: transparent;
-  border-inline-end: 1px solid var(--imm-line) !important;
+  border-inline-end: var(--imm-line-width) var(--imm-border-style) var(--imm-line) !important;
 }
 
 .account-panel {
@@ -42,7 +42,7 @@
 .account-codes {
   margin: 16px 0;
   padding: 16px 18px 4px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: var(--imm-radius);
   background: var(--imm-surface-sunken);
 }
@@ -56,7 +56,7 @@
   .account-nav.ant-menu-inline {
     width: 100%;
     border-inline-end: none !important;
-    border-bottom: 1px solid var(--imm-line);
+    border-bottom: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   }
 
   .account-panel {

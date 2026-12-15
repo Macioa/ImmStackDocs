@@ -166,9 +166,9 @@ const Security = () => (
       {/* the second point as a warning sign that swings with pointer and scroll */}
       <div className="hp-sign">
         <svg className="hp-triangle" viewBox="0 0 100 88" aria-hidden="true">
-          <path d="M50 4 96 84H4Z" fill="#ffcc00" stroke="#ffcc00" strokeWidth="6" strokeLinejoin="round" />
-          <rect x="44" y="30" width="12" height="32" rx="5" fill="#14141f" />
-          <circle cx="50" cy="72" r="6.5" fill="#14141f" />
+          <path d="M50 4 96 84H4Z" style={{ fill: "var(--imm-warn)", stroke: "var(--imm-warn)" }} strokeWidth="6" strokeLinejoin="round" />
+          <rect x="44" y="30" width="12" height="32" rx="5" style={{ fill: "var(--imm-ink)" }} />
+          <circle cx="50" cy="72" r="6.5" style={{ fill: "var(--imm-ink)" }} />
         </svg>
         <p className="hp-plate">{SECURE.points[1]}!</p>
       </div>

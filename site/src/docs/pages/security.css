@@ -6,16 +6,16 @@
   gap: 0.8rem;
   margin-top: 1.4rem;
   padding: 1rem 1.25rem 1.25rem;
-  border: 1px solid var(--sec-tone);
-  border-left: 6px solid var(--sec-tone);
+  border: var(--imm-line-width) var(--imm-border-style) var(--sec-tone);
+  border-left: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--sec-tone);
   border-radius: 10px;
   background: color-mix(in srgb, var(--sec-tone) 5%, transparent);
 }
 
 .sec-section.sec-orange { --sec-tone: var(--imm-orange); }
-.sec-section.sec-violet { --sec-tone: #a78bfa; }
-.sec-section.sec-green { --sec-tone: #4ade80; }
-.sec-section.sec-rose { --sec-tone: #fb7185; }
+.sec-section.sec-violet { --sec-tone: var(--imm-purple); }
+.sec-section.sec-green { --sec-tone: var(--imm-success); }
+.sec-section.sec-rose { --sec-tone: var(--imm-danger); }
 
 .df-doc .sec-section > h2 {
   margin: 0;
@@ -34,7 +34,7 @@
   flex-direction: column;
   gap: 0.6rem;
   padding: 0.8rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--sec-tone) 45%, transparent);
+  border: var(--imm-line-width) var(--imm-border-style) color-mix(in srgb, var(--sec-tone) 45%, transparent);
   border-radius: 8px;
 }
 
@@ -84,14 +84,14 @@
 
 .sec-warning {
   padding: 0.8rem 1rem;
-  border: 1px solid #f59e0b;
-  border-left: 6px solid #f59e0b;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-warn);
+  border-left: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-warn);
   border-radius: 8px;
-  background: rgba(245, 158, 11, 0.1);
+  background: color-mix(in srgb, var(--imm-warn) 10%, transparent);
 }
 
 .sec-warning strong:first-child {
-  color: #f59e0b;
+  color: var(--imm-warn);
 }
 
 .sec-steps {

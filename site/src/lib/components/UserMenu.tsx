@@ -20,6 +20,7 @@ import { selectUserdata, setUserdata, setToken } from "../state/User";
 import { AUTH_URL, logoutUser, requestCurrentUser } from "../requests/User";
 import { LoginModal, RegisterModal, AccountModal, ResetPasswordModal } from "./auth";
 import { authTheme } from "./auth/AuthModal";
+import { ThemeSelect, useThemeName } from "./ThemeSelect";
 import "./styles.css";
 
 // Gradient person glyph; the signed-in glow comes from .user-menu-avatar.signed-in
@@ -34,16 +35,16 @@ const NeonUserIcon: React.FC = () => (
   >
     <defs>
       <linearGradient id="neonGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#61dafb" />
-        <stop offset="50%" stopColor="#b300ff" />
-        <stop offset="100%" stopColor="#ff4500" />
+        <stop offset="0%" style={{ stopColor: "var(--imm-cyan)" }} />
+        <stop offset="50%" style={{ stopColor: "var(--imm-purple)" }} />
+        <stop offset="100%" style={{ stopColor: "var(--imm-orange)" }} />
       </linearGradient>
     </defs>
-    <circle cx="12" cy="8" r="4" fill="url(#neonGradient)" stroke="#61dafb" strokeWidth="1.5" />
+    <circle cx="12" cy="8" r="4" fill="url(#neonGradient)" style={{ stroke: "var(--imm-cyan)" }} strokeWidth="1.5" />
     <path
       d="M4 20c0-4 3.5-7 8-7s8 3 8 7"
       fill="url(#neonGradient)"
-      stroke="#ff4500"
+      style={{ stroke: "var(--imm-orange)" }}
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -55,7 +56,8 @@ interface UserMenuProps {
 }
 
 export const UserMenu: React.FC<UserMenuProps> = ({ style }) => {
-  const dispatch = useDispatch<Dispatch>(),
+  const themeName = useThemeName(),
+    dispatch = useDispatch<Dispatch>(),
     userdata = useSelector(selectUserdata),
     [loginModalVisible, setLoginModalVisible] = useState(false),
     [registerModalVisible, setRegisterModalVisible] = useState(false),
@@ -277,7 +279,8 @@ export const UserMenu: React.FC<UserMenuProps> = ({ style }) => {
   return (
     <>
       <div className="user-menu" style={style}>
-        <ConfigProvider theme={authTheme}>
+        <ThemeSelect />
+        <ConfigProvider theme={authTheme(themeName)}>
           <Dropdown
             menu={{ items: menuItems }}
             trigger={["click"]}

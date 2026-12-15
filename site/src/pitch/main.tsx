@@ -12,9 +12,13 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "@fontsource/cinzel/latin-700.css";
+import "@theme/index.css";
+import { initTheme } from "@theme/themes";
 import "@components/styles.css";
 import "../index.css";
 import { PitchPage, PitchIndex } from "./PitchPage";
+
+initTheme();
 
 const root = document.getElementById("root")!,
   pitch = Number(root.dataset.pitch);

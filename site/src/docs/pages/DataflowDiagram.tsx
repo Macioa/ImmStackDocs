@@ -99,11 +99,11 @@ const SCHEMA = [{ label: "schema", y: 247 }, { label: "changeset", y: 272 }];
 const REQ = [{ label: "fetch", y: 272 }, { label: "update", y: 298 }];
 // Channel Feed lines: [y, avatar colour, line width, own line on the right]
 const FEED: [number, string, number, boolean][] = [
-  [534, "#ff7a3d", 70, false],
-  [543, "#d27bff", 46, false],
-  [552, "#61dafb", 58, true],
-  [561, "#7bd88f", 84, false],
-  [570, "#ffd166", 38, false],
+  [534, "var(--imm-orange)", 70, false],
+  [543, "var(--imm-purple)", 46, false],
+  [552, "var(--imm-cyan)", 58, true],
+  [561, "var(--imm-success)", 84, false],
+  [570, "var(--imm-highlight)", 38, false],
 ];
 // <Entity>Live.Stream (mount / handle_info) and <Entity>Live.SSE, the plug the router's /sse/<entity> runs
 const LIVE = [{ label: "Stream", y: 145 }, { label: "SSE", y: 168 }];
@@ -172,7 +172,7 @@ export const DataflowDiagram = () => (
       <rect x={650} y={506} width={140} height={94} rx={6} />
       <use href="#i-duplex" x={658} y={512} width={14} height={14} />
       <text x={678} y={523}>Channel Feed</text>
-      <circle cx={782} cy={518} r={2.5} fill="#7bd88f" />
+      <circle cx={782} cy={518} r={2.5} style={{ fill: "var(--imm-success)" }} />
       {FEED.map(([y, color, w, mine]) => (
         <g key={y}>
           <circle cx={mine ? 778 : 662} cy={y + 2} r={4} fill={color} />

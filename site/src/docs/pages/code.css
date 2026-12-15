@@ -1,7 +1,7 @@
 /* Code examples on written docs pages */
 .code-block {
   margin: 0.25rem 0;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: var(--imm-radius-sm);
   background: var(--imm-surface-sunken);
   overflow: hidden;
@@ -14,8 +14,8 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--imm-cyan);
-  border-bottom: 1px solid var(--imm-line);
-  background: rgba(22, 33, 62, 0.6);
+  border-bottom: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  background: color-mix(in srgb, var(--imm-navy-2) 60%, transparent);
 }
 
 .code-block pre {
@@ -28,13 +28,13 @@
   color: var(--imm-text);
 }
 
-.code-str { color: #9ef0b8; }
-.code-atom { color: #d27bff; }
+.code-str { color: var(--imm-success); }
+.code-atom { color: var(--imm-purple); }
 .code-pipe { color: var(--imm-orange); font-weight: 700; }
 .code-tag { color: var(--imm-cyan); }
-.code-type { color: #61dafb; }
-.code-kw { color: #ff8a5c; }
-.code-num { color: #ffd479; }
+.code-type { color: var(--imm-cyan); }
+.code-kw { color: var(--imm-orange); }
+.code-num { color: var(--imm-highlight); }
 
 /* FRONT / BACK diagram */
 .mirror-head {
@@ -60,7 +60,7 @@
   height: auto;
   margin: 0 auto 0.5rem;
   border-radius: var(--imm-radius);
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   box-shadow: var(--imm-glow);
 }
 
@@ -75,7 +75,7 @@
   font-size: 0.88rem;
   color: var(--imm-muted);
 }
-.code-comment { color: rgba(230, 251, 255, 0.45); font-style: italic; }
+.code-comment { color: color-mix(in srgb, var(--imm-text-strong) 45%, transparent); font-style: italic; }
 
 /* State transition: LAST => change => NEW */
 .state-flow {
@@ -86,7 +86,7 @@
   gap: 0.5rem;
   margin: 0.5rem 0;
   padding: 1rem;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: var(--imm-radius);
   background: var(--imm-surface-sunken);
 }
@@ -97,13 +97,13 @@
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--imm-text-strong);
-  border: 1px solid;
+  border: var(--imm-line-width) var(--imm-border-style);
   border-radius: 999px;
-  background: #121a33;
+  background: var(--imm-navy-2);
 }
 
 .state-last { border-color: var(--imm-line-strong); color: var(--imm-muted); }
-.state-change { border-color: var(--imm-orange); color: #ff8a5c; border-radius: 8px; }
+.state-change { border-color: var(--imm-orange); color: var(--imm-orange); border-radius: 8px; }
 .state-new { border-color: var(--imm-cyan); box-shadow: var(--imm-glow-sm); }
 
 .state-arrow {
@@ -118,8 +118,8 @@
   position: absolute;
   right: -2px;
   top: -5px;
-  border: 6px solid transparent;
-  border-left: 8px solid var(--imm-cyan);
+  border: calc(var(--imm-line-width) * 6) var(--imm-border-style) transparent;
+  border-left: calc(var(--imm-line-width) * 8) var(--imm-border-style) var(--imm-cyan);
   border-right: 0;
 }
 
@@ -139,20 +139,20 @@
 .det-list li {
   padding: 0.25rem 0.75rem;
   font-weight: 700;
-  border: 1px solid var(--imm-line-strong);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
   border-radius: 999px;
-  background: rgba(97, 218, 251, 0.06);
+  background: color-mix(in srgb, var(--imm-cyan) 6%, transparent);
 }
 
 .df-doc .det-callout {
   padding: 0.75rem 1rem;
-  border-left: 3px solid var(--imm-orange);
+  border-left: calc(var(--imm-line-width) * 3) var(--imm-border-style) var(--imm-orange);
   border-radius: 0 var(--imm-radius-sm) var(--imm-radius-sm) 0;
-  background: rgba(255, 69, 0, 0.07);
+  background: color-mix(in srgb, var(--imm-orange) 7%, transparent);
 }
 
 /* File structure */
-.df-purple { --df-tone: var(--imm-purple); color: #d27bff; }
+.df-purple { --df-tone: var(--imm-purple); color: var(--imm-purple); }
 
 .fs-card .fs-title {
   font-family: var(--imm-font-mono);
@@ -166,11 +166,11 @@
   fill: var(--imm-muted);
 }
 
-.fs-chip rect { fill: rgba(18, 26, 51, 0.9); stroke-width: 1; }
+.fs-chip rect { fill: color-mix(in srgb, var(--imm-navy-2) 90%, transparent); stroke-width: 1; }
 .fs-chip text { font-size: 10.5px; fill: var(--imm-text); }
 .fs-chip-cyan rect { stroke: var(--imm-line-strong); }
-.fs-chip-orange rect { stroke: rgba(255, 69, 0, 0.6); }
-.fs-chip-purple rect { stroke: rgba(179, 0, 255, 0.6); }
+.fs-chip-orange rect { stroke: color-mix(in srgb, var(--imm-orange) 60%, transparent); }
+.fs-chip-purple rect { stroke: color-mix(in srgb, var(--imm-purple) 60%, transparent); }
 
 .fs-head {
   font-family: var(--imm-font-display);
@@ -183,12 +183,12 @@
 
 .fs-link {
   fill: none;
-  stroke: rgba(230, 251, 255, 0.35);
+  stroke: color-mix(in srgb, var(--imm-text-strong) 35%, transparent);
   stroke-width: 1.4;
 }
 
 .fs-group {
-  fill: rgba(97, 218, 251, 0.03);
+  fill: color-mix(in srgb, var(--imm-cyan) 3%, transparent);
   stroke: var(--imm-line);
   stroke-dasharray: 5 4;
 }
@@ -217,10 +217,10 @@
 
 /* The domain library: the reusable 80%, set apart from the thin declarations */
 .fs-lib {
-  fill: rgba(97, 218, 251, 0.08);
+  fill: color-mix(in srgb, var(--imm-cyan) 8%, transparent);
   stroke: var(--imm-cyan);
   stroke-width: 2;
-  filter: drop-shadow(0 0 8px rgba(97, 218, 251, 0.45));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--imm-cyan) 45%, transparent));
 }
 
 .fs-lib-label {
@@ -232,14 +232,14 @@
 
 .fs-thin {
   fill: none;
-  stroke: rgba(230, 251, 255, 0.12);
+  stroke: color-mix(in srgb, var(--imm-text-strong) 12%, transparent);
 }
 
 /* Domain library rows and table: prominent, apart from the thin declarations */
 .df-doc .fs-pill-lib {
   padding: 0.4rem 1.1rem;
   font-size: 1.05rem;
-  color: var(--imm-ink);
+  color: var(--imm-on-accent);
   border-color: var(--imm-cyan);
   background: var(--imm-cyan);
   box-shadow: var(--imm-glow-sm);
@@ -252,9 +252,9 @@
 }
 
 .fs-table-lib {
-  border: 2px solid var(--imm-cyan);
+  border: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-cyan);
   box-shadow: var(--imm-glow-sm);
-  background: rgba(97, 218, 251, 0.07);
+  background: color-mix(in srgb, var(--imm-cyan) 7%, transparent);
 }
 
 .fs-table-lib td {
@@ -267,7 +267,7 @@
 }
 
 .fs-row-lib {
-  background: rgba(97, 218, 251, 0.05);
+  background: color-mix(in srgb, var(--imm-cyan) 5%, transparent);
 }
 
 .fs-badge {
@@ -278,11 +278,11 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--imm-ink);
+  color: var(--imm-on-accent);
   border-radius: 999px;
   background: var(--imm-cyan);
 }
 
 /* Code Generation: a command and its comment on one line, wrapping on narrow screens */
 .cg-command .code-block pre { white-space: pre-wrap; overflow-x: visible; }
-.code-trailing-comment { color: #6a9955; }
+.code-trailing-comment { color: var(--imm-muted); }

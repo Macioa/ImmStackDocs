@@ -1,0 +1,42 @@
+/* Christmas: deep evergreen, candy-cane red, gold and snow. Docs site only; the site's default. */
+:root[data-theme="christmas"] {
+  --imm-cyan: #e63946;
+  --imm-purple: #f4c542;
+  --imm-orange: #2a9d5c;
+  --imm-ink: #0b2418;
+  --imm-navy: #12361f;
+  --imm-navy-2: #0f2d1a;
+  --imm-text: #f6f1e7;
+  --imm-text-strong: #ffffff;
+  --imm-muted: rgba(246, 241, 231, 0.65);
+  --imm-danger: #ff6b6b;
+  --imm-success: #7bd88f;
+  --imm-warn: #f4c542;
+  --imm-info: #9fd3ff;
+  --imm-highlight: #f4c542;
+  --imm-on-accent: #ffffff;
+  --imm-line: rgba(244, 197, 66, 0.3);
+  --imm-line-strong: rgba(244, 197, 66, 0.6);
+  --imm-surface-sunken: rgba(5, 20, 12, 0.55);
+  --imm-page-bg:
+    radial-gradient(circle at 20% 10%, rgba(255, 255, 255, 0.08) 0 2px, transparent 3px) 0 0 / 60px 60px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.06) 0 1.5px, transparent 2.5px) 0 0 / 90px 90px,
+    linear-gradient(180deg, #0b2418, #12361f 60%, #1a4a2a);
+  --imm-glow-sm: 0 0 10px rgba(244, 197, 66, 0.35);
+  --imm-glow: 0 0 18px rgba(230, 57, 70, 0.3), 0 0 36px rgba(244, 197, 66, 0.18);
+  --imm-glow-hot: 0 0 16px rgba(244, 197, 66, 0.5);
+  --imm-blur: none;
+  --imm-radius-sm: 8px;
+  --imm-radius: 12px;
+  --imm-radius-lg: 16px;
+  --imm-border-width: 2px;
+  --imm-border-style: solid;
+  --imm-line-width: 1px;
+  --imm-font-display: Georgia, "Times New Roman", serif;
+  --imm-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-rive-filter: sepia(0.6) hue-rotate(80deg) saturate(1.6);
+  --imm-color-scheme: dark;
+  --imm-brand: repeating-linear-gradient(45deg, #e63946 0 10px, #ffffff 10px 20px);
+  --imm-accent: linear-gradient(90deg, #c1121f, #e63946);
+  --imm-accent-hot: linear-gradient(90deg, #e63946, #f4c542);
+}

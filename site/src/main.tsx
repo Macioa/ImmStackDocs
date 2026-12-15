@@ -14,8 +14,12 @@ import { createRoot } from "react-dom/client";
 import "@ant-design/v5-patch-for-react-19";
 // Display font fallback for systems without Copperplate; only downloaded when used.
 import "@fontsource/cinzel/latin-700.css";
+import "@theme/index.css";
+import { initTheme } from "@theme/themes";
 import "./index.css";
 import App from "./App.tsx";
+
+initTheme();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

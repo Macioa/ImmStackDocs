@@ -11,24 +11,35 @@
 import React from "react";
 import { ConfigProvider, Modal, theme } from "antd";
 import "./auth.css";
+import { currentTheme, themeColors, type ThemeName } from "@theme/themes";
+import { useThemeName } from "../ThemeSelect";
 
-// Dark neon theme matching the user avatar: navy surfaces, cyan primary
-export const authTheme = {
-  algorithm: theme.darkAlgorithm,
-  token: {
-    colorPrimary: "#61dafb",
-    colorLink: "#61dafb",
-    colorInfo: "#61dafb",
-    colorBgElevated: "#1a1a2e",
-    colorBgContainer: "#16213e",
-    colorBorder: "rgba(97, 218, 251, 0.35)",
-    borderRadius: 10,
-  },
+// The antd theme built from the active UI theme's colors
+export const authTheme = (name: ThemeName = currentTheme()) => {
+  const colors = themeColors(name);
+  return {
+    algorithm: colors.dark ? theme.darkAlgorithm : theme.defaultAlgorithm,
+    token: {
+      colorPrimary: colors.accent,
+      colorLink: colors.accent,
+      colorInfo: colors.info,
+      colorSuccess: colors.success,
+      colorError: colors.danger,
+      colorWarning: colors.warn,
+      colorText: colors.text,
+      colorBgElevated: colors.surface,
+      colorBgContainer: colors.surface2,
+      colorBorder: colors.lineStrong,
+      borderRadius: 10,
+    },
+  };
 };
 
 // Static message / notification toasts render outside any ConfigProvider; theme them too
 ConfigProvider.config({
-  holderRender: (children) => <ConfigProvider theme={authTheme}>{children}</ConfigProvider>,
+  holderRender: (children) => (
+    <ConfigProvider theme={authTheme()}>{children}</ConfigProvider>
+  ),
 });
 
 interface AuthModalProps {
@@ -39,18 +50,26 @@ interface AuthModalProps {
 }
 
 // Shared shell for the sign in and register panels
-export const AuthModal: React.FC<AuthModalProps> = ({ title, visible, onCancel, children }) => (
-  <ConfigProvider theme={authTheme}>
-    <Modal
-      title={<span className="auth-modal-title">{title}</span>}
-      open={visible}
-      onCancel={onCancel}
-      footer={null}
-      width={400}
-      centered
-      rootClassName="auth-modal"
-    >
-      {children}
-    </Modal>
-  </ConfigProvider>
-);
+export const AuthModal: React.FC<AuthModalProps> = ({
+  title,
+  visible,
+  onCancel,
+  children,
+}) => {
+  const themeName = useThemeName();
+  return (
+    <ConfigProvider theme={authTheme(themeName)}>
+      <Modal
+        title={<span className="auth-modal-title">{title}</span>}
+        open={visible}
+        onCancel={onCancel}
+        footer={null}
+        width={400}
+        centered
+        rootClassName="auth-modal"
+      >
+        {children}
+      </Modal>
+    </ConfigProvider>
+  );
+};

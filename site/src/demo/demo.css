@@ -4,7 +4,7 @@
   content: "(demo only)";
   display: block;
   margin-bottom: 8px;
-  color: #ff4d4f;
+  color: var(--imm-danger);
   font-weight: 700;
   font-size: 0.8rem;
   letter-spacing: 0.08em;
@@ -19,7 +19,7 @@
 
 .subtitle-beta {
   margin: 0;
-  color: var(--imm-orange, #ff4500);
+  color: var(--imm-orange);
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -30,7 +30,7 @@
 }
 
 .coming-soon {
-  color: #1890ff;
+  color: var(--imm-info);
 }
 
 /* Pre-release notice above the install panel */
@@ -45,8 +45,8 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--imm-orange, #ff4500);
-  border: 1px solid rgba(255, 69, 0, 0.55);
+  color: var(--imm-orange);
+  border: var(--imm-line-width) var(--imm-border-style) color-mix(in srgb, var(--imm-orange) 55%, transparent);
   border-radius: 999px;
-  background: rgba(255, 69, 0, 0.08);
+  background: color-mix(in srgb, var(--imm-orange) 8%, transparent);
 }

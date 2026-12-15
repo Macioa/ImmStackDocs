@@ -13,9 +13,9 @@
   display: flex;
   gap: 4px;
   padding: 4px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 999px;
-  background: rgba(13, 13, 26, 0.7);
+  background: color-mix(in srgb, var(--imm-ink) 70%, transparent);
   backdrop-filter: blur(8px);
   font: 600 0.75rem/1 var(--imm-font-body);
 }
@@ -29,7 +29,7 @@
 
 .pitch-switcher a[aria-current="page"] {
   background: var(--imm-accent);
-  color: var(--imm-ink);
+  color: var(--imm-on-accent);
 }
 
 /* Which layout this is, for picking: "1A · Bento rise" */
@@ -39,9 +39,9 @@
   left: 14px;
   bottom: max(12px, env(safe-area-inset-bottom));
   padding: 4px 10px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 999px;
-  background: rgba(13, 13, 26, 0.6);
+  background: color-mix(in srgb, var(--imm-ink) 60%, transparent);
   color: var(--imm-muted);
   font: 600 0.7rem/1.2 var(--imm-font-mono);
   letter-spacing: 0.04em;
@@ -82,9 +82,9 @@
 }
 
 .pitch-glass {
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: var(--imm-radius);
-  background: rgba(22, 33, 62, 0.55);
+  background: color-mix(in srgb, var(--imm-navy-2) 55%, transparent);
   backdrop-filter: blur(6px);
 }
 

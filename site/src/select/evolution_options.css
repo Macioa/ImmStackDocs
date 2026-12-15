@@ -38,11 +38,11 @@
 
 .ev2-points li {
   padding-left: 14px;
-  border-left: 2px solid var(--imm-line-strong);
+  border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-line-strong);
 }
 
 .ev2-points li:nth-child(2n) {
-  border-color: rgba(255, 69, 0, 0.6);
+  border-color: color-mix(in srgb, var(--imm-orange) 60%, transparent);
 }
 
 /* A: blueprint split */
@@ -56,9 +56,9 @@
 
 .ev2-a-frame {
   padding: 10px;
-  border: 1px solid var(--imm-line-strong);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
   border-radius: var(--imm-radius-lg);
-  background: rgba(13, 13, 26, 0.7);
+  background: color-mix(in srgb, var(--imm-ink) 70%, transparent);
   box-shadow: var(--imm-glow);
   transform: translateY(calc(var(--p) * -10svh));
 }
@@ -90,7 +90,7 @@
   place-items: center;
   width: 1.6em;
   height: 1.6em;
-  border: 1px solid var(--imm-cyan);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-cyan);
   border-radius: 50%;
   color: var(--imm-cyan);
   font: 700 0.75em/1 var(--imm-font-mono);
@@ -119,7 +119,7 @@
   gap: clamp(0.8rem, 2svh, 1.4rem);
   width: min(560px, 100%);
   padding: clamp(1rem, 3vw, 2rem);
-  background: rgba(13, 13, 26, 0.85);
+  background: color-mix(in srgb, var(--imm-ink) 85%, transparent);
   transform: translateY(calc(var(--p) * 30svh));
 }
 
@@ -151,11 +151,11 @@
 .ev2-points.left li {
   padding: 0 14px 0 0;
   border-left: 0;
-  border-right: 2px solid var(--imm-line-strong);
+  border-right: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-line-strong);
 }
 
 .ev2-points.left li:nth-child(2n) {
-  border-right-color: rgba(255, 69, 0, 0.6);
+  border-right-color: color-mix(in srgb, var(--imm-orange) 60%, transparent);
 }
 
 .ev2-points.right {
@@ -179,8 +179,8 @@
 }
 
 .ev2-d-stage .ev2-anim {
-  border: 1px solid var(--imm-line-strong);
-  background: rgba(13, 13, 26, 0.75);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+  background: color-mix(in srgb, var(--imm-ink) 75%, transparent);
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
   transform: rotateX(calc(var(--my) * -6deg + var(--p) * 30deg)) rotateY(calc(var(--mx) * 9deg));
 }
@@ -194,9 +194,9 @@
 
 .ev2-points.tiles li {
   padding: 8px 10px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 8px;
-  background: rgba(22, 33, 62, 0.6);
+  background: color-mix(in srgb, var(--imm-navy-2) 60%, transparent);
   opacity: calc(1 - var(--a) * (1 + var(--i) * 0.3));
   transform: translateY(calc(var(--a) * (var(--i) + 2) * 3svh));
 }
@@ -256,7 +256,7 @@
   height: 9px;
   border-radius: 50%;
   background: var(--imm-ink);
-  border: 2px solid var(--imm-cyan);
+  border: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-cyan);
 }
 
 .ev2-e-anim {
@@ -276,7 +276,7 @@
   left: 0;
   font: 700 clamp(5rem, 19vw, 18rem) / 1 var(--imm-font-display);
   color: transparent;
-  -webkit-text-stroke: 1px rgba(97, 218, 251, 0.18);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--imm-cyan) 18%, transparent);
   white-space: nowrap;
   transform: translate(calc(-8% + var(--p) * -30vw), -50%);
   pointer-events: none;
@@ -325,7 +325,7 @@
   .ev2-points.left li {
     padding: 0 0 0 14px;
     border-right: 0;
-    border-left: 2px solid var(--imm-line-strong);
+    border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-line-strong);
   }
 
   .ev2-points.tiles {

@@ -1,0 +1,40 @@
+/* Neo-Brutalism. Generated from the theme data; switch with setTheme("neo_brutalism") from @theme/themes. */
+:root[data-theme="neo_brutalism"] {
+  --imm-cyan: #ff5ca8;
+  --imm-purple: #3b82f6;
+  --imm-orange: #22c55e;
+  --imm-ink: #fff3d6;
+  --imm-navy: #ffffff;
+  --imm-navy-2: #ffffff;
+  --imm-text: #000000;
+  --imm-text-strong: #000000;
+  --imm-muted: #333333;
+  --imm-danger: #ef4444;
+  --imm-success: #16a34a;
+  --imm-warn: #f59e0b;
+  --imm-info: #3b82f6;
+  --imm-highlight: #000000;
+  --imm-on-accent: #000000;
+  --imm-line: #000000;
+  --imm-line-strong: #000000;
+  --imm-surface-sunken: #fef08a;
+  --imm-page-bg: #fff3d6;
+  --imm-glow-sm: 3px 3px 0 #000;
+  --imm-glow: 6px 6px 0 #000;
+  --imm-glow-hot: 6px 6px 0 #ff5ca8;
+  --imm-blur: none;
+  --imm-radius-sm: 0px;
+  --imm-radius: 0px;
+  --imm-radius-lg: 0px;
+  --imm-border-width: 3px;
+  --imm-border-style: solid;
+  --imm-line-width: 3px;
+  --imm-font-display: "Arial Black", Impact, sans-serif;
+  --imm-font-body: "Arial", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-rive-filter: saturate(1.8) contrast(1.3);
+  --imm-color-scheme: light;
+  --imm-brand: linear-gradient(#000, #000);
+  --imm-accent: linear-gradient(#ff5ca8, #ff5ca8);
+  --imm-accent-hot: linear-gradient(#3b82f6, #3b82f6);
+  --imm-surface: linear-gradient(#ffffff, #ffffff);
+}

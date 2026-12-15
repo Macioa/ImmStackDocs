@@ -71,7 +71,7 @@
 }
 
 .ring-lg { width: 80vmin; height: 80vmin; }
-.ring-sm { width: 52vmin; height: 52vmin; border-color: rgba(255, 69, 0, 0.35); border-style: dotted; }
+.ring-sm { width: 52vmin; height: 52vmin; border-color: color-mix(in srgb, var(--imm-orange) 35%, transparent); border-style: dotted; }
 
 .stripe {
   position: absolute;
@@ -86,7 +86,7 @@
 
 .mock-card {
   padding: 1.5rem;
-  border: 1px solid var(--imm-line-strong);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
   border-radius: var(--imm-radius-lg);
   background: var(--imm-surface-sunken);
   box-shadow: var(--imm-glow-sm);

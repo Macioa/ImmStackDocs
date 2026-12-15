@@ -1,0 +1,39 @@
+/* Schoolyard Chalk. Generated from the theme data; switch with setTheme("schoolyard_chalk") from @theme/themes. */
+:root[data-theme="schoolyard_chalk"] {
+  --imm-cyan: #ffd800;
+  --imm-purple: #f4f1e6;
+  --imm-orange: #ffb000;
+  --imm-ink: #2a4d38;
+  --imm-navy: #2f5940;
+  --imm-navy-2: #2a4d38;
+  --imm-text: #f4f1e6;
+  --imm-text-strong: #ffffff;
+  --imm-muted: rgba(244, 241, 230, 0.6);
+  --imm-danger: #ff9a8a;
+  --imm-success: #b8f5a0;
+  --imm-warn: #ffd800;
+  --imm-info: #9fd3ff;
+  --imm-highlight: #ffd800;
+  --imm-on-accent: #1a1a1a;
+  --imm-line: rgba(244, 241, 230, 0.35);
+  --imm-line-strong: rgba(244, 241, 230, 0.6);
+  --imm-surface-sunken: rgba(20, 40, 28, 0.5);
+  --imm-page-bg: radial-gradient(circle at 30% 20%, #3d6b4f, #2a4d38 70%);
+  --imm-glow-sm: 0 0 0 2px rgba(244, 241, 230, 0.15);
+  --imm-glow: 0 0 0 6px #8b5a2b, 0 0 0 9px #5c3a1a;
+  --imm-glow-hot: 0 0 12px rgba(255, 216, 0, 0.45);
+  --imm-blur: none;
+  --imm-radius-sm: 3px;
+  --imm-radius: 4px;
+  --imm-radius-lg: 6px;
+  --imm-border-width: 2px;
+  --imm-border-style: dashed;
+  --imm-line-width: 2px;
+  --imm-font-display: "Segoe Print", "Chalkboard SE", "Comic Sans MS", cursive;
+  --imm-font-body: "Chalkboard SE", "Comic Sans MS", "Segoe Print", cursive;
+  --imm-rive-filter: grayscale(1) brightness(1.8) contrast(1.2);
+  --imm-color-scheme: dark;
+  --imm-brand: linear-gradient(rgba(244, 241, 230, 0.6), rgba(244, 241, 230, 0.6));
+  --imm-accent: linear-gradient(#ffd800, #ffd800);
+  --imm-accent-hot: linear-gradient(#ffb000, #ffb000);
+}

@@ -7,14 +7,14 @@
   width: 2em;
   height: 2em;
   border-radius: 10px;
-  background: rgba(97, 218, 251, 0.12);
+  background: color-mix(in srgb, var(--imm-cyan) 12%, transparent);
   color: var(--imm-cyan);
   font-size: 1rem;
   flex: none;
 }
 
 .tk-icon.hot {
-  background: rgba(255, 69, 0, 0.15);
+  background: color-mix(in srgb, var(--imm-orange) 15%, transparent);
   color: var(--imm-orange);
 }
 
@@ -64,7 +64,7 @@
 
 .tk-card.tk-wide {
   grid-column: span 2;
-  border-color: rgba(255, 69, 0, 0.35);
+  border-color: color-mix(in srgb, var(--imm-orange) 35%, transparent);
 }
 
 .tk-card:nth-child(7) {
@@ -112,7 +112,7 @@
   border-radius: 50%;
   aspect-ratio: 1;
   align-content: center;
-  background: radial-gradient(circle, rgba(255, 69, 0, 0.25), rgba(13, 13, 26, 0.6) 70%);
+  background: radial-gradient(circle, color-mix(in srgb, var(--imm-orange) 25%, transparent), color-mix(in srgb, var(--imm-ink) 60%, transparent) 70%);
   box-shadow: var(--imm-glow-hot);
   color: var(--imm-text-strong);
   font-size: 0.75rem;
@@ -132,9 +132,9 @@
   align-items: center;
   gap: 6px;
   padding: 6px 12px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 999px;
-  background: rgba(13, 13, 26, 0.8);
+  background: color-mix(in srgb, var(--imm-ink) 80%, transparent);
   white-space: nowrap;
   font-size: clamp(0.75rem, 0.9vw, 0.9rem);
   transform: rotate(var(--angle)) translateY(calc(var(--r) * -1)) rotate(calc(var(--angle) * -1));
@@ -174,10 +174,10 @@
 
 .tk-laptop {
   inset: 4% 12% 22% 0;
-  border: 10px solid #2b2f4a;
+  border: calc(var(--imm-line-width) * 10) var(--imm-border-style) var(--imm-line-strong);
   border-bottom-width: 18px;
   border-radius: 14px;
-  background: linear-gradient(160deg, #10172e, #1d1240);
+  background: linear-gradient(160deg, var(--imm-navy-2), var(--imm-navy-2));
   box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
 }
 
@@ -200,7 +200,7 @@
 .tk-device-stage i {
   height: 12px;
   border-radius: 6px;
-  background: rgba(97, 218, 251, 0.18);
+  background: color-mix(in srgb, var(--imm-cyan) 18%, transparent);
 }
 
 .tk-device-stage i:nth-of-type(2) {
@@ -209,7 +209,7 @@
 
 .tk-device-stage i:nth-of-type(3) {
   width: 45%;
-  background: rgba(255, 69, 0, 0.3);
+  background: color-mix(in srgb, var(--imm-orange) 30%, transparent);
 }
 
 .tk-phone {
@@ -217,9 +217,9 @@
   bottom: 0;
   width: 26%;
   height: 72%;
-  border: 6px solid #3a3f62;
+  border: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-line-strong);
   border-radius: 22px;
-  background: linear-gradient(170deg, #1a1440, #0c1a2c);
+  background: linear-gradient(170deg, var(--imm-navy-2), var(--imm-navy-2));
   box-shadow: 0 30px 50px rgba(0, 0, 0, 0.55);
 }
 
@@ -231,12 +231,12 @@
   width: 18%;
   aspect-ratio: 1;
   border-radius: 10px;
-  background: linear-gradient(135deg, #ff4500, #b300ff);
-  box-shadow: 0 0 0 6px rgba(255, 69, 0, 0.18), var(--imm-glow-hot);
+  background: linear-gradient(135deg, var(--imm-orange), var(--imm-purple));
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--imm-orange) 18%, transparent), var(--imm-glow-hot);
 }
 
 .tk-chip b {
-  color: #fff;
+  color: var(--imm-text-strong);
 }
 
 .tk-device-list {
@@ -405,9 +405,9 @@
   display: flex;
   align-items: flex-end;
   padding: 14px 18px;
-  border: 1px solid var(--imm-line-strong);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
   border-radius: 14px;
-  background: linear-gradient(140deg, rgba(97, 218, 251, 0.18), rgba(179, 0, 255, 0.18));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--imm-cyan) 18%, transparent), color-mix(in srgb, var(--imm-purple) 18%, transparent));
   backdrop-filter: blur(3px);
   color: var(--imm-text-strong);
   font: 700 clamp(0.8rem, 1vw, 1rem) / 1 var(--imm-font-mono);
@@ -417,7 +417,7 @@
 }
 
 .tk-sheet:nth-child(odd) {
-  background: linear-gradient(140deg, rgba(255, 69, 0, 0.2), rgba(179, 0, 255, 0.16));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--imm-orange) 20%, transparent), color-mix(in srgb, var(--imm-purple) 16%, transparent));
 }
 
 .tk-stack-copy {
@@ -429,7 +429,7 @@
 .tk-cmd {
   justify-self: start;
   padding: 8px 14px;
-  border: 1px solid var(--imm-line);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
   border-radius: 8px;
   background: var(--imm-surface-sunken);
   color: var(--imm-cyan);

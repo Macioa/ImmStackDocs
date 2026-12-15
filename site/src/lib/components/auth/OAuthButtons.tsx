@@ -161,10 +161,10 @@ const MicrosoftIcon = () => (
 const PROVIDER_ICONS: Record<string, React.ReactNode> = {
   google: <GoogleIcon />,
   microsoft: <MicrosoftIcon />,
-  github: <GithubOutlined style={{ color: "#fff" }} />,
+  github: <GithubOutlined style={{ color: "var(--imm-text-strong)" }} />,
   discord: <DiscordOutlined style={{ color: "#5865F2" }} />,
   linkedin: <LinkedinFilled style={{ color: "#0A66C2" }} />,
-  x: <XOutlined style={{ color: "#fff" }} />,
+  x: <XOutlined style={{ color: "var(--imm-text-strong)" }} />,
   facebook: <FacebookFilled style={{ color: "#1877F2" }} />,
 };
 

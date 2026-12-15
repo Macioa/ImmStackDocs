@@ -39,11 +39,11 @@
 
 .ev2-points li {
   padding-left: 14px;
-  border-left: 2px solid var(--imm-line-strong);
+  border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-line-strong);
 }
 
 .ev2-points li:nth-child(2n) {
-  border-color: rgba(255, 69, 0, 0.6);
+  border-color: color-mix(in srgb, var(--imm-orange) 60%, transparent);
 }
 
 /* F: outline word */
@@ -59,7 +59,7 @@
   left: 0;
   font: 700 clamp(5rem, 19vw, 18rem) / 1 var(--imm-font-display);
   color: transparent;
-  -webkit-text-stroke: 1px rgba(97, 218, 251, 0.18);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--imm-cyan) 18%, transparent);
   white-space: nowrap;
   transform: translate(calc(-8% + var(--p) * -30vw), -50%);
   pointer-events: none;

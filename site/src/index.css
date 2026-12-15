@@ -3,7 +3,7 @@
   color-scheme: dark;
   font: 400 16px/1.5 var(--imm-font-body);
   color: var(--imm-text);
-  background: #242424;
+  background: var(--imm-page-bg);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -23,7 +23,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background: #242424;
+  background: var(--imm-page-bg);
 }
 
 /* Glow behind the content on its own fixed layer: the compositor scrolls past it
@@ -37,17 +37,17 @@ body::before {
   background:
     radial-gradient(
       ellipse 60% 40% at 15% 0%,
-      rgba(97, 218, 251, 0.12),
+      color-mix(in srgb, var(--imm-cyan) 12%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 50% 40% at 90% 10%,
-      rgba(179, 0, 255, 0.12),
+      color-mix(in srgb, var(--imm-purple) 12%, transparent),
       transparent 70%
     ),
     radial-gradient(
       ellipse 70% 50% at 50% 100%,
-      rgba(255, 69, 0, 0.08),
+      color-mix(in srgb, var(--imm-orange) 8%, transparent),
       transparent 70%
     );
 }

@@ -9,19 +9,19 @@
  * ```
  */
 
-const CYAN = "#61dafb", ORANGE = "#ff4500", PURPLE = "#d27bff", RED = "#ff5c7a", GREEN = "#5cffa8";
+const CYAN = "var(--imm-cyan)", ORANGE = "var(--imm-orange)", PURPLE = "var(--imm-purple)", RED = "var(--imm-danger)", GREEN = "var(--imm-success)";
 
 const Defs = ({ id }: { id: string }) => (
   <defs>
-    <marker id={`${id}-hc`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="#61dafb"/></marker>
-    <marker id={`${id}-ho`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="#ff4500"/></marker>
-    <marker id={`${id}-hr`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" fill="#ff5c7a"/></marker>
+    <marker id={`${id}-hc`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-cyan)" }}/></marker>
+    <marker id={`${id}-ho`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-orange)" }}/></marker>
+    <marker id={`${id}-hr`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1L9 5 0 9z" style={{ fill: "var(--imm-danger)" }}/></marker>
   </defs>
 );
 
 const Cross = ({ x, y }: { x: number; y: number }) => (
   <g>
-    <circle cx={x} cy={y} r="11" style={{ fill: "rgba(255,92,122,.18)", stroke: RED }}/>
+    <circle cx={x} cy={y} r="11" style={{ fill: "color-mix(in srgb, var(--imm-danger) 18%, transparent)", stroke: RED }}/>
     <path d={`M${x - 5} ${y - 5}L${x + 5} ${y + 5}M${x + 5} ${y - 5}L${x - 5} ${y + 5}`} style={{ stroke: RED, strokeWidth: 2 }}/>
   </g>
 );
@@ -33,7 +33,7 @@ const BrowserAnatomy = () => (
     <Defs id="vc1a"/>
     <rect x="20" y="16" width="860" height="388" rx="10" className="box"/>
     <path d="M20 52H880" className="rule"/>
-    {[40, 58, 76].map((x) => <circle key={x} cx={x} cy="34" r="5" style={{ fill: "rgba(230,251,255,.25)" }}/>)}
+    {[40, 58, 76].map((x) => <circle key={x} cx={x} cy="34" r="5" style={{ fill: "color-mix(in srgb, var(--imm-text-strong) 25%, transparent)" }}/>)}
     <rect x="100" y="23" width="360" height="22" rx="11" className="box c"/>
     <text x="280" y="38" textAnchor="middle" className="code mono">https://app.example.com</text>
 
@@ -42,11 +42,11 @@ const BrowserAnatomy = () => (
     <text x="169" y="119" textAnchor="middle" className="code mono">&lt;Kind&gt;VaultPanel</text>
     <text x="169" y="138" textAnchor="middle" className="lbl">Redux · cookies · localStorage</text>
 
-    <rect x="44" y="196" width="250" height="64" rx="6" style={{ fill: "rgba(255,92,122,.12)", stroke: RED, strokeDasharray: "5 4" }}/>
+    <rect x="44" y="196" width="250" height="64" rx="6" style={{ fill: "color-mix(in srgb, var(--imm-danger) 12%, transparent)", stroke: RED, strokeDasharray: "5 4" }}/>
     <text x="169" y="220" textAnchor="middle" className="t" style={{ fill: RED }}>Malicious script</text>
     <text x="169" y="240" textAnchor="middle" className="lbl">XSS bug or compromised npm package</text>
 
-    <rect x="470" y="70" width="390" height="300" rx="8" style={{ fill: "rgba(210,123,255,.06)", stroke: PURPLE, strokeWidth: 2 }}/>
+    <rect x="470" y="70" width="390" height="300" rx="8" style={{ fill: "color-mix(in srgb, var(--imm-purple) 6%, transparent)", stroke: PURPLE, strokeWidth: 2 }}/>
     <text x="490" y="94" className="t" style={{ fill: PURPLE }}>iframe · vault.example.com</text>
     <text x="490" y="112" className="lbl">separate origin: CSP default-src 'none'</text>
     <rect x="510" y="150" width="310" height="120" rx="8" className="box p" style={{ strokeDasharray: "6 4" }}/>
@@ -104,7 +104,7 @@ const ServerAnatomy = () => (
     <text x="180" y="344" textAnchor="middle" className="lbl">Ecto type redact: true</text>
     <path d="M180 220V256" className="join" markerEnd="url(#vc1b-hc)"/>
 
-    <rect x="470" y="250" width="400" height="120" rx="10" style={{ fill: "rgba(255,92,122,.10)", stroke: RED, strokeDasharray: "5 4" }}/>
+    <rect x="470" y="250" width="400" height="120" rx="10" style={{ fill: "color-mix(in srgb, var(--imm-danger) 10%, transparent)", stroke: RED, strokeDasharray: "5 4" }}/>
     <text x="670" y="276" textAnchor="middle" className="t" style={{ fill: RED }}>Leaked dump or backup</text>
     <text x="670" y="302" textAnchor="middle" className="code mono">ct 7c1e0b… · ct e88a41… · ct 3b6d92…</text>
     <text x="670" y="328" textAnchor="middle" className="lbl">only ciphertext: the key never leaves the API</text>
@@ -145,7 +145,7 @@ const ThreatCard = ({ t, x, y }: { t: Threat; x: number; y: number }) => {
       <path d={`M${x + 16} ${y + 60}H${x + CARD_W - 16}`} className="rule"/>
       <text x={x + 16} y={y + 82} className="code">{t.barrier[0]}</text>
       <text x={x + 16} y={y + 100} className="code">{t.barrier[1]}</text>
-      <rect x={x + 16} y={y + 114} width="92" height="24" rx="12" style={{ fill: blocked ? "rgba(92,255,168,.12)" : "rgba(255,69,0,.12)", stroke: col }}/>
+      <rect x={x + 16} y={y + 114} width="92" height="24" rx="12" style={{ fill: blocked ? "color-mix(in srgb, var(--imm-success) 12%, transparent)" : "color-mix(in srgb, var(--imm-orange) 12%, transparent)", stroke: col }}/>
       <text x={x + 62} y={y + 130} textAnchor="middle" className="lbl" style={{ fill: col, fontWeight: 700 }}>{t.verdict}</text>
     </g>
   );

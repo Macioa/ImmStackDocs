@@ -29,6 +29,7 @@ export default defineConfig({
       "@state": src("lib/state"),
       "@requests": src("lib/requests"),
       "@components": src("lib/components"),
+      "@theme": src("lib/theme"),
       // DEMO ONLY: fake passkey ceremonies instead of WebAuthn
       ithibati: src("demo/ithibati.ts"),
     },

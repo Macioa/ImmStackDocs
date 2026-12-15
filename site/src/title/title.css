@@ -29,7 +29,7 @@
   content: "Immutable Stack";
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(transparent 0 2px, rgba(13, 13, 26, 0.55) 2px 3px);
+  background: repeating-linear-gradient(transparent 0 2px, color-mix(in srgb, var(--imm-ink) 55%, transparent) 2px 3px);
   background-size: 100% 6px;
   -webkit-background-clip: text;
   background-clip: text;
@@ -48,11 +48,11 @@
   z-index: 0;
   opacity: 0;
   -webkit-text-fill-color: transparent;
-  -webkit-text-stroke: 1px rgba(97, 218, 251, 0.45);
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--imm-cyan) 45%, transparent);
 }
 
 .title-fx-layer.echo.b {
-  -webkit-text-stroke-color: rgba(255, 69, 0, 0.4);
+  -webkit-text-stroke-color: color-mix(in srgb, var(--imm-orange) 40%, transparent);
 }
 
 .title-fx-layer.glitch {
