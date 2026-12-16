@@ -1,6 +1,7 @@
 /**
  * The compact install panel: Windows, macOS and Linux icons; picking one swaps them for its one-line
- * install command (from imm_stack_install) with a copy button and a back button.
+ * install command (from imm_stack_install) with a copy button and a back button. Platforms not yet
+ * live show dimmed with a Coming Soon tooltip.
  *
  * @module install/Install
  * @example
@@ -18,9 +19,6 @@ import {
 } from "@ant-design/icons";
 import "./install.css";
 
-/** Off until the installer ships: the OS buttons show dimmed, like the signed-out avatar. */
-const INSTALL_ENABLED = false;
-
 const RAW = "https://raw.githubusercontent.com/Macioa/imm_stack_install/main";
 
 const LinuxIcon = () => (
@@ -36,6 +34,7 @@ const PLATFORMS = [
     icon: <WindowsFilled />,
     shell: "PowerShell",
     command: `irm ${RAW}/install.ps1 | iex`,
+    live: true,
   },
   {
     key: "mac",
@@ -43,6 +42,7 @@ const PLATFORMS = [
     icon: <AppleFilled />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
+    live: false,
   },
   {
     key: "linux",
@@ -50,6 +50,7 @@ const PLATFORMS = [
     icon: <LinuxIcon />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
+    live: true,
   },
 ];
 
@@ -91,11 +92,11 @@ export const Install = () => {
               <button
                 key={platform.key}
                 type="button"
-                className={`install-platform ${INSTALL_ENABLED ? "" : "coming-soon"}`}
+                className={`install-platform ${platform.live ? "" : "coming-soon"}`}
                 aria-label={platform.label}
-                aria-disabled={!INSTALL_ENABLED}
-                title={INSTALL_ENABLED ? platform.label : "Coming Soon!"}
-                onClick={() => INSTALL_ENABLED && setOpen(platform.key)}
+                aria-disabled={!platform.live}
+                title={platform.live ? platform.label : "Coming Soon!"}
+                onClick={() => platform.live && setOpen(platform.key)}
               >
                 {platform.icon}
               </button>
