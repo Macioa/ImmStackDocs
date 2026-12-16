@@ -5,7 +5,7 @@ The Immutable Stack is generated with Phoenix's umbrella app generator. Code is 
 * Thin Server Declaration (10%)
 * Thin Client Declaration (10%)
 <br><br>
-![general file structure diagram](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/filestructure.drawio.svg)
+![general file structure diagram](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/filestructure.drawio.svg)
 
 ## Notable back end folders:
 * **database migrations** - `my_app_umbrella/apps/my_app/priv/repo/migrations` - Table definitions

@@ -13,7 +13,7 @@ Elixir Phoenix provides extensive out-of-the-box tooling for back-end systems. W
 
 This, coupled with Elixir's strong language paradigms, make Phoenix a great choice for both IOT and distributed back ends, providing a simple path from a monolithic back end to a distributed system.
 
-For example, I can create a worker queue that runs on my http server. When the worker queue starts pulling too many resources from the server, I can make a slight change to my configuration and split the queue to a dedicated server. If the queue outgrows this server, I can cluster the queue or migrate the task to a cloud worker. The ease with which I can do so is determined by [how I made the worker itself](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md).
+For example, I can create a worker queue that runs on my http server. When the worker queue starts pulling too many resources from the server, I can make a slight change to my configuration and split the queue to a dedicated server. If the queue outgrows this server, I can cluster the queue or migrate the task to a cloud worker. The ease with which I can do so is determined by [how I made the worker itself](https://github.com/Macioa/ImmStackDocs/blob/master/composability.md).
 
 ### Front end
 
@@ -21,10 +21,10 @@ By default Immutable Stack uses React for a web-centric interface, but the same 
 
 The browser-driven front end makes distribution easy across environments and provides a strong security layer for front-ends.
 
-![single server](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/singleserver.drawio.svg)
+![single server](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/singleserver.drawio.svg)
 
-![distributed system](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/distributed.drawio.svg)
+![distributed system](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/distributed.drawio.svg)
 
 ## See also
-* [Dataflow in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/dataflow.md)
-* [Composability in ImmutableStack](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md)
+* [Dataflow in ImmutableStack](https://github.com/Macioa/ImmStackDocs/blob/master/dataflow.md)
+* [Composability in ImmutableStack](https://github.com/Macioa/ImmStackDocs/blob/master/composability.md)
