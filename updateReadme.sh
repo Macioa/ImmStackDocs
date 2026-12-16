@@ -2,7 +2,7 @@ rm -rf ~/git/readme && \
 mkdir -p ~/git/readme && \
 cd ~/git/readme && \
 
-git clone https://github.com/Macioa/ImmutableStuff && \
+git clone https://github.com/Macioa/ImmStackDocs && \
 git clone https://github.com/Macioa/ImmutableStack && \
 git clone https://github.com/Macioa/homebrew-immutable && \
 
