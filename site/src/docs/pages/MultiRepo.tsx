@@ -12,6 +12,7 @@
 import type { ReactNode } from "react";
 import { CodeBlock } from "./CodeBlock";
 import { FanoutDiagram, MultiRepoIcon } from "./MultiRepoDiagrams";
+import { PuzzleLanes } from "./PuzzleLanes";
 import "./dataflow.css";
 import "./code.css";
 import "./multirepo.css";
@@ -250,6 +251,11 @@ export const MultiRepo = () => (
     <section className="mr-card">
       <h2 className="mr-centered">The Umbrella Mono-Multi Repo</h2>
       <FanoutDiagram />
+    </section>
+
+    <section className="mr-card">
+      <h2 className="mr-centered">One commit, One push, routed to the right place</h2>
+      <PuzzleLanes />
     </section>
 
     <section className="mr-card mr-prereq">

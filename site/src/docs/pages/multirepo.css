@@ -111,3 +111,103 @@
 @media (max-width: 600px) {
   .mr-icon { display: none; }
 }
+
+/* One commit, one push: lib's pieces and the ui/web arrangements built from them */
+.mr-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mr-lane { display: flex; flex-direction: column; }
+
+.mr-lane-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: var(--imm-navy-2);
+}
+
+.mr-lane-card svg { display: block; width: 100%; height: auto; }
+
+.mr-lane-role {
+  color: var(--imm-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mr-lane-repo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  color: var(--imm-text-strong);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.mr-lane-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.mr-f-bg-cyan { background: var(--imm-cyan); }
+.mr-f-bg-orange { background: var(--imm-orange); }
+.mr-f-bg-purple { background: var(--imm-purple); }
+
+.mr-lanes-legend {
+  margin-top: 0.8rem;
+  color: var(--imm-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.mr-lanes-legend i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  margin-right: 0.3rem;
+  border-radius: 3px;
+  background: var(--imm-success);
+  vertical-align: -1px;
+}
+
+.mr-pc-fetch { --mr-tone: var(--imm-cyan); }
+.mr-pc-list { --mr-tone: var(--imm-purple); }
+.mr-pc-page { --mr-tone: var(--imm-orange); }
+.mr-pc-audit { --mr-tone: var(--imm-info); }
+.mr-pc-archive { --mr-tone: var(--imm-success); }
+
+.mr-pc {
+  fill: color-mix(in srgb, var(--mr-tone) 28%, var(--imm-navy));
+  stroke: var(--mr-tone);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.mr-pc-new .mr-pc { stroke-width: 4; filter: drop-shadow(0 0 6px var(--imm-success)); }
+
+.mr-pc-label {
+  fill: var(--imm-text-strong);
+  font-family: var(--imm-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.mr-pc-badge { fill: var(--imm-success); }
+
+.mr-pc-badge-text {
+  fill: var(--imm-on-accent);
+  font: 700 13px var(--imm-font-body);
+  text-anchor: middle;
+}
+
+@media (max-width: 800px) {
+  .mr-lanes { grid-template-columns: 1fr; }
+}
