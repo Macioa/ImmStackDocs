@@ -182,12 +182,15 @@
   }
 }
 
-/* Narrow screens: clear the fixed Docs and account buttons above the title, and drop the install panel */
+/* Narrow screens: clear the fixed Docs and account buttons above the title */
 @media (max-width: 600px) {
   .hero {
     padding-top: 5rem;
   }
+}
 
+/* Touch devices (phones, tablets): drop the install panel. Desktop keeps it at any window width */
+@media (hover: none) and (pointer: coarse) {
   .install {
     display: none;
   }
