@@ -44,12 +44,33 @@ const FanoutApp = ({ name, tone, index }: { name: string; tone: string; index: n
 };
 
 export const FanoutDiagram = () => (
-  <svg className="mr-diagram" viewBox="0 0 900 360" role="img" aria-label="immgit routes one command from the umbrella to every app repo">
+  <svg
+    className="mr-diagram"
+    viewBox="-210 0 1110 360"
+    role="img"
+    aria-label="Changes go into the umbrella app, and immgit push routes them to every app repo"
+  >
     <defs>
       <marker id="mr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
         <path d="M0,0L10,5L0,10z" className="mr-muted" />
       </marker>
     </defs>
+    <rect x="-190" y="30" width="170" height="70" rx="10" className="mr-box" />
+    <text x="-105" y="60" textAnchor="middle" fontSize="14" fontWeight="700" className="mr-strong">
+      changes
+    </text>
+    <text x="-105" y="82" textAnchor="middle" fontSize="11" className="mr-muted">
+      edits across apps
+    </text>
+    <path d="M-20,65 L36,65" className="mr-flow mr-s-orange" markerEnd="url(#mr-arrow)" />
+    <rect x="40" y="30" width="210" height="70" rx="14" className="mr-hub" />
+    <text x="145" y="60" textAnchor="middle" fontSize="15" fontWeight="700" className="mr-strong">
+      umbrella app
+    </text>
+    <text x="145" y="82" textAnchor="middle" fontSize="11" className="mr-muted">
+      my_proj_umbrella
+    </text>
+    <path d="M145,100 L145,136" className="mr-flow mr-s-cyan" markerEnd="url(#mr-arrow)" />
     <rect x="40" y="140" width="210" height="80" rx="14" className="mr-hub" />
     <text x="145" y="172" textAnchor="middle" fontSize="15" fontWeight="700" className="mr-strong">
       $ immgit push

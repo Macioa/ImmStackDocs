@@ -247,6 +247,11 @@ export const MultiRepo = () => (
   <div className="df-doc">
     <div className="mr-intro">Intro goes here.</div>
 
+    <section className="mr-card">
+      <h2 className="mr-centered">The Umbrella Mono-Multi Repo</h2>
+      <FanoutDiagram />
+    </section>
+
     <section className="mr-card mr-prereq">
       <h2>Before you start</h2>
       <ul>
@@ -260,11 +265,6 @@ export const MultiRepo = () => (
           A user or org to hold the repos, e.g. <code>github.com/my_org</code>
         </li>
       </ul>
-    </section>
-
-    <section className="mr-card">
-      <h2>What you'll set up</h2>
-      <FanoutDiagram />
     </section>
 
     {SECTIONS.map((section, index) => (

@@ -30,6 +30,11 @@
   margin: 0 0 0.5rem;
 }
 
+.df-doc .mr-card > h2.mr-centered {
+  justify-content: center;
+  text-align: center;
+}
+
 .mr-prereq {
   border-left: calc(var(--imm-line-width) * 4) var(--imm-border-style) var(--imm-warn);
 }
