@@ -1,0 +1,262 @@
+/* Mirrors .user-menu on the left edge */
+.docs-menu {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 1000;
+}
+
+.doc-frame {
+  width: 100%;
+  height: 70vh;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.docs-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.docs-label {
+  border: none;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* Docs label: DO/CS split tone, each half fading within its own colour family (DO cyan, CS
+   orange) as one solid colour so they never match; a breathing neon glow on the word; cyan and
+   orange glitch slices every few seconds, rapid on hover */
+.docs-label-text {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 0 3px color-mix(in srgb, var(--imm-cyan) 55%, transparent)) drop-shadow(0 0 8px color-mix(in srgb, var(--imm-orange) 35%, transparent));
+}
+
+.docs-label-do {
+  color: var(--imm-cyan);
+}
+
+.docs-label-cs {
+  color: var(--imm-orange);
+}
+
+.docs-label-text::before,
+.docs-label-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 100% 0);
+  pointer-events: none;
+}
+
+.docs-label-text::before {
+  color: var(--imm-cyan);
+}
+
+.docs-label-text::after {
+  color: var(--imm-orange);
+}
+
+.docs-label:hover .docs-label-text,
+.docs-label:focus-visible .docs-label-text {
+  filter: drop-shadow(0 0 5px var(--imm-cyan)) drop-shadow(0 0 16px color-mix(in srgb, var(--imm-orange) 70%, transparent));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .docs-label-text {
+    animation: docs-label-breathe 3s ease-in-out infinite;
+  }
+
+  .docs-label-do {
+    animation: docs-label-do-tone 6s ease-in-out infinite;
+  }
+
+  .docs-label-cs {
+    animation: docs-label-cs-tone 6s ease-in-out infinite;
+  }
+
+  .docs-label-text::before {
+    animation: docs-label-glitch-a 3s steps(1) infinite;
+  }
+
+  .docs-label-text::after {
+    animation: docs-label-glitch-b 3s steps(1) infinite;
+  }
+
+  .docs-label:hover .docs-label-text::before,
+  .docs-label:hover .docs-label-text::after {
+    animation-duration: 0.5s;
+  }
+}
+
+@keyframes docs-label-breathe {
+  50% {
+    filter: drop-shadow(0 0 5px color-mix(in srgb, var(--imm-cyan) 85%, transparent)) drop-shadow(0 0 14px color-mix(in srgb, var(--imm-orange) 55%, transparent));
+  }
+}
+
+@keyframes docs-label-do-tone {
+  50% { color: var(--imm-cyan); }
+}
+
+@keyframes docs-label-cs-tone {
+  50% { color: var(--imm-highlight); }
+}
+
+@keyframes docs-label-glitch-a {
+  0%, 86%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  88% { clip-path: inset(10% 0 50% 0); transform: translate(-2px, 0); }
+  93% { clip-path: inset(60% 0 5% 0); transform: translate(2px, 0); }
+}
+
+@keyframes docs-label-glitch-b {
+  0%, 87%, 100% { clip-path: inset(0 0 100% 0); transform: none; }
+  90% { clip-path: inset(35% 0 30% 0); transform: translate(2px, 0); }
+  95% { clip-path: inset(5% 0 70% 0); transform: translate(-2px, 0); }
+}
+
+/* Docs pages: just the logo up top, then the page */
+.doc-hero {
+  /* Top edge lines up with the fixed docs button; the space goes below the logo */
+  padding-block: max(16px, env(safe-area-inset-top)) clamp(1rem, 3vh, 2rem);
+}
+
+/* The docs column: one centered, readable width the page and footer share */
+/* .sections.doc-main outranks App.css's wide-screen .sections split, whatever order the build emits them */
+.sections.doc-main {
+  /* One column: the 3fr/2fr .sections split held the old side index */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: stretch;
+  width: 100%;
+  max-width: none;
+  margin: 0 auto 1rem;
+}
+
+.doc-page {
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.doc-page > p {
+  max-width: 70ch;
+  margin: 0;
+}
+
+/* The page wrapper's top padding would push the logo below the docs button */
+#root:has(.doc-hero) {
+  padding-top: 0;
+  /* Docs pages size to .doc-main, not the home page's 1280px column */
+  max-width: none;
+}
+
+/* Site footer: every docs page, small and dense, as many columns as fit */
+.doc-footer {
+  width: 100%;
+  box-sizing: border-box;
+  /* Sits at the bottom of a short page */
+  margin-top: auto;
+  padding: 0.5rem clamp(0.5rem, 2vw, 1.5rem);
+  border-top: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+}
+
+.doc-index {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem 0.9rem;
+  max-width: 64rem;
+  margin: 0.5rem auto 0;
+  text-align: left;
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.doc-index-section {
+  flex: 0 1 8.5rem;
+  min-width: 0;
+}
+
+.doc-index h2 {
+  margin: 0 0 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--imm-muted);
+}
+
+.doc-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.doc-index a,
+.doc-index .doc-pending {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.doc-index a {
+  color: var(--imm-cyan);
+}
+
+/* Module docs sit last and quiet: the guides read first */
+.doc-index-modules {
+  font-size: 0.65rem;
+  opacity: 0.75;
+}
+
+.doc-index-modules details {
+  margin: 0 0 0.2rem 0.4rem;
+}
+
+.doc-index-modules summary {
+  cursor: pointer;
+  color: var(--imm-muted);
+}
+
+.doc-index-modules details ul {
+  max-height: 10rem;
+  overflow-y: auto;
+  padding-left: 0.4rem;
+}
+
+/* The menu row's link fills the row */
+.docs-drawer .ant-menu-title-content > a {
+  display: block;
+}
+
+/* A page's figure (sections.ts `image`), e.g. the architecture animation */
+.doc-figure {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 1rem;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: color-mix(in srgb, var(--imm-ink) 60%, transparent);
+}
+
+/* a page not written yet, listed without a link */
+.doc-pending {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* Wide screens: the docs column takes 80% of the window; phones keep the full width */
+@media (min-width: 900px) {
+  .sections.doc-main {
+    width: 80%;
+  }
+}

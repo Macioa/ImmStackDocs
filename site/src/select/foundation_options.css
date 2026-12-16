@@ -1,0 +1,496 @@
+/* TEMPORARY pitch 5 options. --p: -1 (above) .. 0 (centred) .. 1 (below); --a = |--p|;
+   --mx / --my: pointer, -1..1. Every option fits one window (deck.css rule). */
+
+.deck-slide[class*="fo2-"] {
+  --stone: linear-gradient(90deg, var(--imm-text), var(--imm-text) 45%, var(--imm-text) 60%, var(--imm-muted));
+  --flutes: repeating-linear-gradient(90deg, var(--imm-text) 0 7px, var(--imm-muted) 7px 9px);
+}
+
+/* A: temple */
+.deck-slide.fo2-a {
+  justify-items: center;
+}
+
+.fo2-temple {
+  display: grid;
+  justify-items: center;
+  width: min(1100px, 100%);
+}
+
+.fo2-pediment {
+  width: 100%;
+  padding: clamp(2.4rem, 7svh, 4.5rem) 12% clamp(0.8rem, 2svh, 1.2rem);
+  clip-path: polygon(50% 0, 100% 62%, 100% 100%, 0 100%, 0 62%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--imm-cyan) 22%, transparent), color-mix(in srgb, var(--imm-purple) 22%, transparent));
+  border-bottom: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-muted);
+  text-align: center;
+  font-size: clamp(1.6rem, 3.4vw, 3.2rem);
+  transform: translateY(calc(var(--p) * -24svh));
+}
+
+.fo2-colonnade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 28px);
+  width: 94%;
+}
+
+.fo2-bay {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 10px;
+}
+
+.fo2-column {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+  transform: translateY(calc(var(--a) * (var(--i) % 2 + 1) * 30svh));
+}
+
+.fo2-column .cap {
+  width: 62%;
+  height: 14px;
+  border-radius: 3px;
+  background: var(--stone);
+}
+
+.fo2-column .shaft {
+  width: 40%;
+  height: min(26svh, 220px);
+  background: var(--flutes);
+  box-shadow: inset -8px 0 14px rgba(0, 0, 0, 0.35);
+}
+
+.fo2-column .foot {
+  width: 58%;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--stone);
+}
+
+.fo2-plaque {
+  margin: 0;
+  padding: 10px 12px;
+  border-top: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-muted);
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.35;
+  text-align: center;
+  opacity: calc(1 - var(--a) * 1.6);
+}
+
+.fo2-stylobate {
+  width: 100%;
+  height: 10px;
+  margin-top: 4px;
+  background: var(--imm-muted);
+  border-radius: 2px;
+}
+
+/* B: carved pillars */
+.deck-slide.fo2-b {
+  justify-items: center;
+  align-content: center;
+  gap: 0;
+}
+
+.fo2-entablature {
+  width: min(1100px, 100%);
+  padding: clamp(10px, 2svh, 18px) 0;
+  border-top: calc(var(--imm-line-width) * 6) var(--imm-border-style) var(--imm-muted);
+  border-bottom: calc(var(--imm-line-width) * 10) var(--imm-border-style) var(--imm-muted);
+  text-align: center;
+  font-size: clamp(1.8rem, 4vw, 3.6rem);
+  transform: translateY(calc(var(--p) * -28svh));
+}
+
+.fo2-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 2.5vw, 36px);
+  width: min(1040px, 96%);
+}
+
+.fo2-pillar {
+  position: relative;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: min(56svh, 480px);
+  padding: 24px clamp(10px, 1.4vw, 18px);
+  border-top: calc(var(--imm-line-width) * 14) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 14) var(--imm-border-style) var(--imm-text);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 55%, transparent), color-mix(in srgb, var(--imm-ink) 25%, transparent) 50%, color-mix(in srgb, var(--imm-ink) 55%, transparent)),
+    repeating-linear-gradient(90deg, color-mix(in srgb, var(--imm-muted) 16%, transparent) 0 10px, color-mix(in srgb, var(--imm-muted) 8%, transparent) 10px 13px);
+  text-align: center;
+  transform: translateY(calc(var(--a) * (var(--i) + 1) * 14svh));
+}
+
+.fo2-numeral {
+  color: var(--imm-orange);
+  font: 700 clamp(1.4rem, 2.4vw, 2.2rem) / 1 var(--imm-font-display);
+}
+
+.fo2-pillar p {
+  margin: 0;
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.4;
+}
+
+.fo2-ground {
+  width: min(1100px, 100%);
+  height: 12px;
+  background: var(--imm-muted);
+  border-radius: 2px;
+}
+
+/* C: blueprint elevation */
+.deck-slide.fo2-c {
+  justify-items: center;
+  text-align: center;
+  gap: clamp(0.6rem, 2svh, 1.4rem);
+  background:
+    linear-gradient(color-mix(in srgb, var(--imm-cyan) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-cyan) 7%, transparent) 1px, transparent 1px) 0 0 / 24px 24px,
+    var(--imm-navy-2) !important;
+}
+
+.fo2-c-head {
+  display: grid;
+  gap: 6px;
+}
+
+.fo2-c-sheet {
+  margin: 0;
+  color: var(--imm-cyan);
+  font: 700 0.75rem/1 var(--imm-font-mono);
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+}
+
+.fo2-drawing {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(1000px, 100%);
+}
+
+.fo2-drawing svg {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: 44svh;
+}
+
+.fo2-drawing .draw {
+  fill: none;
+  stroke: var(--imm-cyan);
+  stroke-width: 1.4;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: calc(var(--a) * 1200);
+}
+
+.fo2-drawing .dim {
+  fill: none;
+  stroke: var(--imm-orange);
+  stroke-width: 1;
+  opacity: calc(1 - var(--a) * 2);
+}
+
+.fo2-callout {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  margin: 18px 6px 0;
+  padding-top: 12px;
+  border-top: 1px dashed color-mix(in srgb, var(--imm-text-strong) 60%, transparent);
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.35;
+  text-align: left;
+  transform: translateY(calc(var(--p) * (var(--i) + 1) * 6svh));
+}
+
+.fo2-callout::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18px;
+  height: 18px;
+  border-left: 1px dashed color-mix(in srgb, var(--imm-text-strong) 60%, transparent);
+}
+
+.fo2-callout b {
+  color: var(--imm-orange);
+  font-family: var(--imm-font-mono);
+}
+
+/* D: colonnade */
+.deck-slide.fo2-d {
+  justify-items: center;
+  perspective: 800px;
+}
+
+/* The pointer turns the hall a few degrees (a compositor-only transform) instead of moving
+   perspective-origin, which re-projects and repaints the whole scene on every move */
+.fo2-hall {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * -7deg)) rotateX(calc(var(--my) * 4deg));
+  will-change: transform;
+}
+
+.fo2-pair {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--z) * -600px + (0.4 - var(--p)) * 500px));
+  opacity: calc(1 - var(--z) * 0.17);
+  will-change: transform;
+}
+
+.fo2-pair i {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  width: 7vw;
+  background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.45)), var(--flutes);
+  border-top: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+}
+
+.fo2-pair i:first-child {
+  left: 6%;
+}
+
+.fo2-pair i:last-child {
+  right: 6%;
+}
+
+/* Floor and ceiling: long planes laid along the hall, moved by the same scroll offset as the
+   columns (translateZ), so they travel together. Each starts 250px in front of the first pair.
+   Kept as small as the view needs and on their own layers: scrolling only recomposites them. */
+.fo2-floor,
+.fo2-ceiling {
+  --travel: translateZ(calc((0.4 - var(--p)) * 500px + 250px));
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  height: 2800px;
+  will-change: transform;
+}
+
+/* Depth fog over floor and ceiling: one static gradient, instead of blurred shadows on the planes */
+.deck-slide.fo2-d::after {
+  content: "";
+  z-index: 0;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 50%, color-mix(in srgb, var(--imm-ink) 95%, transparent), transparent 100%),
+    linear-gradient(color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 22%, transparent 78%, color-mix(in srgb, var(--imm-ink) 60%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--imm-ink) 60%, transparent));
+  pointer-events: none;
+}
+
+/* Marble tiles with a Greek key (meander) border running under each row of columns */
+.fo2-floor {
+  top: 96%;
+  transform-origin: top center;
+  transform: var(--travel) rotateX(-90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 0V36H36V8H12V28H28V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      21% 0 / 8.2% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      79% 0 / 8.2% auto repeat-y,
+    conic-gradient(var(--imm-line-strong) 25%, var(--imm-line-strong) 0 50%, var(--imm-line-strong) 0 75%, var(--imm-line-strong) 0) 0 0 / 320px 320px;
+}
+
+/* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
+.fo2-ceiling {
+  bottom: 96%;
+  transform-origin: bottom center;
+  transform: var(--travel) rotateX(90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 40V4H36V32H12V12H28V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      21% 0 / 8.2% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      79% 0 / 8.2% auto repeat-y,
+    radial-gradient(circle, color-mix(in srgb, var(--imm-cyan) 25%, transparent) 0 10px, transparent 11px) 0 0 / 400px 400px,
+    linear-gradient(135deg, var(--imm-navy-2) 0 30%, var(--imm-line-strong) 30% 70%, var(--imm-navy-2) 70%) 0 0 / 400px 400px;
+}
+
+.fo2-d-copy {
+  position: relative;
+  display: grid;
+  gap: clamp(0.8rem, 2.5svh, 1.6rem);
+  width: min(700px, 72vw);
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--imm-radius-lg);
+  background: color-mix(in srgb, var(--imm-ink) 86%, transparent);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
+  text-align: left;
+}
+
+.fo2-d-copy ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  list-style: upper-roman;
+}
+
+.fo2-d-copy li::marker {
+  color: var(--imm-orange);
+  font-weight: 700;
+}
+
+/* E: foundation stones */
+.deck-slide.fo2-e {
+  justify-items: center;
+  text-align: center;
+  gap: 0;
+  align-content: center;
+}
+
+.fo2-e .pitch-head {
+  margin-bottom: clamp(0.8rem, 3svh, 2rem);
+  transform: translateY(calc(var(--p) * -14svh));
+}
+
+.fo2-hall-front {
+  display: flex;
+  justify-content: space-around;
+  width: min(1000px, 100%);
+  padding: 0 4%;
+  border-top: calc(var(--imm-line-width) * 12) var(--imm-border-style) var(--imm-muted);
+  transform: translateY(calc(var(--p) * -8svh));
+}
+
+.fo2-hall-front i {
+  width: 4%;
+  height: min(16svh, 130px);
+  background: var(--flutes);
+}
+
+.fo2-stones {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(1040px, 100%);
+}
+
+.fo2-stone {
+  margin: 0;
+  padding: clamp(14px, 3svh, 26px) clamp(14px, 2vw, 24px);
+  border-radius: 4px;
+  background:
+    radial-gradient(circle at 20% 30%, color-mix(in srgb, var(--imm-text) 6%, transparent), transparent 40%),
+    linear-gradient(160deg, var(--imm-line-strong), var(--imm-line-strong));
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--imm-text) 12%, transparent), inset 0 -4px 0 rgba(0, 0, 0, 0.35);
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.4;
+  text-align: left;
+  transform: translateX(calc(var(--s) * var(--a) * 50vw));
+}
+
+/* F: great pillar */
+.deck-slide.fo2-f {
+  justify-items: center;
+}
+
+.fo2-great {
+  display: grid;
+  justify-items: center;
+  width: min(640px, 100%);
+}
+
+.fo2-capital {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: clamp(10px, 2svh, 16px) 8%;
+  border-radius: 40px 40px 6px 6px;
+  background: var(--stone);
+  color: var(--imm-on-accent);
+  text-align: center;
+  font-size: clamp(1.4rem, 3vw, 2.6rem);
+  transform: translateY(calc(var(--a) * -40svh));
+}
+
+.fo2-drum {
+  width: 76%;
+  margin: 0;
+  padding: clamp(10px, 2.2svh, 18px) 6%;
+  border-top: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-muted);
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 70%, transparent), color-mix(in srgb, var(--imm-ink) 35%, transparent) 50%, color-mix(in srgb, var(--imm-ink) 70%, transparent)),
+    repeating-linear-gradient(90deg, var(--imm-text) 0 9px, var(--imm-muted) 9px 11px);
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  line-height: 1.4;
+  text-align: center;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  transform: translateY(calc(var(--a) * (4 - var(--i)) * -18svh));
+}
+
+.fo2-plinth {
+  width: 92%;
+  height: 22px;
+  border-radius: 3px;
+  background: var(--stone);
+}
+
+@media (max-width: 720px) {
+  .fo2-colonnade,
+  .fo2-pillars,
+  .fo2-drawing,
+  .fo2-stones {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .fo2-column .shaft {
+    height: 9svh;
+  }
+
+  .fo2-plaque,
+  .fo2-pillar p,
+  .fo2-callout,
+  .fo2-stone,
+  .fo2-drum {
+    font-size: 0.72rem;
+  }
+
+  .fo2-pillar {
+    height: 30svh;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  .fo2-drawing svg {
+    max-height: 24svh;
+  }
+
+  .fo2-callout::before {
+    display: none;
+  }
+
+  .fo2-d-copy {
+    width: 76vw;
+  }
+
+  .fo2-hall-front i {
+    height: 8svh;
+  }
+}
+
+.fo2-d-copy {
+  position: relative;
+  z-index: 1;
+}

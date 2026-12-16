@@ -1,0 +1,145 @@
+/* Ghost wrapper (no frame) carries the label and back button; they straddle the smaller frame's
+   top border at the left and right, with the page colour behind them cutting the line. */
+.install {
+  --page: var(--imm-page-bg);
+  --line-y: 0.9rem;
+  position: relative;
+  width: 100%;
+  max-width: 260px;
+  margin: 0.25rem auto 1rem;
+  padding-top: var(--line-y);
+  box-sizing: border-box;
+}
+
+.panel.install-frame {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 0.5rem 0.6rem;
+  gap: 0;
+}
+
+.install-label,
+.install-back {
+  position: absolute;
+  top: var(--line-y);
+  z-index: 2;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  background-color: var(--page);
+  font-family: var(--imm-font-body);
+}
+
+.install-label {
+  left: 14px;
+  padding: 0 8px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--imm-text-strong);
+}
+
+.install-back {
+  right: 14px;
+  padding: 0 8px;
+  border: none;
+  color: var(--imm-cyan);
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all var(--imm-ease);
+}
+
+.install-platforms {
+  display: flex;
+  justify-content: space-evenly;
+}
+
+.install-platform {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 6px;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  border-radius: 10px;
+  background: var(--imm-surface-sunken);
+  color: inherit;
+  font-size: 20px;
+  cursor: pointer;
+  transition: all var(--imm-ease);
+}
+
+.install-platform:hover {
+  box-shadow: var(--imm-glow-sm);
+}
+
+.install-abbr {
+  font-family: var(--imm-font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.install-command {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--imm-ink);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+}
+
+.install-command code {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  font-size: 0.7rem;
+  text-align: left;
+}
+
+.install-command button {
+  border: none;
+  background: none;
+  color: var(--imm-cyan);
+  cursor: pointer;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Brand ring: the label, back button and OS buttons share a gradient border */
+.install-label,
+.install-back,
+.install-platform {
+  border: var(--imm-line-width) var(--imm-border-style) transparent;
+  background: linear-gradient(var(--page), var(--page)) padding-box, var(--imm-brand) border-box;
+}
+
+.install-label,
+.install-back {
+  height: 20px;
+  border-radius: 6px;
+}
+
+.install-back:hover,
+.install-platform:hover {
+  box-shadow: var(--imm-glow);
+}
+
+/* Disabled until release: same treatment as the signed-out account avatar */
+.install-platform.coming-soon {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.install-platform.coming-soon:hover {
+  box-shadow: none;
+}

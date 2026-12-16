@@ -1,0 +1,138 @@
+/* Home page pitch 5 (option 5D): a colonnade you walk into as you scroll, with a meander floor
+   and coffered ceiling travelling with the columns. --p: -1 .. 0 (centred) .. 1; --mx / --my: pointer. */
+
+.deck-slide.fo2-d {
+  --flutes: repeating-linear-gradient(90deg, var(--imm-text) 0 7px, var(--imm-muted) 7px 9px);
+}
+
+.deck-slide.fo2-d {
+  justify-items: center;
+  perspective: 800px;
+}
+
+/* The pointer turns the hall a few degrees (a compositor-only transform) instead of moving
+   perspective-origin, which re-projects and repaints the whole scene on every move */
+.fo2-hall {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * -7deg)) rotateX(calc(var(--my) * 4deg));
+  will-change: transform;
+}
+
+.fo2-pair {
+  position: absolute;
+  inset: 0;
+  transform: translateZ(calc(var(--z) * -600px + (0.4 - var(--p)) * 500px));
+  opacity: calc(1 - var(--z) * 0.17);
+  will-change: transform;
+}
+
+.fo2-pair i {
+  position: absolute;
+  top: 4%;
+  bottom: 4%;
+  width: 7vw;
+  background: linear-gradient(90deg, transparent 55%, rgba(0, 0, 0, 0.45)), var(--flutes);
+  border-top: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+  border-bottom: calc(var(--imm-line-width) * 18) var(--imm-border-style) var(--imm-text);
+}
+
+.fo2-pair i:first-child {
+  left: 6%;
+}
+
+.fo2-pair i:last-child {
+  right: 6%;
+}
+
+/* Floor and ceiling: long planes laid along the hall, moved by the same scroll offset as the
+   columns (translateZ), so they travel together. Each starts 250px in front of the first pair.
+   Kept as small as the view needs and on their own layers: scrolling only recomposites them. */
+.fo2-floor,
+.fo2-ceiling {
+  --travel: translateZ(calc((0.4 - var(--p)) * 500px + 250px));
+  position: absolute;
+  left: 6%;
+  width: 88%;
+  height: 2800px;
+  will-change: transform;
+}
+
+/* Depth fog over floor and ceiling: one static gradient, instead of blurred shadows on the planes */
+.deck-slide.fo2-d::after {
+  content: "";
+  z-index: 0;
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 34% 30% at 50% 50%, color-mix(in srgb, var(--imm-ink) 95%, transparent), transparent 100%),
+    linear-gradient(color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 22%, transparent 78%, color-mix(in srgb, var(--imm-ink) 60%, transparent)),
+    linear-gradient(90deg, color-mix(in srgb, var(--imm-ink) 60%, transparent), transparent 18%, transparent 82%, color-mix(in srgb, var(--imm-ink) 60%, transparent));
+  pointer-events: none;
+}
+
+/* Marble tiles with a Greek key (meander) border running under each row of columns */
+.fo2-floor {
+  top: 96%;
+  transform-origin: top center;
+  transform: var(--travel) rotateX(-90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 0V36H36V8H12V28H28V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      21% 0 / 8.2% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 0V36H4V8H28V28H12V16H20' fill='none' stroke='%23ff7a3d' stroke-width='3'/%3E%3C/svg%3E")
+      79% 0 / 8.2% auto repeat-y,
+    conic-gradient(var(--imm-line-strong) 25%, var(--imm-line-strong) 0 50%, var(--imm-line-strong) 0 75%, var(--imm-line-strong) 0) 0 0 / 320px 320px;
+}
+
+/* Coffered ceiling: sunken square panels between beams, with a meander frieze over each row */
+.fo2-ceiling {
+  bottom: 96%;
+  transform-origin: bottom center;
+  transform: var(--travel) rotateX(90deg);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M4 40V4H36V32H12V12H28V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      21% 0 / 8.2% auto repeat-y,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M36 40V4H4V32H28V12H12V24H20' fill='none' stroke='%2361dafb' stroke-width='3'/%3E%3C/svg%3E")
+      79% 0 / 8.2% auto repeat-y,
+    radial-gradient(circle, color-mix(in srgb, var(--imm-cyan) 25%, transparent) 0 10px, transparent 11px) 0 0 / 400px 400px,
+    linear-gradient(135deg, var(--imm-navy-2) 0 30%, var(--imm-line-strong) 30% 70%, var(--imm-navy-2) 70%) 0 0 / 400px 400px;
+}
+
+.fo2-d-copy {
+  position: relative;
+  display: grid;
+  gap: clamp(0.8rem, 2.5svh, 1.6rem);
+  width: min(700px, 72vw);
+  padding: clamp(1rem, 3vw, 2rem);
+  border-radius: var(--imm-radius-lg);
+  background: color-mix(in srgb, var(--imm-ink) 86%, transparent);
+  box-shadow: 0 24px 40px rgba(0, 0, 0, 0.55);
+  text-align: left;
+}
+
+.fo2-d-copy ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 1.4em;
+  color: var(--imm-text-strong);
+  font-size: clamp(0.95rem, 1.2vw, 1.2rem);
+  list-style: upper-roman;
+}
+
+.fo2-d-copy li::marker {
+  color: var(--imm-orange);
+  font-weight: 700;
+}
+
+@media (max-width: 720px) {
+  .fo2-d-copy {
+    width: 76vw;
+  }
+}
+
+.fo2-d-copy {
+  position: relative;
+  z-index: 1;
+}
