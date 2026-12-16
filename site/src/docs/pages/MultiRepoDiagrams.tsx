@@ -22,23 +22,30 @@ const APPS: [string, string][] = [
 
 const TOOL_TONES = ["cyan", "purple", "orange", "ok"];
 
+/** One repository: its card, then an arrow to its remote */
+const RepoCard = ({ x, y, name, tone }: { x: number; y: number; name: string; tone: string }) => (
+  <g>
+    <rect x={x} y={y} width="200" height="60" rx="10" className="mr-box" />
+    <circle cx={x + 25} cy={y + 30} r="8" className={`mr-f-${tone}`} />
+    <text x={x + 43} y={y + 26} fontSize="14" className="mr-strong">
+      {name}
+    </text>
+    <text x={x + 43} y={y + 45} fontSize="11" className="mr-muted">
+      own repo · main
+    </text>
+    <path d={`M${x + 200},${y + 30} L${x + 265},${y + 30}`} className={`mr-flow mr-s-${tone}`} markerEnd="url(#mr-arrow)" />
+    <text x={x + 280} y={y + 35} fontSize="20" className={`mr-f-${tone}`}>
+      ☁
+    </text>
+  </g>
+);
+
 const FanoutApp = ({ name, tone, index }: { name: string; tone: string; index: number }) => {
   const y = 30 + index * 85;
   return (
     <g>
       <path d={`M250,180 C400,180 420,${y + 30} 560,${y + 30}`} className={`mr-flow mr-s-${tone}`} markerEnd="url(#mr-arrow)" />
-      <rect x="565" y={y} width="200" height="60" rx="10" className="mr-box" />
-      <circle cx="590" cy={y + 30} r="8" className={`mr-f-${tone}`} />
-      <text x="608" y={y + 26} fontSize="14" className="mr-strong">
-        {name}
-      </text>
-      <text x="608" y={y + 45} fontSize="11" className="mr-muted">
-        own repo · main
-      </text>
-      <path d={`M765,${y + 30} L830,${y + 30}`} className={`mr-flow mr-s-${tone}`} markerEnd="url(#mr-arrow)" />
-      <text x="845" y={y + 35} fontSize="20" className={`mr-f-${tone}`}>
-        ☁
-      </text>
+      <RepoCard x={565} y={y} name={name} tone={tone} />
     </g>
   );
 };
@@ -62,15 +69,9 @@ export const FanoutDiagram = () => (
     <text x="-105" y="82" textAnchor="middle" fontSize="11" className="mr-muted">
       edits across apps
     </text>
-    <path d="M-20,65 L36,65" className="mr-flow mr-s-orange" markerEnd="url(#mr-arrow)" />
-    <rect x="40" y="30" width="210" height="70" rx="14" className="mr-hub" />
-    <text x="145" y="60" textAnchor="middle" fontSize="15" fontWeight="700" className="mr-strong">
-      umbrella app
-    </text>
-    <text x="145" y="82" textAnchor="middle" fontSize="11" className="mr-muted">
-      my_proj_umbrella
-    </text>
-    <path d="M145,100 L145,136" className="mr-flow mr-s-cyan" markerEnd="url(#mr-arrow)" />
+    <path d="M-20,65 L41,65" className="mr-flow mr-s-orange" markerEnd="url(#mr-arrow)" />
+    <RepoCard x={45} y={35} name="my_proj_umbrella" tone="cyan" />
+    <path d="M145,95 L145,136" className="mr-flow mr-s-cyan" markerEnd="url(#mr-arrow)" />
     <rect x="40" y="140" width="210" height="80" rx="14" className="mr-hub" />
     <text x="145" y="172" textAnchor="middle" fontSize="15" fontWeight="700" className="mr-strong">
       $ immgit push
