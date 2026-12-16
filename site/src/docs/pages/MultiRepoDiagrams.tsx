@@ -17,7 +17,7 @@ const APPS: [string, string][] = [
   ["my_proj", "cyan"],
   ["my_proj_web", "purple"],
   ["my_proj_ui", "orange"],
-  ["my_proj_billing_db", "ok"],
+  ["my_proj_billing_queue", "ok"],
 ];
 
 const TOOL_TONES = ["cyan", "purple", "orange", "ok"];

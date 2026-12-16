@@ -30,7 +30,7 @@ const README_BLOCK = `<!-- immgit:repos -->
 Apps in this project:
 
 - [my_proj](https://github.com/my_org/my_proj) (apps/my_proj)
-- [my_proj_billing_db](https://github.com/my_org/my_proj_billing_db) (apps/my_proj_billing_db)
+- [my_proj_billing_queue](https://github.com/my_org/my_proj_billing_queue) (apps/my_proj_billing_queue)
 <!-- /immgit:repos -->`;
 
 const TOOLS = `immgit pr create          # GitHub CLI
@@ -133,7 +133,7 @@ const SECTIONS: Section[] = [
         <p>Add a component the usual way, then commit from the root.</p>
         <CodeBlock
           lang="shell"
-          code={'immutable -add_db billing\nimmgit add .\nimmgit commit -m "Add billing db"\nimmgit push'}
+          code={'immutable -add_queue billing\nimmgit add .\nimmgit commit -m "Add billing queue"\nimmgit push'}
         />
         <p>
           On commit, a new folder beside the submodules that has a <code>mix.exs</code>, <code>package.json</code>,{" "}
