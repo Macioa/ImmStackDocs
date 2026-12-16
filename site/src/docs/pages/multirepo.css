@@ -1,0 +1,108 @@
+/* The Monolithic Multi Repo page: intro slot, tutorial sections and theme-coloured diagrams */
+.mr-intro {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  min-height: 6rem;
+  border: var(--imm-line-width) dashed var(--imm-line-strong);
+  border-radius: var(--imm-radius);
+  color: var(--imm-muted);
+  font-style: italic;
+}
+
+.mr-card {
+  margin-top: 1.2rem;
+  padding: 1rem 1.25rem;
+  background: var(--imm-navy);
+  border: var(--imm-border-width) var(--imm-border-style) var(--imm-line);
+  border-radius: var(--imm-radius);
+  box-shadow: var(--imm-glow-sm);
+}
+
+.mr-card::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.df-doc .mr-card > h2 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.5rem;
+}
+
+.mr-prereq {
+  border-left: calc(var(--imm-line-width) * 4) var(--imm-border-style) var(--imm-warn);
+}
+
+.mr-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--imm-cyan);
+  color: var(--imm-on-accent);
+  font-family: var(--imm-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mr-check {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-left: calc(var(--imm-line-width) * 4) var(--imm-border-style) var(--imm-success);
+  border-radius: var(--imm-radius-sm);
+  background: color-mix(in srgb, var(--imm-success) 10%, transparent);
+}
+
+.mr-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mr-icon {
+  float: right;
+  width: 120px;
+  margin: 0 0 0.5rem 1rem;
+  border-radius: var(--imm-radius-sm);
+  background: var(--imm-surface-sunken);
+}
+
+.mr-diagram text,
+.mr-icon text { font-family: var(--imm-font-body); }
+.mr-box { fill: var(--imm-navy-2); stroke: var(--imm-line-strong); stroke-width: 2; }
+.mr-hub { fill: var(--imm-navy); stroke: var(--imm-cyan); stroke-width: 3; }
+.mr-strong { fill: var(--imm-text-strong); }
+.mr-muted { fill: var(--imm-muted); }
+.mr-sunken { fill: var(--imm-surface-sunken); }
+.mr-on-accent { fill: var(--imm-on-accent); }
+.mr-s-cyan { stroke: var(--imm-cyan); }
+.mr-s-purple { stroke: var(--imm-purple); }
+.mr-s-orange { stroke: var(--imm-orange); }
+.mr-s-ok { stroke: var(--imm-success); }
+.mr-f-cyan { fill: var(--imm-cyan); }
+.mr-f-purple { fill: var(--imm-purple); }
+.mr-f-orange { fill: var(--imm-orange); }
+.mr-f-ok { fill: var(--imm-success); }
+
+.mr-flow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: mr-dash 1.2s linear infinite;
+}
+
+@keyframes mr-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-flow { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .mr-icon { display: none; }
+}

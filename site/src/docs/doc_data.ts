@@ -89,6 +89,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
       "Authentication and security in the Immutable Stack: Infisical secrets, service isolation, account security, tag/group access, cookie-only PASETO tokens and the secure vault.",
     content: "security",
   },
+  "multi-repo": {
+    description:
+      "The Monolithic Multi Repo: immgit runs one git command across an Immutable Stack umbrella whose apps are each their own repository.",
+    content: "multi-repo",
+  },
   "getting-started": { body: placeholder("Install and your first project") },
   release: { body: placeholder("immutable -release") },
   internal: { href: "module-docs/internal/index.html" },
