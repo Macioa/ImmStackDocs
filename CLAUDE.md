@@ -1,4 +1,4 @@
-# ImmutableStuff
+# ImmStackDocs
 
 Documentation and the Immutable Stack site (`site/`: Vite + React + Redux).
 

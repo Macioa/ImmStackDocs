@@ -6,7 +6,7 @@ git clone https://github.com/Macioa/ImmStackDocs && \
 git clone https://github.com/Macioa/ImmutableStack && \
 git clone https://github.com/Macioa/homebrew-immutable && \
 
-cd ImmutableStuff && npm run fetchMD && \
+cd ImmStackDocs && npm run fetchMD && \
 git add README.md && git commit -m "update readme" && git push && \
 cd .. && \
 
