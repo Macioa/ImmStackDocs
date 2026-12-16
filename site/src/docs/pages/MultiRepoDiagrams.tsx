@@ -14,7 +14,7 @@ import type { ReactNode } from "react";
 import "./multirepo.css";
 
 const APPS: [string, string][] = [
-  ["my_proj", "cyan"],
+  ["my_proj_lib", "cyan"],
   ["my_proj_web", "purple"],
   ["my_proj_ui", "orange"],
   ["my_proj_billing_queue", "ok"],

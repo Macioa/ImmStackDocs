@@ -29,7 +29,7 @@ const README_BLOCK = `<!-- immgit:repos -->
 
 Apps in this project:
 
-- [my_proj](https://github.com/my_org/my_proj) (apps/my_proj)
+- [my_proj_lib](https://github.com/my_org/my_proj_lib) (apps/my_proj_lib)
 - [my_proj_billing_queue](https://github.com/my_org/my_proj_billing_queue) (apps/my_proj_billing_queue)
 <!-- /immgit:repos -->`;
 
