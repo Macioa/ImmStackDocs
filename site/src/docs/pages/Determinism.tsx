@@ -90,7 +90,7 @@ export const Determinism = () => (
     <h2 className="df-subtitle">(and their relevance in software)</h2>
     <img
       className="comp-banner det-banner"
-      src="https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/dice_small.png"
+      src="https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/dice_small.png"
       alt="dice photo"
     />
 

@@ -4,7 +4,7 @@
 
 ---
 
-![dice photo](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/dice_small.png)
+![dice photo](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/dice_small.png)
 
 ---
 ## **What is determinism?**

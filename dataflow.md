@@ -1,7 +1,7 @@
 # State Flow
 ## (in Immutable Stack)
 
-State flow in the ImmutableStack centers around principles of [determinism](https://github.com/Macioa/ImmutableStuff/blob/master/determinism.md) and [composability](https://github.com/Macioa/ImmutableStuff/blob/master/composability.md).  
+State flow in the ImmutableStack centers around principles of [determinism](https://github.com/Macioa/ImmStackDocs/blob/master/determinism.md) and [composability](https://github.com/Macioa/ImmStackDocs/blob/master/composability.md).  
 
 The two primary mechanisms for data transfer in a basic Immutable application are:
 <br>
@@ -12,7 +12,7 @@ The two primary mechanisms for data transfer in a basic Immutable application ar
 
 <br><br>
 
-![Immutable State Flow](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/dataflow.drawio.svg)
+![Immutable State Flow](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/dataflow.drawio.svg)
 
 <br><br>
 
@@ -30,7 +30,7 @@ In controllers, requests first run through the router before the controller. In 
 
 Primary state in Immutable stack is handled through Redux. When used with a Higher Order / Render pattern, the higher order component handles behavior and the render component handles rendering.
 
-![Higher Order Component](https://raw.githubusercontent.com/Macioa/ImmutableStuff/master/higherorder.drawio.svg)
+![Higher Order Component](https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/higherorder.drawio.svg)
 
 When triggering a request, the higher order component fires the request from the request library and sets the data in global state. The state selector in the render component triggers a re-render with the new data.
 ```
