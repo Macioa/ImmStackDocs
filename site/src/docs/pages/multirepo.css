@@ -160,22 +160,6 @@
 .mr-f-bg-orange { background: var(--imm-orange); }
 .mr-f-bg-purple { background: var(--imm-purple); }
 
-.mr-lanes-legend {
-  margin-top: 0.8rem;
-  color: var(--imm-muted);
-  font-size: 0.8rem;
-  text-align: center;
-}
-
-.mr-lanes-legend i {
-  display: inline-block;
-  width: 0.8rem;
-  height: 0.8rem;
-  margin-right: 0.3rem;
-  border-radius: 3px;
-  background: var(--imm-success);
-  vertical-align: -1px;
-}
 
 .mr-pc-fetch { --mr-tone: var(--imm-cyan); }
 .mr-pc-list { --mr-tone: var(--imm-purple); }

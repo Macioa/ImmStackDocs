@@ -83,20 +83,15 @@ const Lane = ({ repo, tone, role, children }: { repo: string; tone: string; role
 );
 
 export const PuzzleLanes = () => (
-  <>
-    <div className="mr-lanes">
-      <Lane repo="my_proj_lib" tone="cyan" role="pieces">
-        <Tray />
-      </Lane>
-      <Lane repo="my_proj_ui" tone="orange" role="arrangement">
-        <Strip pieces={[FETCH, LIST, PAGE, ARCHIVE]} x={10} />
-      </Lane>
-      <Lane repo="my_proj_web" tone="purple" role="arrangement">
-        <Strip pieces={[FETCH, AUDIT, ARCHIVE]} x={50} />
-      </Lane>
-    </div>
-    <div className="mr-lanes-legend">
-      <i /> new piece in this push
-    </div>
-  </>
+  <div className="mr-lanes">
+    <Lane repo="my_proj_lib" tone="cyan" role="pieces">
+      <Tray />
+    </Lane>
+    <Lane repo="my_proj_ui" tone="orange" role="arrangement">
+      <Strip pieces={[FETCH, LIST, PAGE, ARCHIVE]} x={10} />
+    </Lane>
+    <Lane repo="my_proj_web" tone="purple" role="arrangement">
+      <Strip pieces={[FETCH, AUDIT, ARCHIVE]} x={50} />
+    </Lane>
+  </div>
 );
