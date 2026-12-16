@@ -19,6 +19,8 @@ import "./multirepo.css";
 
 type Section = { icon: string; title: string; body: ReactNode; check?: ReactNode };
 
+const IMMGIT_REPO = "https://github.com/Macioa/ImmGit";
+
 const INSTALL = `# macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/Macioa/ImmGit/main/install.sh | sh
 
@@ -45,6 +47,12 @@ const SECTIONS: Section[] = [
     title: "Install immgit",
     body: (
       <>
+        <p>
+          Repo:{" "}
+          <a href={IMMGIT_REPO} target="_blank" rel="noreferrer">
+            github.com/Macioa/ImmGit
+          </a>
+        </p>
         <p>Install the binary for your OS. The installer adds its folder to your PATH; open a new terminal afterwards.</p>
         <CodeBlock lang="shell" code={INSTALL} />
         <CodeBlock lang="shell" code={"immgit version\nimmgit tools-status"} />
