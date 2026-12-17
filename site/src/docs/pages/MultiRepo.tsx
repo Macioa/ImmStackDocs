@@ -39,8 +39,27 @@ const PULL_REQUESTS = "https://docs.github.com/en/pull-requests";
 
 const MCP = "https://modelcontextprotocol.io/";
 
+const WIKI = "https://en.wikipedia.org/wiki/";
+
+const GIT_DOCS = "https://git-scm.com/docs/";
+
+const REACT_COMPONENTS = "https://react.dev/learn/your-first-component";
+
+const GH_REPOS = "https://docs.github.com/en/repositories";
+
+const README =
+  "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes";
+
+const BRANCHES = "https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell";
+
 // Internal docs pages sit beside this one, at ../<key>/
 const CODEGEN = "../codegen/";
+
+const STATEFLOW = "../stateflow/";
+
+const COMPOSABILITY = "../composability/";
+
+const FILESTRUCTURE = "../filestructure/";
 
 const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer">
@@ -282,10 +301,14 @@ const TutorialSection = ({ section, index }: { section: Section; index: number }
 export const MultiRepo = () => (
   <div className="df-doc">
     <p>
-      The <Ext href={IMMUTABLE_STACK}>Immutable Stack</Ext> provides tools for a suite of services that can run together or
-      stand-alone. Deeply integrated with <Ext href={PHOENIX}>Phoenix</Ext>'s{" "}
-      <Ext href={UMBRELLA}>umbrella structure</Ext>, it allows a library of utilities to be shared across multiple services,
-      including APIs, workers, and front ends. State, rendering components, and data pipelines can be reused across the
+      The <Ext href={IMMUTABLE_STACK}>Immutable Stack</Ext> provides tools for a suite of{" "}
+      <Ext href={`${WIKI}Service-oriented_architecture`}>services</Ext> that can run together or stand-alone. Deeply
+      integrated with <Ext href={PHOENIX}>Phoenix</Ext>'s <Ext href={UMBRELLA}>umbrella structure</Ext>, it allows a{" "}
+      <a href={FILESTRUCTURE}>library of utilities</a> to be shared across multiple services, including{" "}
+      <Ext href={`${WIKI}API`}>APIs</Ext>, <Ext href={`${WIKI}Job_queue`}>workers</Ext>, and{" "}
+      <Ext href={`${WIKI}Frontend_and_backend`}>front ends</Ext>. <a href={STATEFLOW}>State</a>,{" "}
+      <Ext href={REACT_COMPONENTS}>rendering components</Ext>, and{" "}
+      <Ext href={`${WIKI}Pipeline_(computing)`}>data pipelines</Ext> can be <a href={COMPOSABILITY}>reused</a> across the
       ecosystem.
     </p>
     <p>
@@ -293,16 +316,17 @@ export const MultiRepo = () => (
       multi-repo debate. As such, the Immutable Stack provides an <strong>optional</strong> git utility,{" "}
       <Ext href={IMMGIT_REPO}>ImmGit</Ext>, that routes between the <Ext href={GIT_CLI}>git CLI</Ext>,{" "}
       <Ext href={SUBMODULES}>git submodules</Ext>, and Google's <Ext href={REPO_TOOL}>Repo tool</Ext> for a seamless
-      mono-multi developer experience. It automates creating repos with submodules, and a single pull or fetch gets the
-      entire ecosystem. A single branch or commit from the project root is routed to the appropriate submodule repository,
-      so git works like a monorepo, with the same git commands, but within a larger ecosystem. This creates isolated, focused{" "}
-      <Ext href={PULL_REQUESTS}>pull requests</Ext>. It even creates and maintains repo navigation in the README as new
-      subcomponents are added.
+      mono-multi developer experience. It automates creating <Ext href={GH_REPOS}>repos</Ext> with submodules, and a single{" "}
+      <Ext href={`${GIT_DOCS}git-pull`}>pull</Ext> or <Ext href={`${GIT_DOCS}git-fetch`}>fetch</Ext> gets the entire
+      ecosystem. A single <Ext href={BRANCHES}>branch</Ext> or <Ext href={`${GIT_DOCS}git-commit`}>commit</Ext> from the
+      project root is routed to the appropriate submodule repository, so git works like a monorepo, with the same git
+      commands, but within a larger ecosystem. This creates isolated, focused <Ext href={PULL_REQUESTS}>pull requests</Ext>.
+      It even creates and maintains navigation links in the <Ext href={README}>README</Ext> as new subcomponents are added.
     </p>
     <p>
-      This utility is, of course, optional. Ignoring it lets Immutable Stack repositories function as a normal monolith.
-      It's also integrated with the <a href={CODEGEN}>Immutable Stack</a> <Ext href={MCP}>MCP</Ext>, so using it is as easy
-      as telling your ADE to use it.
+      This utility is, of course, optional. Ignoring it lets Immutable Stack repositories function as a normal{" "}
+      <Ext href={`${WIKI}Monolithic_application`}>monolith</Ext>. It's also integrated with the{" "}
+      <a href={CODEGEN}>Immutable Stack</a> <Ext href={MCP}>MCP</Ext>, so using it is as easy as telling your ADE to use it.
     </p>
 
     <section className="mr-card">
