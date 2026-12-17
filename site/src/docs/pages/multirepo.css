@@ -1,0 +1,188 @@
+/* The Monolithic Multi Repo page: tutorial sections and theme-coloured diagrams */
+
+.mr-card {
+  margin-top: 1.2rem;
+  padding: 1rem 1.25rem;
+  background: var(--imm-navy);
+  border: var(--imm-border-width) var(--imm-border-style) var(--imm-line);
+  border-radius: var(--imm-radius);
+  box-shadow: var(--imm-glow-sm);
+}
+
+.mr-card::after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.df-doc .mr-card > h2 {
+  display: flex;
+  align-items: center;
+  margin: 0 0 0.5rem;
+}
+
+.df-doc .mr-card > h2.mr-centered {
+  justify-content: center;
+  text-align: center;
+}
+
+.mr-prereq {
+  border-left: calc(var(--imm-line-width) * 4) var(--imm-border-style) var(--imm-warn);
+}
+
+.mr-num {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  margin-right: 0.6rem;
+  border-radius: 50%;
+  background: var(--imm-cyan);
+  color: var(--imm-on-accent);
+  font-family: var(--imm-font-body);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.mr-check {
+  margin-top: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border-left: calc(var(--imm-line-width) * 4) var(--imm-border-style) var(--imm-success);
+  border-radius: var(--imm-radius-sm);
+  background: color-mix(in srgb, var(--imm-success) 10%, transparent);
+}
+
+.mr-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.mr-icon {
+  float: right;
+  width: 120px;
+  margin: 0 0 0.5rem 1rem;
+  border-radius: var(--imm-radius-sm);
+  background: var(--imm-surface-sunken);
+}
+
+.mr-diagram text,
+.mr-icon text { font-family: var(--imm-font-body); }
+.mr-box { fill: var(--imm-navy-2); stroke: var(--imm-line-strong); stroke-width: 2; }
+.mr-hub { fill: var(--imm-navy); stroke: var(--imm-cyan); stroke-width: 3; }
+.mr-strong { fill: var(--imm-text-strong); }
+.mr-muted { fill: var(--imm-muted); }
+.mr-sunken { fill: var(--imm-surface-sunken); }
+.mr-on-accent { fill: var(--imm-on-accent); }
+.mr-s-cyan { stroke: var(--imm-cyan); }
+.mr-s-purple { stroke: var(--imm-purple); }
+.mr-s-orange { stroke: var(--imm-orange); }
+.mr-s-ok { stroke: var(--imm-success); }
+.mr-f-cyan { fill: var(--imm-cyan); }
+.mr-f-purple { fill: var(--imm-purple); }
+.mr-f-orange { fill: var(--imm-orange); }
+.mr-f-ok { fill: var(--imm-success); }
+
+.mr-flow {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  animation: mr-dash 1.2s linear infinite;
+}
+
+@keyframes mr-dash {
+  to { stroke-dashoffset: -24; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mr-flow { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .mr-icon { display: none; }
+}
+
+/* One commit, one push: lib's pieces and the ui/web arrangements built from them */
+.mr-lanes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.mr-lane { display: flex; flex-direction: column; }
+
+.mr-lane-card {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.9rem;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+  border-radius: var(--imm-radius);
+  background: var(--imm-navy-2);
+}
+
+.mr-lane-card svg { display: block; width: 100%; height: auto; }
+
+.mr-lane-role {
+  color: var(--imm-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.mr-lane-repo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.6rem;
+  color: var(--imm-text-strong);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.9rem;
+}
+
+.mr-lane-dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; }
+.mr-f-bg-cyan { background: var(--imm-cyan); }
+.mr-f-bg-orange { background: var(--imm-orange); }
+.mr-f-bg-purple { background: var(--imm-purple); }
+
+
+.mr-pc-fetch { --mr-tone: var(--imm-cyan); }
+.mr-pc-list { --mr-tone: var(--imm-purple); }
+.mr-pc-page { --mr-tone: var(--imm-orange); }
+.mr-pc-audit { --mr-tone: var(--imm-info); }
+.mr-pc-archive { --mr-tone: var(--imm-success); }
+
+.mr-pc {
+  fill: color-mix(in srgb, var(--mr-tone) 28%, var(--imm-navy));
+  stroke: var(--mr-tone);
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+}
+
+.mr-pc-new .mr-pc { stroke-width: 4; filter: drop-shadow(0 0 6px var(--imm-success)); }
+
+.mr-pc-label {
+  fill: var(--imm-text-strong);
+  font-family: var(--imm-font-body);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.mr-pc-badge { fill: var(--imm-success); }
+
+.mr-pc-badge-text {
+  fill: var(--imm-on-accent);
+  font: 700 13px var(--imm-font-body);
+  text-anchor: middle;
+}
+
+@media (max-width: 800px) {
+  .mr-lanes { grid-template-columns: 1fr; }
+}
