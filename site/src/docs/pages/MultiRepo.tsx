@@ -21,6 +21,33 @@ type Section = { icon: string; title: string; body: ReactNode; check?: ReactNode
 
 const IMMGIT_REPO = "https://github.com/Macioa/ImmGit";
 
+const IMMUTABLE_STACK = "https://github.com/Macioa/ImmutableStack";
+
+const PHOENIX = "https://www.phoenixframework.org/";
+
+const UMBRELLA = "https://hexdocs.pm/elixir/dependencies-and-umbrella-projects.html#umbrella-projects";
+
+const MONOREPO = "https://en.wikipedia.org/wiki/Monorepo";
+
+const GIT_CLI = "https://git-scm.com/docs";
+
+const SUBMODULES = "https://git-scm.com/book/en/v2/Git-Tools-Submodules";
+
+const REPO_TOOL = "https://gerrit.googlesource.com/git-repo";
+
+const PULL_REQUESTS = "https://docs.github.com/en/pull-requests";
+
+const MCP = "https://modelcontextprotocol.io/";
+
+// Internal docs pages sit beside this one, at ../<key>/
+const CODEGEN = "../codegen/";
+
+const Ext = ({ href, children }: { href: string; children: ReactNode }) => (
+  <a href={href} target="_blank" rel="noreferrer">
+    {children}
+  </a>
+);
+
 const INSTALL = `# macOS / Linux
 curl -fsSL https://raw.githubusercontent.com/Macioa/ImmGit/main/install.sh | sh
 
@@ -254,7 +281,29 @@ const TutorialSection = ({ section, index }: { section: Section; index: number }
 
 export const MultiRepo = () => (
   <div className="df-doc">
-    <div className="mr-intro">Intro goes here.</div>
+    <p>
+      The <Ext href={IMMUTABLE_STACK}>Immutable Stack</Ext> provides tools for a suite of services that can run together or
+      stand-alone. Deeply integrated with <Ext href={PHOENIX}>Phoenix</Ext>'s{" "}
+      <Ext href={UMBRELLA}>umbrella structure</Ext>, it allows a library of utilities to be shared across multiple services,
+      including APIs, workers, and front ends. State, rendering components, and data pipelines can be reused across the
+      ecosystem.
+    </p>
+    <p>
+      This naturally brings Immutable Stack projects into the long-running <Ext href={MONOREPO}>monorepo</Ext> vs.
+      multi-repo debate. As such, the Immutable Stack provides an <strong>optional</strong> git utility,{" "}
+      <Ext href={IMMGIT_REPO}>ImmGit</Ext>, that routes between the <Ext href={GIT_CLI}>git CLI</Ext>,{" "}
+      <Ext href={SUBMODULES}>git submodules</Ext>, and Google's <Ext href={REPO_TOOL}>Repo tool</Ext> for a seamless
+      mono-multi developer experience. It automates creating repos with submodules, and a single pull or fetch gets the
+      entire ecosystem. A single branch or commit from the project root is routed to the appropriate submodule repository,
+      so git works like a monorepo, with the same git commands, but within a larger ecosystem. This creates isolated, focused{" "}
+      <Ext href={PULL_REQUESTS}>pull requests</Ext>. It even creates and maintains repo navigation in the README as new
+      subcomponents are added.
+    </p>
+    <p>
+      This utility is, of course, optional. Ignoring it lets Immutable Stack repositories function as a normal monolith.
+      It's also integrated with the <a href={CODEGEN}>Immutable Stack</a> <Ext href={MCP}>MCP</Ext>, so using it is as easy
+      as telling your ADE to use it.
+    </p>
 
     <section className="mr-card">
       <h2 className="mr-centered">The Umbrella Mono-Multi Repo</h2>

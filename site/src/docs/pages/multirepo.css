@@ -1,13 +1,4 @@
-/* The Monolithic Multi Repo page: intro slot, tutorial sections and theme-coloured diagrams */
-.mr-intro {
-  margin-top: 1rem;
-  padding: 1rem 1.25rem;
-  min-height: 6rem;
-  border: var(--imm-line-width) dashed var(--imm-line-strong);
-  border-radius: var(--imm-radius);
-  color: var(--imm-muted);
-  font-style: italic;
-}
+/* The Monolithic Multi Repo page: tutorial sections and theme-coloured diagrams */
 
 .mr-card {
   margin-top: 1.2rem;
