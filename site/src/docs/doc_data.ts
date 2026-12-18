@@ -94,6 +94,11 @@ const GUIDE_CONTENT: Record<string, Partial<DocPage>> = {
       "The Monolithic Multi Repo: immgit runs one git command across an Immutable Stack umbrella whose apps are each their own repository.",
     content: "multi-repo",
   },
+  "custom-libs": {
+    description:
+      "These libraries were created for use with ImmutableStack and are included in install and Immutable Stack projects.",
+    content: "custom-libs",
+  },
   "getting-started": { body: placeholder("Install and your first project") },
   release: { body: placeholder("immutable -release") },
   internal: { href: "module-docs/internal/index.html" },
