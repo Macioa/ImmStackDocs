@@ -20,4 +20,5 @@ export const DOC_CONTENT: Record<string, LazyExoticComponent<ComponentType>> = {
   security: lazy(() => import("./Security").then(({ Security }) => ({ default: Security }))),
   "multi-repo": lazy(() => import("./MultiRepo").then(({ MultiRepo }) => ({ default: MultiRepo }))),
   "react-liveview": lazy(() => import("./LiveView").then(({ LiveView }) => ({ default: LiveView }))),
+  "custom-libs": lazy(() => import("./CustomLibs").then(({ CustomLibs }) => ({ default: CustomLibs }))),
 };

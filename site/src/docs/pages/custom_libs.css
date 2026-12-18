@@ -1,0 +1,120 @@
+/* Custom Libs page: a themed table with a stoplight column */
+.cl-wrap {
+  overflow-x: auto;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+  border-radius: var(--imm-radius);
+  background: var(--imm-surface-sunken);
+  box-shadow: var(--imm-glow-sm);
+}
+
+.cl-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.cl-table th {
+  padding: 0.7rem 0.9rem;
+  text-align: left;
+  font-family: var(--imm-font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--imm-text-strong);
+  background: color-mix(in srgb, var(--imm-cyan) 12%, transparent);
+  border-bottom: var(--imm-line-width) var(--imm-border-style) var(--imm-cyan);
+}
+
+.cl-table td {
+  padding: 0.75rem 0.9rem;
+  vertical-align: middle;
+  color: var(--imm-text);
+  border-top: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+}
+
+.cl-table tbody tr:first-child td { border-top: none; }
+
+.cl-table tbody tr { transition: background 0.2s var(--imm-ease); }
+
+.cl-table tbody tr:hover { background: color-mix(in srgb, var(--imm-cyan) 6%, transparent); }
+
+.cl-name {
+  font-family: var(--imm-font-mono);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--imm-cyan);
+}
+
+.cl-lang {
+  display: inline-block;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--imm-orange);
+  border: var(--imm-line-width) var(--imm-border-style) color-mix(in srgb, var(--imm-orange) 55%, transparent);
+  background: color-mix(in srgb, var(--imm-orange) 10%, transparent);
+}
+
+.cl-stop {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  white-space: nowrap;
+}
+
+.cl-lamps {
+  display: inline-flex;
+  gap: 0.3rem;
+  padding: 0.3rem 0.4rem;
+  border-radius: 999px;
+  background: var(--imm-ink);
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+}
+
+.cl-red { --cl-tone: var(--imm-danger); }
+.cl-yellow { --cl-tone: var(--imm-warn); }
+.cl-green { --cl-tone: var(--imm-success); }
+
+.cl-lamp {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--cl-tone) 22%, transparent);
+}
+
+.cl-lamp.cl-on {
+  background: var(--cl-tone);
+  box-shadow: 0 0 0.5rem var(--cl-tone);
+}
+
+.cl-note {
+  font-weight: 600;
+  color: var(--cl-tone);
+}
+
+/* Fit the window: description takes the room, the stoplight stacks its note under the lamps */
+.cl-table td:nth-child(4) { min-width: 10rem; }
+.cl-table th, .cl-table td { padding-left: 0.6rem; padding-right: 0.6rem; }
+.cl-table th:last-child, .cl-table td:last-child { text-align: center; width: 7.5rem; }
+.cl-stop { flex-direction: column; gap: 0.3rem; white-space: normal; }
+.cl-note { font-size: 0.82rem; }
+
+.cl-use {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--imm-muted);
+}
+
+.cl-use strong { color: var(--imm-text-strong); }
+
+.cl-name { font-size: 0.85rem; }
+.cl-lang { font-size: 0.72rem; padding: 0.1rem 0.45rem; }
+
+.cl-registry { color: var(--imm-text); text-decoration: underline dotted; text-underline-offset: 3px; }
+.cl-registry:hover { color: var(--imm-cyan); }
+
+.cl-lang { display: inline-flex; align-items: center; gap: 0.3rem; }
+.cl-icon { width: 0.95rem; height: 0.95rem; flex: none; }

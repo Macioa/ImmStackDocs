@@ -55,6 +55,7 @@ export const DOC_SECTIONS: OutlineSection[] = [
       { key: "react-liveview", title: "React & LiveView" },
       { key: "security", title: "Authentication & Security" },
       { key: "multi-repo", title: "The Monolithic Multi Repo" },
+      { key: "custom-libs", title: "Custom Libs" },
     ],
   },
   {
