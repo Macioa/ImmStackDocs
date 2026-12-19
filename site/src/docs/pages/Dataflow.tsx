@@ -113,7 +113,6 @@ const CHAIN: [ComponentType, string, string | null, string, string?][] = [
 
 export const Dataflow = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(in <Ext href={L.stack}>Immutable Stack</Ext>)</h2>
     <p>
       State flow in the <Ext href={L.stack}>ImmutableStack</Ext> centers around principles of{" "}
       <a href="../determinism/">determinism</a> and{" "}

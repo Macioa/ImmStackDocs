@@ -20,6 +20,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node
 import path from "node:path";
 import type { Plugin } from "vite";
 import { dataFiles, DOC_PAGES, findPage, indexSections, pageData, type DocPage } from "./src/docs/doc_data.ts";
+import { revisionLinks } from "./src/docs/revisions.ts";
 
 // Pages live two folders down, so the template's "./" links climb back to the site root
 const ROOT = "../../";
@@ -42,6 +43,22 @@ const dataScript = (page: DocPage) =>
 
 const describe = (page: DocPage) => page.description ?? page.body ?? `${page.title}: Immutable Stack docs`;
 
+// DocPage's PageSubtitle as HTML
+const staticSubtitle = ({ subtitle }: DocPage) => {
+  const { before = "", link, after = "" } = subtitle ?? {},
+    anchor = link ? `<a href="${esc(link.href)}" target="_blank" rel="noreferrer">${esc(link.text)}</a>` : "";
+  return subtitle ? `<h2 class="doc-subtitle">${esc(before)}${anchor}${esc(after)}</h2>` : "";
+};
+
+// DocPage's PageDates as HTML
+const staticDates = (page: DocPage) => {
+  const links = revisionLinks(page).map(
+    ({ label, date, text, href }) =>
+      `<span>${label} <a href="${href}" target="_blank" rel="noreferrer"><time datetime="${date}">${text}</time></a></span>`,
+  );
+  return links.length ? `<div class="doc-dates">${links.join("")}</div>` : "";
+};
+
 type Logos = { react: string; mark: string };
 
 // Crawlable copy of DocPage's markup in #root (same elements and classes, so the built page looks
@@ -59,7 +76,7 @@ const staticContent = (page: DocPage, logos: Logos) => {
   const figure = page.image
     ? `<img class="doc-figure" src="${ROOT}${page.image.src}" alt="${esc(page.image.alt)}">`
     : "";
-  return `<header class="hero doc-hero"><a href="${ROOT}" class="banner" aria-label="Immutable Stack home"><span class="logo-overlay-container"><img src="${logos.react}" class="logo react" alt="" width="62" height="62"><img src="${logos.mark}" class="logo phoenix" alt="Immutable Stack logo" width="96" height="96"></span></a></header><main class="sections"><article class="panel doc-page"><h1 class="panel-title">${esc(page.title)}</h1>${figure}${body}</article><nav class="doc-index" aria-label="All documentation">${index}</nav></main>`;
+  return `<header class="hero doc-hero"><a href="${ROOT}" class="banner" aria-label="Immutable Stack home"><span class="logo-overlay-container"><img src="${logos.react}" class="logo react" alt="" width="62" height="62"><img src="${logos.mark}" class="logo phoenix" alt="Immutable Stack logo" width="96" height="96"></span></a></header><main class="sections"><article class="panel doc-page"><h1 class="panel-title">${esc(page.title)}</h1>${staticSubtitle(page)}${staticDates(page)}${figure}${body}</article><nav class="doc-index" aria-label="All documentation">${index}</nav></main>`;
 };
 
 const canonical = (siteUrl: string | undefined, key: string) =>

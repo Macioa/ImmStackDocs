@@ -152,6 +152,53 @@
   margin: 0;
 }
 
+/* The line under the title, pulled up into the panel's gap */
+.doc-subtitle {
+  align-self: center;
+  margin: -0.75rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: var(--imm-muted);
+}
+
+.doc-subtitle a {
+  color: var(--imm-cyan);
+}
+
+/* Created and edited dates: a small faint box under the title and subtitle, muted text and toned
+   down links so it stays behind the page */
+.doc-dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-self: center;
+  gap: 0.2rem 0.9rem;
+  /* Closes part of the panel's gap, so the box reads as part of the title */
+  margin: -0.5rem 0 0;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--imm-muted) 30%, transparent);
+  border-radius: var(--imm-radius-sm);
+  font-size: 0.7rem;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--imm-muted);
+}
+
+.doc-dates a {
+  color: color-mix(in srgb, var(--imm-cyan) 75%, var(--imm-muted));
+  text-decoration: underline 1px color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 0.2em;
+}
+
+.doc-dates a:hover,
+.doc-dates a:focus-visible {
+  color: var(--imm-cyan);
+  text-decoration-color: currentColor;
+}
+
 /* The page wrapper's top padding would push the logo below the docs button */
 #root:has(.doc-hero) {
   padding-top: 0;

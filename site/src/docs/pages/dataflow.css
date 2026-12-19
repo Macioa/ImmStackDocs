@@ -15,15 +15,6 @@
   color: var(--imm-text-strong);
 }
 
-.df-doc .df-subtitle {
-  margin: -1rem 0 0;
-  align-self: center;
-  font-family: var(--imm-font-body);
-  font-size: 0.9rem;
-  font-weight: 400;
-  color: var(--imm-muted);
-}
-
 .df-doc a {
   color: var(--imm-cyan);
 }

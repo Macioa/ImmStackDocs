@@ -87,7 +87,6 @@ const TOPICS: [string, string][] = [
 
 export const Determinism = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(and their relevance in software)</h2>
     <img
       className="comp-banner det-banner"
       src="https://raw.githubusercontent.com/Macioa/ImmStackDocs/master/dice_small.png"

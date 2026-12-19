@@ -20,6 +20,8 @@ import { DocsMenu } from "./DocsMenu";
 import { DocFooter } from "./DocFooter";
 import { DOC_CONTENT } from "./pages";
 import type { PageData } from "./doc_loader";
+import type { Subtitle } from "./sections";
+import { revisionLinks } from "./revisions";
 import "./docs.css";
 
 // Docs pages are served from docs/<key>/, two folders below the site root
@@ -46,6 +48,36 @@ const PageBody = ({ page }: { page?: PageData }) => {
   return <p>{page?.body ?? <a href={ROOT}>Back to the home page</a>}</p>;
 };
 
+const PageSubtitle = ({ subtitle }: { subtitle?: Subtitle }) =>
+  subtitle ? (
+    <h2 className="doc-subtitle">
+      {subtitle.before}
+      {subtitle.link && (
+        <a href={subtitle.link.href} target="_blank" rel="noreferrer">
+          {subtitle.link.text}
+        </a>
+      )}
+      {subtitle.after}
+    </h2>
+  ) : null;
+
+// Created and edited dates, each linking to its commit; nothing for a page without them
+const PageDates = ({ page }: { page?: PageData }) => {
+  const links = revisionLinks(page);
+  return links.length ? (
+    <div className="doc-dates">
+      {links.map(({ label, date, text, href }) => (
+        <span key={label}>
+          {label}{" "}
+          <a href={href} target="_blank" rel="noreferrer">
+            <time dateTime={date}>{text}</time>
+          </a>
+        </span>
+      ))}
+    </div>
+  ) : null;
+};
+
 export const DocPage = ({ page }: { page?: PageData }) => (
   <>
     <DocsMenu root={ROOT} page={page} />
@@ -69,6 +101,8 @@ export const DocPage = ({ page }: { page?: PageData }) => (
     <main className="sections doc-main">
       <article className="panel doc-page">
         <h1 className="panel-title">{page?.title ?? "Page not found"}</h1>
+        <PageSubtitle subtitle={page?.subtitle} />
+        <PageDates page={page} />
         {page?.image && <img className="doc-figure" src={`${ROOT}${page.image.src}`} alt={page.image.alt} />}
         <PageBody page={page} />
       </article>

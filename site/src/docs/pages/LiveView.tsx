@@ -121,7 +121,6 @@ end`;
 
 export const LiveView = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(in Immutable Stack)</h2>
     <p>
       The Immutable Stack renders with <Ext href={REACT}>React</Ext>, and every generated server module is written so
       that a <Ext href={LIVEVIEW}>Phoenix LiveView</Ext> can use it as is. The two sit side by side: a LiveView page can

@@ -80,7 +80,6 @@ const USER_COMPONENT = `<UserComponent
 
 export const Composability = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(in software)</h2>
     <img
       className="comp-banner"
       src="https://raw.githubusercontent.com/Macioa/MinCurryPipe/main/_logo_adjusted.png"
