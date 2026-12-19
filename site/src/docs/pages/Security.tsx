@@ -185,7 +185,6 @@ const VAULT_HEADERS = `/*
 
 export const Security = () => (
   <div className="df-doc">
-    <h2 className="df-subtitle">(what the stack generates, and why)</h2>
     <p>
       The Immutable Stack is designed to promote proper software engineering
       techniques by creating an easy-access, deterministic backbone to build

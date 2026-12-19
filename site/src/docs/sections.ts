@@ -20,6 +20,9 @@ export type OutlinePage = {
   pending?: boolean;
 };
 
+/** The line under a page's title: plain text, or text around one link. */
+export type Subtitle = { before: string; link?: { text: string; href: string }; after?: string };
+
 export type OutlineSection = { key: string; title: string; pages: OutlinePage[] };
 
 /** Module Docs' two pages, each the landing of a module group: its data file name to its title. */

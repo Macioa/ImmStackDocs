@@ -12,6 +12,8 @@
  * ```
  */
 import { useState } from "react";
+import type { Revision } from "./revisions";
+import type { Subtitle } from "./sections";
 
 /** A docs page's own content and place, as its HTML carries it. */
 export type PageData = {
@@ -21,6 +23,9 @@ export type PageData = {
   href?: string;
   image?: { src: string; alt: string };
   content?: string;
+  subtitle?: Subtitle;
+  created?: Revision;
+  edited?: Revision;
   /** The page's section key, its title, and for a module page its group (internal or project). */
   section?: string;
   sectionTitle?: string;
