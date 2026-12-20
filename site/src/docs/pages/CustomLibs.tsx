@@ -59,6 +59,16 @@ const LIBS: Lib[] = [
     note: "Yes",
   },
   {
+    name: "imm_ql",
+    use: "Gives an app a GraphQL API by listing table and field names.",
+    repo: `${GH}imm_ql`,
+    registry: "Hex",
+    lang: "Elixir",
+    about: "Auto-GraphQL for Ecto with whitelist/blacklist control. Works with any auth system and any Elixir server, inside an app or detached.",
+    light: "green",
+    note: "Yes",
+  },
+  {
     name: "ImmGit",
     use: "Easy git management of multi-repo umbrella projects. Keeps umbrella and app repo READMEs linked.",
     repo: `${GH}ImmGit`,
