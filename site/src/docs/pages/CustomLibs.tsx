@@ -74,7 +74,7 @@ const LIBS: Lib[] = [
     repo: `${GH}imm_spec_n_swag`,
     registry: "GitHub",
     lang: "Elixir",
-    about: "mix swagger.update writes each Phoenix app's spec from its typespecs, request params, and @auth, then serves it in Swagger UI. The imm_* presets add ImmutableStack's error body, access tags, and headers.",
+    about: "Automatic OpenAPI specs from typespecs, request params, and @auth declarations.",
     light: "green",
     note: "Phoenix apps",
   },
