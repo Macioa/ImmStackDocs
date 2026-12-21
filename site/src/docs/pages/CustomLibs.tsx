@@ -69,6 +69,16 @@ const LIBS: Lib[] = [
     note: "Yes",
   },
   {
+    name: "imm_spec_n_swag",
+    use: "Typed OpenAPI specs and Swagger UI from controller code, with @auth access declarations.",
+    repo: `${GH}imm_spec_n_swag`,
+    registry: "GitHub",
+    lang: "Elixir",
+    about: "Automatic OpenAPI specs from typespecs, request params, and @auth declarations.",
+    light: "green",
+    note: "Phoenix apps",
+  },
+  {
     name: "ImmGit",
     use: "Easy git management of multi-repo umbrella projects. Keeps umbrella and app repo READMEs linked.",
     repo: `${GH}ImmGit`,
