@@ -42,7 +42,7 @@ const PLATFORMS = [
     icon: <AppleFilled />,
     shell: "Terminal",
     command: `curl -fsSL ${RAW}/install.sh | sh`,
-    live: false,
+    live: true,
   },
   {
     key: "linux",
