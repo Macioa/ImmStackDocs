@@ -4,7 +4,7 @@
 
 <h1 align="center">Immutable Stack</h1>
 
-<h3 align="center">Beta (coming soon)</h3>
+<h3 align="center">Beta (early access)</h3>
 
 <p align="center">
   <a href="https://immutablestack.com"><strong>Official Documentation</strong></a>
