@@ -18,7 +18,7 @@ import { completeOAuthSignup, sendOAuthSignupCode } from "../../requests/Account
 import { AuthModal } from "./AuthModal";
 import { showRecoveryCodes } from "./RecoveryCodes";
 
-// What the OAuth popup hands over when the provider account is new
+/** What the OAuth popup hands over when the provider account is new */
 export type OAuthSignup = {
   pending: string;
   email: string | null;
@@ -26,13 +26,12 @@ export type OAuthSignup = {
   verify: boolean;
 };
 
-interface OAuthSignupModalProps {
+export interface OAuthSignupModalProps {
   signup: OAuthSignup | null;
   onCancel: () => void;
 }
 
-// A new OAuth sign-up chooses the account's email before the account is created. It can
-// differ from the provider's. With require_2fa on the server, it is verified with a code.
+/** A new OAuth sign-up chooses the account's email before the account is created. It can differ from the provider's. With require_2fa on the server, it is verified with a code. */
 export const OAuthSignupModal: React.FC<OAuthSignupModalProps> = ({ signup, onCancel }) => {
   const dispatch = useDispatch<Dispatch>(),
     [form] = Form.useForm(),

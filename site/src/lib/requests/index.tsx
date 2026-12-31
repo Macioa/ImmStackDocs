@@ -7,17 +7,17 @@
  * ```ts
  * import { Request, isLoading } from "@requests/index";
  * const loading = isLoading(state, "getPosts");
+ * Request.API({ name: "getPosts", route: "posts", query: { page: 2 } });
  * ```
  */
 import type { Dispatch } from "redux";
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-// DEMO ONLY: requests are answered in the page; no network calls
-import { mockResponse } from "../../demo/mock_api";
+import { mockFetch } from "../../demo/mock_api";
 
 const env = (import.meta as any).env || {};
 
-// Base URLs end in "/" so relative routes resolve under them
+/** Base URLs end in "/" so relative routes resolve under them */
 const withSlash = (url: string) => url.replace(/\/?$/, "/");
 const API_URL = withSlash(env["VITE_UI_API_URL"] || "http://localhost:4000/api/");
 
@@ -66,60 +66,73 @@ type requestAPIinterface = {
   route: string;
   options?: RequestInit;
   callback?: Function;
-  // Defaults to the app API; another app's requests pass its URL
+  /** Defaults to the app API; another app's requests pass its URL */
   baseUrl?: string;
+  /** Skips the refresh-and-retry on a 401 (the refresh request itself sets this) */
+  skipRefresh?: boolean;
+  /** Query string params; only the ones given are sent, so the server defaults hold */
+  query?: PageQuery & Record<string, string | number | undefined>;
+};
+
+/** Paging params a list request may send */
+type PageQuery = { page?: number; page_size?: number };
+
+/** Page details a paged list answers with */
+type PageMeta = {
+  page_number: number;
+  page_size: number;
+  total_entries: number;
+  total_pages: number;
 };
 
 type RequestError = Error & { status?: number; data?: any };
 
-const TOKEN_KEY = "immutable_auth_token";
+/** Refreshes the access cookie; the session keeps its account on the server */
+type Refresher = () => Promise<boolean>;
 
-// Persists the login token for API requests and socket connections
-const readToken = () => {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
+const registeredAccessRefresh: { refresh: Refresher; inFlight: Promise<boolean> | null } = {
+  refresh: () => Promise.resolve(false),
+  inFlight: null,
 };
 
-const storeToken = (token: string | null) => {
-  try {
-    if (token) localStorage.setItem(TOKEN_KEY, token);
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    return;
-  }
+const registerRefresh = (refresh: Refresher) => {
+  registeredAccessRefresh.refresh = refresh;
 };
 
-const authHeaders = (): Record<string, string> => {
-  const token = readToken();
-  return token ? { Authorization: `Bearer ${token}` } : {};
+/** Requests that get a 401 together wait on one refresh, so a rotated cookie is never sent twice */
+const sharedRefresh = (): Promise<boolean> => {
+  const running =
+    registeredAccessRefresh.inFlight ||
+    registeredAccessRefresh.refresh().finally(() => {
+      registeredAccessRefresh.inFlight = null;
+    });
+  registeredAccessRefresh.inFlight = running;
+  return running;
 };
 
-const defaultOptions = {
+const defaultOptions: RequestInit = {
   method: "GET",
+  credentials: "include",
   headers: {
     "Content-Type": "application/json",
   },
 };
 
-// A shallow merge: only headers nest, and a deep merge would copy every request body
+/** A shallow merge: only headers nest, and a deep merge would copy every request body */
 const requestOptions = (options: RequestInit = {}): RequestInit => ({
   ...defaultOptions,
   ...options,
   headers: {
-    ...defaultOptions.headers,
-    ...authHeaders(),
+    ...(defaultOptions.headers as Record<string, string>),
     ...(options.headers as Record<string, string>),
   },
 });
 
-// Validation errors arrive as { field: [messages] }; show the first as "field message"
-const fieldError = (errors?: Record<string, string[]>) =>
+/** Validation errors arrive as { field: message } or { field: [messages] }; show "field message" */
+const fieldError = (errors?: Record<string, string | string[]>) =>
   errors &&
   Object.entries(errors)
-    .map(([field, messages]) => `${field.replace(/_/g, " ")} ${messages[0]}`)
+    .map(([field, messages]) => `${field.replace(/_/g, " ")} ${[messages].flat()[0]}`)
     .shift();
 
 const parseBody = (res: Response) =>
@@ -143,24 +156,79 @@ const checked = (res: Response) =>
     return data;
   });
 
-// Every request runs through here so the requests store can track it.
-// Resolves the full response body, which the generated *Response types describe.
+/** Adds the given query params to the URL, skipping empty ones */
+const withQuery = (url: URL, query: requestAPIinterface["query"] = {}) => {
+  Object.entries(query)
+    .filter(([_, value]) => value !== undefined)
+    .forEach(([key, value]) => url.searchParams.set(key, String(value)));
+  return url;
+};
+
+/** DEMO ONLY: requests are answered in the page; no network calls */
+const send = (details: requestAPIinterface) =>
+  mockFetch(
+    withQuery(new URL(details.route, details.baseUrl || API_URL), details.query),
+    requestOptions(details.options),
+  );
+
+const retryOnceAfterAccessRefresh = (details: requestAPIinterface) =>
+  send(details).then((res) =>
+    res.status !== 401 || details.skipRefresh
+      ? res
+      : sharedRefresh().then((refreshed) => (refreshed ? send(details) : res)),
+  );
+
+const detailsWithoutBody = ({ name, route, baseUrl, options }: requestAPIinterface) => ({
+  name,
+  route,
+  baseUrl,
+  options: { method: options?.method ?? "GET" },
+});
+
+/**
+ * Every request runs through here so the requests store can track it.
+ * Resolves the full response body, which the generated *Response types describe.
+ */
 const API = <T = any,>(details: requestAPIinterface, dispatch?: Dispatch) => {
-  const { name, route, options, callback, baseUrl = API_URL } = details,
-    request: Promise<T> = (void baseUrl, void checked, mockResponse(route, requestOptions(options)) as Promise<any>)
+  const { name, callback } = details,
+    request: Promise<T> = retryOnceAfterAccessRefresh(details)
+      .then(checked)
       .then((data) => {
         if (callback) callback(data);
         return data;
       })
       .finally(() => dispatch?.(completeRequest(name)));
 
-  dispatch?.(addRequest({ name, details, request }));
+  dispatch?.(addRequest({ name, details: detailsWithoutBody(details), request }));
   return request;
 };
 
 const Request = { API };
 
-export { readToken, storeToken, withSlash, API_URL };
+const dispatchSingle =
+  <T,>(dispatch: Dispatch, action: (data: T) => { type: string }) =>
+  (res: { data: T | T[] }) =>
+    Array.isArray(res.data) ? null : dispatch(action(res.data));
+
+type BaseQuery = { query?: Partial<PageMeta> & { page?: PageMeta } & Record<string, any> };
+
+const plainListPage = (query: BaseQuery["query"]) =>
+  query?.total_pages ? (query as PageMeta) : null;
+
+const pageOf = ({ query }: BaseQuery): PageMeta | null => query?.page ?? plainListPage(query);
+
+type ApiResponse<T> = BaseQuery & { data: T | T[]; count?: number };
+
+type CountResponse = { success_count: number; fail_count: number };
+
+type PartialResponse<T> = BaseQuery & CountResponse & { data: T[]; failed: any[] };
+
+type AnyApiResponse<T> = ApiResponse<T> | CountResponse | PartialResponse<T>;
+
+export { registerRefresh, retryOnceAfterAccessRefresh, withSlash, API_URL, dispatchSingle, pageOf };
+export type { PageQuery, PageMeta };
+export type { Refresher };
+export type { ApiResponse, CountResponse, PartialResponse, AnyApiResponse };
 
 export const { addRequest, completeRequest } = requestSlice.actions;
 export type { AppRequest, RequestsStoreState, requestAPIinterface, RequestError, GenericAppState };

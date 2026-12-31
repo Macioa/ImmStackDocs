@@ -7,10 +7,11 @@ standalone Vite + React + Redux app, with:
   is its own URL, `/docs/<key>/`, written as static HTML at build time (title, description,
   canonical link and the page text) by `vite_doc_pages.ts`, so search engines can index it. Set
   `SITE_URL` when building to also write canonical links, `sitemap.xml` and `robots.txt`.
-- **Auth widget, demo only** (top right): the generated auth components, unchanged, with the
-  network swapped out. `src/demo/mock_api.ts` answers every request with sample data, OAuth
-  "popups" sign in at once, and passkeys use a fake credential (`src/demo/ithibati.ts`). No call
-  leaves the page. Sign in with an email containing `2fa` to see the second-factor screen.
+- **Auth widget, demo only** (top right of the home page): the generated auth and billing
+  components with the network swapped out. `src/demo/mock_api.ts` hands every request canned data
+  from `src/demo/sample_data.ts`, OAuth "popups" sign in at once, and passkeys use a fake credential
+  (`src/demo/ithibati.ts`). No call leaves the page. Sign in as an individual or as a group admin
+  with a team, nested accounts and an appeal to decide. Buttons work but the samples never change.
 - **Install panel**: Windows, macOS and Linux commands from
   [imm_stack_install](https://github.com/Macioa/imm_stack_install).
 - **Module Docs**: generated HTML under `public/module-docs/internal` (the ImmutableStack tooling)

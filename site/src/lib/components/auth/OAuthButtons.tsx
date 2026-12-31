@@ -33,7 +33,7 @@ interface ProviderPrivacy {
   concerns: string[];
 }
 
-// Generated from the provider list in ImmutableStack (generators/add_auth/oauth_providers.ts)
+/** Generated from the provider list in ImmutableStack (generators/add_auth/oauth_providers.ts) */
 const PROVIDER_PRIVACY: Record<string, ProviderPrivacy> = {
   google: {
     rating: "warn",
@@ -99,7 +99,7 @@ const RATINGS: Record<PrivacyRating, { label: string; icon: React.ReactNode }> =
   bad: { label: "Privacy risk", icon: <CloseCircleFilled /> },
 };
 
-// Touch screens have no hover: the first tap shows the notes, the second continues
+/** Touch screens have no hover: the first tap shows the notes, the second continues */
 const hasHover = () =>
   typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
@@ -157,30 +157,30 @@ const MicrosoftIcon = () => (
   </svg>
 );
 
-// Icons are the only per-provider UI code; unknown providers still get a plain button
+/** Icons are the only per-provider UI code; unknown providers still get a plain button. Colors live in oauth_privacy.css */
 const PROVIDER_ICONS: Record<string, React.ReactNode> = {
   google: <GoogleIcon />,
   microsoft: <MicrosoftIcon />,
-  github: <GithubOutlined style={{ color: "var(--imm-text-strong)" }} />,
-  discord: <DiscordOutlined style={{ color: "#5865F2" }} />,
-  linkedin: <LinkedinFilled style={{ color: "#0A66C2" }} />,
-  x: <XOutlined style={{ color: "var(--imm-text-strong)" }} />,
-  facebook: <FacebookFilled style={{ color: "#1877F2" }} />,
+  github: <GithubOutlined className="oauth-icon oauth-icon--github" />,
+  discord: <DiscordOutlined className="oauth-icon oauth-icon--discord" />,
+  linkedin: <LinkedinFilled className="oauth-icon oauth-icon--linkedin" />,
+  x: <XOutlined className="oauth-icon oauth-icon--x" />,
+  facebook: <FacebookFilled className="oauth-icon oauth-icon--facebook" />,
 };
 
-interface OAuthButtonsProps {
+export interface OAuthButtonsProps {
   onSelect: (provider: string) => void;
-  // Registering and linking accounts show each provider's privacy notes; sign in skips them
+  /** Registering and linking accounts show each provider's privacy notes; sign in skips them */
   showPrivacy?: boolean;
 }
 
-// Renders one button per provider whose keys are configured on the server, and nothing when none are
+/** Renders one button per provider whose keys are configured on the server, and nothing when none are */
 export const OAuthButtons: React.FC<OAuthButtonsProps> = ({ onSelect, showPrivacy = false }) => {
   const [providers, setProviders] = useState<OAuthProvider[]>([]),
     [touch] = useState(() => !hasHover()),
     [shown, setShown] = useState<string | null>(null),
     privacyFor = (name: string) => (showPrivacy ? PROVIDER_PRIVACY[name] : undefined),
-    // On touch screens the first tap only opens the notes
+    /** On touch screens the first tap only opens the notes */
     select = (name: string) =>
       touch && privacyFor(name) && shown !== name ? setShown(name) : onSelect(name),
     touchProps = (name: string) =>

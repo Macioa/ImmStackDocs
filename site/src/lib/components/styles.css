@@ -13,6 +13,13 @@
   box-shadow: var(--imm-glow);
 }
 
+/* Inline SVG colors from the theme: 1 = cyan, 2 = purple, 3 = orange slots */
+.imm-stop-1 { stop-color: var(--imm-cyan); }
+.imm-stop-2 { stop-color: var(--imm-purple); }
+.imm-stop-3 { stop-color: var(--imm-orange); }
+.imm-stroke-1 { stroke: var(--imm-cyan); }
+.imm-stroke-3 { stroke: var(--imm-orange); }
+
 .muted {
   color: var(--imm-muted);
   font-size: 0.9em;

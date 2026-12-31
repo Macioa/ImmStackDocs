@@ -19,13 +19,13 @@ import {
 } from "../../../requests/Passkeys";
 import { PanelHeader, attempt, type PanelProps } from "./panel";
 
-// Requires the "invitations" access tag; the server answers 403 otherwise.
+/** Requires the "invitations" access tag; the server answers 403 otherwise. */
 export const InvitationsPanel: React.FC<PanelProps> = () => {
   const [form] = Form.useForm(),
     [pending, setPending] = useState<Invitation[]>([]),
     [link, setLink] = useState<string>(""),
     refresh = () => attempt(listInvitations()).then(setPending),
-    // Leave email empty for an open invitation: the invitee picks their own.
+    /** Leave email empty for an open invitation: the invitee picks their own. */
     invite = ({ email, note }: { email?: string; note?: string }) =>
       attempt(createInvitation({ ...(email ? { email } : {}), ...(note ? { note } : {}) })).then(
         (invitation) => {

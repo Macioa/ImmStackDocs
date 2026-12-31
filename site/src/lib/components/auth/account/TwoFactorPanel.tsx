@@ -31,7 +31,7 @@ const methods = [
 
 export const TwoFactorPanel: React.FC<PanelProps> = ({ security, setSecurity, go }) => {
   const noMethods = !security?.methods.length,
-    locked = !!security?.required_by_server;
+    locked = !!security?.required_by_server || !!security?.required_by_account;
 
   return (
     <>
@@ -52,7 +52,7 @@ export const TwoFactorPanel: React.FC<PanelProps> = ({ security, setSecurity, go
         <Alert
           type="info"
           showIcon
-          message="This server requires a second factor for every account. Email codes are on; you can use an authenticator app instead."
+          message={`${security?.required_by_server ? "This server requires a second factor for every account" : "Your account requires a second factor"}. Email codes are on; you can use an authenticator app instead.`}
         />
       )}
       {noMethods && !locked && (

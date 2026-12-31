@@ -19,7 +19,7 @@ import {
 } from "../../../requests/Passkeys";
 import { PanelHeader, attempt, type PanelProps } from "./panel";
 
-// Lists the signed-in user's passkeys; add, rename and revoke them.
+/** Lists the signed-in user's passkeys; add, rename and revoke them. */
 export const PasskeysPanel: React.FC<PanelProps> = () => {
   const [keys, setKeys] = useState<Passkey[]>([]),
     refresh = () => attempt(listPasskeys()).then(setKeys),

@@ -17,6 +17,10 @@
   margin-bottom: 2px;
 }
 
+.user-menu-dropdown .ant-dropdown-menu-title-content {
+  white-space: nowrap;
+}
+
 .subtitle-beta {
   margin: 0;
   color: var(--imm-orange);

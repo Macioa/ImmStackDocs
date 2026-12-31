@@ -5,7 +5,7 @@
  * @example
  * ```tsx
  * import { TwoFactorForm } from "./login/TwoFactorForm";
- * <TwoFactorForm pending={pending} onSignedIn={finish} onBack={back} />;
+ * <TwoFactorForm pending={pending} onSignedIn={finish} onLocked={showLocked} onBack={back} />;
  * ```
  */
 import React, { useState } from "react";
@@ -19,6 +19,9 @@ import {
   type TwoFactorMethod,
 } from "../../../requests/Account";
 import { showRecoveryCodes } from "../RecoveryCodes";
+import type { Locked } from "../../../requests/AdminLog";
+import { lockedIn } from "./LockedNotice";
+import { TotpSetupForm } from "./TotpSetupForm";
 
 const labels: Record<TwoFactorMethod, string> = {
   totp: "Authenticator app",
@@ -29,14 +32,32 @@ const prompts: Record<TwoFactorMethod, string> = {
   email: "Send a code to your email, then enter it here.",
 };
 
-interface TwoFactorFormProps {
+export interface TwoFactorFormProps {
   pending: TwoFactorChallenge;
   onSignedIn: () => void;
+  /** Someone who just registered is never locked, so only sign-in passes it */
+  onLocked?: (locked: Locked) => void;
   onBack: () => void;
 }
 
-// Second step of a password sign-in for accounts that require two factors.
-export const TwoFactorForm: React.FC<TwoFactorFormProps> = ({ pending, onSignedIn, onBack }) => {
+/** Second step of a password sign-in for accounts that require two factors. A challenge that needs an authenticator set up first opens TotpSetupForm, also after its email is verified. */
+export const TwoFactorForm: React.FC<TwoFactorFormProps> = (props) => {
+  const [current, setCurrent] = useState(props.pending);
+
+  return current.setup_required && !current.verify_email ? (
+    <TotpSetupForm
+      challenge={current.challenge}
+      onSignedIn={props.onSignedIn}
+      onBack={props.onBack}
+    />
+  ) : (
+    <CodeForm {...props} pending={current} onChallenge={setCurrent} />
+  );
+};
+
+const CodeForm: React.FC<
+  TwoFactorFormProps & { onChallenge: (next: TwoFactorChallenge) => void }
+> = ({ pending, onSignedIn, onLocked, onBack, onChallenge }) => {
   const dispatch = useDispatch<Dispatch>(),
     [method, setMethod] = useState<TwoFactorMethod>(pending.methods[0]),
     [loading, setLoading] = useState(false),
@@ -47,15 +68,17 @@ export const TwoFactorForm: React.FC<TwoFactorFormProps> = ({ pending, onSignedI
     verify = ({ code }: { code: string }) => {
       setLoading(true);
       completeTwoFactor(pending.challenge, method, code.trim(), dispatch)
-        .then((res: { recovery_codes?: string[] }) => {
+        .then((res: { recovery_codes?: string[]; two_factor?: TwoFactorChallenge }) => {
           showRecoveryCodes(res?.recovery_codes);
-          onSignedIn();
+          return res?.two_factor ? onChallenge(res.two_factor) : onSignedIn();
         })
-        .catch((e) =>
+        .catch((e) => {
+          const locked = lockedIn(e);
+          if (locked) return onLocked?.(locked);
           message.error(
             e.message === "invalid_challenge" ? "Sign-in expired, start again" : "Invalid code",
-          ),
-        )
+          );
+        })
         .finally(() => setLoading(false));
     };
 

@@ -13,7 +13,7 @@ import { Alert, Button, Form, Input } from "antd";
 import { MailOutlined } from "@ant-design/icons";
 import { requestPasswordReset } from "../../../requests/Account";
 
-// The server answers the same for unknown emails, so the UI always confirms.
+/** The server answers the same for unknown emails, so the UI always confirms. */
 export const ForgotPasswordForm: React.FC<{ onBack: () => void }> = ({ onBack }) => {
   const [sentTo, setSentTo] = useState(""),
     send = ({ email }: { email: string }) =>

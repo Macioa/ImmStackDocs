@@ -27,7 +27,7 @@ import { PanelHeader, attempt, type PanelProps } from "./panel";
 
 const AUTH_ORIGIN = new URL(AUTH_URL).origin;
 
-// OAuth accounts linked to this user: several are allowed, even from one provider.
+/** OAuth accounts linked to this user: several are allowed, even from one provider. */
 export const ConnectedAccountsPanel: React.FC<PanelProps> = () => {
   const [accounts, setAccounts] = useState<OAuthAccount[]>([]),
     [providers, setProviders] = useState<OAuthProvider[]>([]),
@@ -46,7 +46,7 @@ export const ConnectedAccountsPanel: React.FC<PanelProps> = () => {
     requestOAuthProviders().then(setProviders);
   }, [load]);
 
-  // The OAuth popup reports back once the provider account is linked
+  /** The OAuth popup reports back once the provider account is linked */
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== AUTH_ORIGIN) return;

@@ -30,7 +30,7 @@ const copy = (codes: string[]) =>
     .writeText(codes.join("\n"))
     .then(() => message.success("Recovery codes copied"));
 
-// Codes in a two-column grid of tiles, with copy and download
+/** Codes in a two-column grid of tiles, with copy and download */
 export const RecoveryCodeList = ({ codes }: { codes: string[] }) => (
   <div className="recovery-codes">
     <ol className="recovery-codes-grid" data-testid="recovery-codes">
@@ -78,13 +78,15 @@ const RecoveryCodesModal = ({ codes, onClose }: { codes: string[]; onClose: () =
   );
 };
 
-// Codes are only ever shown once, right after they are issued. Rendered in its own root
-// so callers can show it from a request callback, with the same theme as the auth modals.
+/**
+ * Codes are only ever shown once, right after they are issued. Rendered in its own root
+ * so callers can show it from a request callback, with the same theme as the auth modals.
+ */
 export const showRecoveryCodes = (codes?: string[]) => {
   if (!codes?.length) return;
   const host = document.body.appendChild(document.createElement("div")),
     root = createRoot(host),
-    // Unmount after the close animation
+    /** Unmount after the close animation */
     onClose = () =>
       setTimeout(() => {
         root.unmount();

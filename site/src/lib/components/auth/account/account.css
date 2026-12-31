@@ -14,10 +14,39 @@
   border-inline-end: var(--imm-line-width) var(--imm-border-style) var(--imm-line) !important;
 }
 
+/* Text color on a tint of the theme's accent, readable in light and dark themes */
+.account-nav.ant-menu .ant-menu-item-selected,
+.account-nav.ant-menu .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: var(--imm-text);
+}
+
+.account-nav.ant-menu .ant-menu-item-selected {
+  isolation: isolate;
+  font-weight: 600;
+  background: transparent;
+}
+
+.account-nav.ant-menu .ant-menu-item-selected::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background: var(--imm-accent);
+  border-radius: inherit;
+  opacity: 0.25;
+}
+
 .account-panel {
   flex: 1;
   min-width: 0;
   padding: 8px 8px 8px 28px;
+}
+
+.account-sub-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
 }
 
 .account-panel-header {
@@ -47,6 +76,91 @@
   background: var(--imm-surface-sunken);
 }
 
+.account-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.list-boxes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.list-box {
+  height: 240px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+  border: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+  border-radius: var(--imm-radius);
+  background: var(--imm-surface-sunken);
+}
+
+.list-box-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px;
+  cursor: pointer;
+  border-bottom: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+}
+
+.list-box-row.selected {
+  background: var(--imm-navy);
+  outline: 1px solid var(--imm-line-strong);
+}
+
+.list-box-empty {
+  padding: 6px 10px;
+  opacity: 0.6;
+}
+
+.list-box-note {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+.list-box-buttons,
+.list-box-reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.list-box-wide {
+  grid-column: 1 / -1;
+}
+
+.member-access-list {
+  margin-bottom: 12px !important;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.member-access-list li {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+}
+
+.add-picker {
+  display: flex;
+  gap: 8px;
+}
+
+.add-picker-select {
+  min-width: 180px;
+}
+
 @media (max-width: 640px) {
   .account-layout {
     flex-direction: column;
@@ -61,5 +175,219 @@
 
   .account-panel {
     padding: 16px 0 0;
+  }
+}
+
+.row-between {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.account-search {
+  max-width: 240px;
+}
+
+.account-table-current > td {
+  background: var(--imm-navy) !important;
+}
+
+.account-table .ant-table-tbody > tr > td.account-tree-cell {
+  position: relative;
+  padding-left: calc(var(--indent) + 8px) !important;
+  background-clip: padding-box;
+  border-bottom-color: transparent;
+}
+
+.account-table .ant-table-tbody > tr > td.account-tree-cell::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 var(--indent);
+  z-index: -1;
+  background: inherit;
+}
+
+.account-table .ant-table-tbody > tr > td.account-tree-cell::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: var(--indent);
+  border-bottom: var(--imm-line-width) var(--imm-border-style) var(--imm-line);
+}
+
+.account-tree-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  margin-left: 8px;
+  pointer-events: none;
+}
+
+.account-tree-line.pipe::before,
+.account-tree-line.tee::before,
+.account-tree-line.elbow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-left: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+}
+
+.account-tree-line.elbow::before {
+  bottom: 50%;
+}
+
+.account-tree-line.tee::after,
+.account-tree-line.elbow::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  border-top: var(--imm-line-width) var(--imm-border-style) var(--imm-line-strong);
+}
+
+.account-current-tag {
+  margin-left: 8px;
+}
+
+.account-row-actions {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.team-group-name {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin: 18px 0 4px;
+  padding: 6px 12px;
+  border-radius: var(--imm-radius);
+  background: color-mix(in srgb, var(--imm-info) 28%, transparent);
+  border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-info);
+  font-weight: 600;
+}
+
+.team-group-note {
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.65;
+}
+
+.team-you {
+  margin: 0 6px;
+  font-size: 11px;
+  color: var(--imm-highlight);
+}
+
+.access-editing {
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  margin-bottom: 14px;
+  padding: 8px 12px;
+  border-radius: var(--imm-radius);
+  background: color-mix(in srgb, var(--imm-info) 28%, transparent);
+  border-left: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-info);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.access-editing-name {
+  white-space: nowrap;
+}
+
+.team-split {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.team-tree {
+  height: auto;
+  min-height: 160px;
+  max-height: 320px;
+}
+
+.team-member {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.team-members .ant-list-item-action {
+  margin-inline-start: 12px;
+}
+
+.team-split .ant-form-inline {
+  flex-wrap: nowrap;
+  margin-top: 12px;
+}
+
+.team-split .ant-form-inline .ant-form-item {
+  flex: 1;
+  min-width: 0;
+  max-width: 280px;
+}
+
+.team-from {
+  margin-left: auto;
+  opacity: 0.8;
+}
+
+@media (max-width: 860px) {
+  .team-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-tree {
+    min-height: 0;
+  }
+}
+
+.team-members,
+.account-table .ant-table-body {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.member-access-list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.admin-changes {
+  margin-bottom: 24px;
+}
+
+.admin-change {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.appeal-form {
+  margin-top: 12px;
+}
+
+/* The table scrolls sideways on phones, so nested names get room there */
+@media (max-width: 640px) {
+  .account-table .ant-table-content > table,
+  .account-table .ant-table-header > table,
+  .account-table .ant-table-body > table {
+    min-width: 560px;
   }
 }

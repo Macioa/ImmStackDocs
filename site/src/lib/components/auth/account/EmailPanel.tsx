@@ -18,7 +18,7 @@ import { requestCurrentUser } from "../../../requests/User";
 import { confirmEmailChange, requestEmailChange } from "../../../requests/Account";
 import { PanelHeader, attempt, type PanelProps } from "./panel";
 
-// Every account has an email. With require_2fa on the server, a new one is verified first.
+/** Every account has an email. With require_2fa on the server, a new one is verified first. */
 export const EmailPanel: React.FC<PanelProps> = ({ email, security }) => {
   const dispatch = useDispatch<Dispatch>(),
     [form] = Form.useForm(),
