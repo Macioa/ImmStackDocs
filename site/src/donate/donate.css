@@ -1,0 +1,37 @@
+/* Brand-ringed pill in the hero, under the beta line. The evolution stage leaves room for its height
+   (1.75rem) and the hero gap in the space subtracted in evolution.css. */
+.donate {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.4rem;
+  box-sizing: border-box;
+  height: 1.75rem;
+  padding: 0 0.9rem;
+  border: var(--imm-line-width) var(--imm-border-style) transparent;
+  border-radius: 999px;
+  background:
+    linear-gradient(var(--imm-page-bg), var(--imm-page-bg)) padding-box,
+    var(--imm-brand) border-box;
+  color: var(--imm-text-strong);
+  font-family: var(--imm-font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow var(--imm-ease);
+}
+
+.donate .anticon {
+  color: var(--imm-orange);
+}
+
+.donate:hover {
+  box-shadow: var(--imm-glow);
+}
+
+.donate:focus-visible {
+  outline: calc(var(--imm-line-width) * 2) var(--imm-border-style) var(--imm-cyan);
+  outline-offset: 2px;
+}
