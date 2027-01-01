@@ -1,7 +1,7 @@
 {
   "name": "immutable-stack-site",
   "private": true,
-  "version": "1.0.1-beta-alpha.2",
+  "version": "1.0.1-beta-alpha.4",
   "type": "module",
   "scripts": {
     "dev": "vite",
