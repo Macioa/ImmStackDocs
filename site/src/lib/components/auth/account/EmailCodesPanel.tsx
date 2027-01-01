@@ -29,12 +29,24 @@ export const EmailCodesPanel: React.FC<PanelProps> = ({ email, security, setSecu
         message.success("Email codes turned on");
       });
 
-  // require_2fa on the server: email codes are on for every account and cannot be turned off
-  if (security?.required_by_server)
+  if (security?.email_codes_allowed === false)
     return (
       <PanelHeader title="Email codes">
-        <Tag color="green">On</Tag> Required by this server for every account. A code is sent to{" "}
-        {email} when you sign in with a password; you can use an authenticator app instead.
+        <Tag>Off</Tag> Emailed codes are turned off for your account. Use an authenticator app or a
+        passkey instead.
+      </PanelHeader>
+    );
+
+  /** require_2fa on the server or an account: email codes are on and cannot be turned off */
+  if (security?.required_by_server || security?.required_by_account)
+    return (
+      <PanelHeader title="Email codes">
+        <Tag color="green">On</Tag>{" "}
+        {security?.required_by_server
+          ? "Required by this server for every account."
+          : "Required by your account."}{" "}
+        A code is sent to {email} when you sign in with a password; you can use an authenticator app
+        instead.
       </PanelHeader>
     );
 

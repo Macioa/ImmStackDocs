@@ -1,6 +1,6 @@
 /**
  * The site's root component: the Immutable Stack landing page with the docs flyout, a demo-only
- * account menu and the install panel.
+ * account menu, the install panel and the donate button.
  *
  * @module App
  * @example
@@ -22,6 +22,7 @@ import { lazy, Suspense } from "react";
 import { DocsMenu } from "./docs/DocsMenu";
 import { DocFooter } from "./docs/DocFooter";
 import { Install } from "./install/Install";
+import { Donate } from "./donate/Donate";
 import "./App.css";
 import "./demo/demo.css";
 import { Title } from "./title/Title";
@@ -66,11 +67,12 @@ function App() {
                 />
               </span>
             </a>
-            <p className="subtitle-beta">Beta.<span className="subtitle-alpha">Alpha</span> <span className="coming-soon">(Coming Soon)</span></p>
+            <p className="subtitle-beta">Beta.<span className="subtitle-alpha">Alpha</span> <span className="coming-soon">(Early Access)</span></p>
+            <Donate />
             <p className="tagline">Elixir · Phoenix · React · Redux</p>
           </header>
           <Evolution />
-          <p className="prerelease-warning" role="note">(pre-release)</p>
+          <p className="prerelease-warning" role="note">(early release)</p>
           <Install />
           </Slide>
           <HomePitches />

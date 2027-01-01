@@ -1,5 +1,6 @@
 /**
- * Redux slice for the signed-in user: the user data and the auth token, with their selectors.
+ * Redux slice for the signed-in user as the server reports it, with its selectors. It holds no token
+ * and no account of its own: the current account is the one /users/settings says the session is in.
  *
  * @module state/User
  * @example
@@ -17,6 +18,12 @@ type Account = {
   name: string | null;
   parent_account_id: string | null;
   owner_id: string | null;
+  depth: number;
+  /** The signed-in user's role: their own, or the nearest one inherited from above */
+  role: "owner" | "member";
+  /** The signed-in user holds account_admin here */
+  admin: boolean;
+  inherited: boolean;
   master_account: Account | null;
   parent_accounts: Account[] | null;
   access_tags: Record<string, any>[] | null;
@@ -32,6 +39,10 @@ type User = {
   confirmed_at: string | null;
   access_tags: Record<string, any>[] | null;
   accounts: Account[] | null;
+  /** The account the session's access token is signed for, as /users/settings reports it */
+  current_account_id?: string | null;
+  /** subtree: reads reach the accounts under the current one */
+  account_scope?: "self" | "subtree" | null;
   inserted_at: string | null;
   updated_at: string | null;
 };
@@ -40,12 +51,13 @@ type User = {
 // ** IMMUTABLE User APPSTATE 5f91e83a-2224-4eef-a1f2-cdc4f5863fba **
 interface UserStoreState {
   userdata: User | null;
-  token: string | null;
 }
 // ** IMMUTABLE User APPSTATE 5f91e83a-2224-4eef-a1f2-cdc4f5863fba **
 
 // ** IMMUTABLE User INITIAL_APPSTATE e3c55e4a-8283-4d3a-a29e-8510132f832a **
-const initialUserStoreStateState: UserStoreState = { userdata: null, token: null };
+const initialUserStoreStateState: UserStoreState = {
+  userdata: null,
+};
 // ** IMMUTABLE User INITIAL_APPSTATE e3c55e4a-8283-4d3a-a29e-8510132f832a **
 
 const userSlice = createSlice({
@@ -57,11 +69,6 @@ const userSlice = createSlice({
       state.userdata = action.payload;
     },
     // ** IMMUTABLE User REDUCER f65d0bf8-fd5f-434c-bbeb-0d897d641d45 **
-    // ** IMMUTABLE User REDUCER 3aa3731c-649f-46e1-b028-e56a96715e27 **
-    setToken(state: UserStoreState, action: PayloadAction<string>) {
-      state.token = action.payload;
-    },
-    // ** IMMUTABLE User REDUCER 3aa3731c-649f-46e1-b028-e56a96715e27 **
   },
 });
 const UserReducer = userSlice.reducer;
@@ -70,9 +77,21 @@ const UserReducer = userSlice.reducer;
 const selectUserdata = (state: GenericAppState) => state.UserStore.userdata;
 // ** IMMUTABLE User SELECTOR 1311feef-8b6f-4a8d-87e7-3090e82916da **
 
-// ** IMMUTABLE User SELECTOR 5e973f17-d954-47aa-8eb3-3f93a82b557b **
-const selectToken = (state: GenericAppState) => state.UserStore.token;
-// ** IMMUTABLE User SELECTOR 5e973f17-d954-47aa-8eb3-3f93a82b557b **
+const noAccounts: Account[] = [];
+const selectAccounts = (state: GenericAppState): Account[] =>
+  state.UserStore.userdata?.accounts || noAccounts;
+const selectIncludeSubAccounts = (state: GenericAppState) =>
+  state.UserStore.userdata?.account_scope === "subtree";
+/** The server's current account: the store keeps a copy of what /users/settings reports, nothing more */
+const selectCurrentAccount = (state: GenericAppState) =>
+  selectAccounts(state).find(({ id }) => id === state.UserStore.userdata?.current_account_id) ||
+  null;
+
+/** Ids of every listed account beneath the given one */
+const descendantIds = (accounts: Account[], parent: string): string[] =>
+  accounts
+    .filter(({ id, parent_account_id }) => !!id && parent_account_id === parent)
+    .flatMap(({ id }) => [id as string, ...descendantIds(accounts, id as string)]);
 
 // ** IMMUTABLE User GENERIC_APPSTATE 6a5d9da8-b06b-4d18-8da6-d2e26d40887c **
 interface GenericAppState {
@@ -81,8 +100,9 @@ interface GenericAppState {
 }
 // ** IMMUTABLE User GENERIC_APPSTATE 6a5d9da8-b06b-4d18-8da6-d2e26d40887c **
 
-const { setUserdata, setToken } = userSlice.actions;
-export { setUserdata, setToken };
+const { setUserdata } = userSlice.actions;
+export { setUserdata };
+export { selectAccounts, selectCurrentAccount, selectIncludeSubAccounts, descendantIds };
 export type { User, Account, UserStoreState, GenericAppState };
-export { initialUserStoreStateState, UserReducer, selectUserdata, selectToken };
+export { initialUserStoreStateState, UserReducer, selectUserdata };
 export default userSlice;

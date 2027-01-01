@@ -1,6 +1,8 @@
 /**
- * The signed-in user's account modal: a menu of panels for the overview, email, password,
- * two-factor, passkeys, recovery codes, sessions, connected accounts and invitations.
+ * The signed-in user's profile modal: a menu of panels for the overview, email, password,
+ * two-factor, passkeys, recovery codes, sessions and connected accounts, notices of what admins
+ * changed, an Account group with the accounts and sub-accounts, team and access, and invitations.
+ * Access and the log only show to an admin of the current account.
  *
  * @module components/auth/account/AccountModal
  * @example
@@ -13,13 +15,19 @@ import React, { useEffect, useState } from "react";
 import { ConfigProvider, Menu, Modal, message, type MenuProps } from "antd";
 import {
   ApiOutlined,
+  ApartmentOutlined,
+  CreditCardOutlined,
+  FileSearchOutlined,
+  BellOutlined,
+  KeyOutlined,
   MailOutlined,
   SafetyOutlined,
+  TeamOutlined,
   UserAddOutlined,
   UserOutlined,
 } from "@ant-design/icons";
 import { useSelector } from "react-redux";
-import { selectUserdata } from "../../../state/User";
+import { selectCurrentAccount, selectUserdata } from "../../../state/User";
 import { getSecurity, type Security } from "../../../requests/Account";
 import { authTheme } from "../AuthModal";
 import { useThemeName } from "../../ThemeSelect";
@@ -33,12 +41,21 @@ import { EmailCodesPanel } from "./EmailCodesPanel";
 import { PasskeysPanel } from "./PasskeysPanel";
 import { RecoveryCodesPanel } from "./RecoveryCodesPanel";
 import { SessionsPanel } from "./SessionsPanel";
+import { AccountsPanel } from "./AccountsPanel";
+import { TeamPanel } from "./TeamPanel";
+import { AccessPanel } from "./AccessPanel";
+import { BillingPanel } from "../../billing/BillingPanel";
+import { AccountSecurityPanel } from "./AccountSecurityPanel";
 import { InvitationsPanel } from "./InvitationsPanel";
+import { NoticesPanel } from "./NoticesPanel";
+import { AccountLogPanel } from "./AccountLogPanel";
 import type { PanelProps } from "./panel";
 import "./account.css";
 
 type Section =
   | "overview"
+  | "notices"
+  | "account-log"
   | "email"
   | "connected-accounts"
   | "password"
@@ -48,11 +65,17 @@ type Section =
   | "passkeys"
   | "recovery-codes"
   | "sessions"
+  | "accounts"
+  | "team"
+  | "access"
+  | "account-security"
+  | "billing"
   | "invitations";
 
-// Groups expand in the left navigation; each leaf key opens one panel.
-const navigation: MenuProps["items"] = [
+/** Groups expand in the left navigation; each leaf key opens one panel. Access, Security settings and the log are for admins. */
+const navigation = (isAdmin: boolean, paysHere: boolean): NonNullable<MenuProps["items"]> => [
   { key: "overview", icon: <UserOutlined />, label: "Overview" },
+  { key: "notices", icon: <BellOutlined />, label: "Notices" },
   { key: "email", icon: <MailOutlined />, label: "Email" },
   {
     key: "connected-accounts",
@@ -74,6 +97,27 @@ const navigation: MenuProps["items"] = [
     ],
   },
   {
+    key: "account",
+    icon: <ApartmentOutlined />,
+    label: "Account",
+    children: [
+      { key: "accounts", label: "Accounts" },
+      { key: "team", icon: <TeamOutlined />, label: "Team" },
+      ...(paysHere ? [{ key: "billing", icon: <CreditCardOutlined />, label: "Billing" }] : []),
+      ...(isAdmin
+        ? [
+            { key: "access", icon: <KeyOutlined />, label: "Access" },
+            {
+              key: "account-security",
+              icon: <SafetyOutlined />,
+              label: "Security settings",
+            },
+            { key: "account-log", icon: <FileSearchOutlined />, label: "Log and appeals" },
+          ]
+        : []),
+    ],
+  },
+  {
     key: "people",
     icon: <UserAddOutlined />,
     label: "Invitations",
@@ -81,8 +125,12 @@ const navigation: MenuProps["items"] = [
   },
 ];
 
+/** Panels only an account admin sees; anyone else lands on Team. */
+const adminOnly: Section[] = ["access", "account-security", "account-log"];
+
 const panels: Record<Section, React.FC<PanelProps>> = {
   overview: OverviewPanel,
+  notices: NoticesPanel,
   email: EmailPanel,
   "connected-accounts": ConnectedAccountsPanel,
   password: PasswordPanel,
@@ -92,10 +140,16 @@ const panels: Record<Section, React.FC<PanelProps>> = {
   passkeys: PasskeysPanel,
   "recovery-codes": RecoveryCodesPanel,
   sessions: SessionsPanel,
+  accounts: AccountsPanel,
+  team: TeamPanel,
+  access: AccessPanel,
+  billing: BillingPanel,
+  "account-security": AccountSecurityPanel,
+  "account-log": AccountLogPanel,
   invitations: InvitationsPanel,
 };
 
-interface AccountModalProps {
+export interface AccountModalProps {
   visible: boolean;
   onCancel: () => void;
 }
@@ -103,13 +157,26 @@ interface AccountModalProps {
 export const AccountModal: React.FC<AccountModalProps> = ({ visible, onCancel }) => {
   const themeName = useThemeName(),
     userdata = useSelector(selectUserdata),
-    [section, setSection] = useState<Section>("overview"),
+    isAdmin = !!useSelector(selectCurrentAccount)?.admin,
+    hasAccount = !!useSelector(selectCurrentAccount),
+    paysHere = isAdmin || !hasAccount,
+    [chosen, setSection] = useState<Section>(
+      () => (sessionStorage.getItem("immutable_profile_section") as Section | null) || "overview",
+    ),
+    section =
+      (adminOnly.includes(chosen) && !isAdmin) || (chosen === "billing" && !paysHere)
+        ? "team"
+        : chosen,
     [security, setSecurity] = useState<Security | null>(null),
     refresh = () =>
       getSecurity()
         .then(setSecurity)
         .catch((e) => message.error(e.message)),
     Panel = panels[section];
+
+  useEffect(function openAskedSectionOnce() {
+    sessionStorage.removeItem("immutable_profile_section");
+  }, []);
 
   useEffect(() => {
     if (visible) refresh();
@@ -118,7 +185,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({ visible, onCancel })
   return (
     <ConfigProvider theme={authTheme(themeName)}>
       <Modal
-        title={<span className="auth-modal-title">Account</span>}
+        title={<span className="auth-modal-title">Profile</span>}
         open={visible}
         onCancel={onCancel}
         footer={null}
@@ -131,9 +198,9 @@ export const AccountModal: React.FC<AccountModalProps> = ({ visible, onCancel })
           <Menu
             className="account-nav"
             mode="inline"
-            items={navigation}
+            items={navigation(isAdmin, paysHere)}
             selectedKeys={[section]}
-            defaultOpenKeys={["security"]}
+            defaultOpenKeys={["security", "account"]}
             onClick={({ key }) => setSection(key as Section)}
           />
           <section className="account-panel" data-testid={`account-panel-${section}`}>

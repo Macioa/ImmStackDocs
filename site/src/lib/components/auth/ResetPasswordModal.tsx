@@ -14,13 +14,13 @@ import { LockOutlined } from "@ant-design/icons";
 import { resetPassword } from "../../requests/Account";
 import { AuthModal } from "./AuthModal";
 
-interface ResetPasswordModalProps {
+export interface ResetPasswordModalProps {
   token: string | null;
   onDone: () => void;
   onCancel: () => void;
 }
 
-// Opened by the ?reset=<token> link in the reset email.
+/** Opened by the ?reset=<token> link in the reset email. */
 export const ResetPasswordModal: React.FC<ResetPasswordModalProps> = ({
   token,
   onDone,

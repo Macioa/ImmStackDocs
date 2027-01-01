@@ -2,8 +2,8 @@
 .evolution {
   flex: none;
   align-self: center;
-  width: min(100vw, 100vh - 25.5rem, 860px);
-  width: min(100vw, 100svh - 25.5rem, 860px);
+  width: min(100vw, 100vh - 29rem, 860px);
+  width: min(100vw, 100svh - 29rem, 860px);
   aspect-ratio: 1;
   cursor: pointer;
   touch-action: pan-y;
@@ -37,6 +37,6 @@
 
 @media (max-height: 500px) and (orientation: landscape) {
   .evolution {
-    width: min(100vw, 100svh - 11.5rem);
+    width: min(100vw, 100svh - 15rem);
   }
 }

@@ -15,7 +15,7 @@ import { PanelHeader, attempt, type PanelProps } from "./panel";
 
 type PasswordForm = { current_password?: string; password: string; password_confirmation: string };
 
-// Passkey-only accounts have no password yet, so they set one without the current password.
+/** Passkey-only accounts have no password yet, so they set one without the current password. */
 export const PasswordPanel: React.FC<PanelProps> = ({ email, security, refresh }) => {
   const [form] = Form.useForm<PasswordForm>(),
     hasPassword = !!security?.has_password,

@@ -1,0 +1,205 @@
+/* New Year's: midnight sky, champagne gold, magenta and cyan fireworks. Docs site only; the site's default. */
+:root[data-theme="new_years"] {
+  --imm-cyan: #ffcf5c;
+  --imm-purple: #ff5fa8;
+  --imm-orange: #4cc9f0;
+  --imm-ink: #0a0a1f;
+  --imm-navy: #16163a;
+  --imm-navy-2: #10102c;
+  --imm-text: #eceaf8;
+  --imm-text-strong: #ffffff;
+  --imm-muted: rgba(236, 234, 248, 0.65);
+  --imm-danger: #ff7b7b;
+  --imm-success: #5fe3a1;
+  --imm-warn: #ffb347;
+  --imm-info: #8ab8ff;
+  --imm-highlight: #ffe39a;
+  --imm-on-accent: #0a0a1f;
+  --imm-line: rgba(255, 207, 92, 0.28);
+  --imm-line-strong: rgba(255, 207, 92, 0.6);
+  --imm-surface-sunken: rgba(4, 4, 18, 0.6);
+  --imm-page-bg: #0a0a1f;
+  --imm-glow-sm: 0 0 10px rgba(255, 207, 92, 0.35);
+  --imm-glow: 0 0 18px rgba(255, 95, 168, 0.28), 0 0 36px rgba(76, 201, 240, 0.18);
+  --imm-glow-hot: 0 0 16px rgba(255, 207, 92, 0.55);
+  --imm-blur: none;
+  --imm-radius-sm: 8px;
+  --imm-radius: 12px;
+  --imm-radius-lg: 16px;
+  --imm-border-width: 2px;
+  --imm-border-style: solid;
+  --imm-line-width: 1px;
+  --imm-font-display: Georgia, "Times New Roman", serif;
+  --imm-font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --imm-rive-filter: sepia(0.5) saturate(1.6);
+  --imm-color-scheme: dark;
+
+  /* One firework, as a mask: two rings of sparks and an outer ring of dots */
+  --ny-burst: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='100' cy='100' r='36' stroke-width='26' pathLength='16' stroke-dasharray='.12 .88'/%3E%3Ccircle cx='100' cy='100' r='70' stroke-width='28' pathLength='32' stroke-dasharray='.1 .9'/%3E%3Ccircle cx='100' cy='100' r='93' stroke-width='4' stroke-linecap='round' pathLength='32' stroke-dasharray='.01 .99'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Stars only, so the fixed layers behind the body show through */
+:root[data-theme="new_years"] body {
+  background:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.28) 0 1px, transparent 1.6px) 0 0 / 130px 130px,
+    radial-gradient(circle at 70% 60%, rgba(255, 227, 154, 0.22) 0 1px, transparent 1.6px) 0 0 / 210px 210px;
+}
+
+/* Fireworks: three fixed layers behind the content. At rest (reduced motion) each is a faint still burst. */
+:root[data-theme="new_years"]::before,
+:root[data-theme="new_years"]::after,
+:root[data-theme="new_years"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  width: clamp(220px, 34vmin, 420px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  opacity: 0.22;
+  background: radial-gradient(circle, #ffffff 8%, var(--ny-color) 45%);
+  -webkit-mask: var(--ny-burst) center / contain no-repeat;
+  mask: var(--ny-burst) center / contain no-repeat;
+  translate: var(--ny-1);
+}
+
+:root[data-theme="new_years"]::before {
+  --ny-color: var(--imm-cyan);
+  --ny-1: 4vw 8vh;
+  --ny-2: 62vw 42vh;
+  --ny-3: 30vw 2vh;
+  --ny-time: 5s;
+}
+
+:root[data-theme="new_years"]::after {
+  --ny-color: var(--imm-purple);
+  --ny-1: 70vw 4vh;
+  --ny-2: 8vw 48vh;
+  --ny-3: 46vw 30vh;
+  --ny-time: 6.5s;
+}
+
+:root[data-theme="new_years"] body::after {
+  --ny-color: var(--imm-orange);
+  --ny-1: 38vw 55vh;
+  --ny-2: 76vw 22vh;
+  --ny-3: 2vw 28vh;
+  --ny-time: 8s;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="new_years"]::before,
+  :root[data-theme="new_years"]::after,
+  :root[data-theme="new_years"] body::after {
+    animation:
+      ny-burst var(--ny-time) ease-out infinite,
+      ny-move calc(var(--ny-time) * 3) step-end infinite;
+  }
+}
+
+/* Only opacity, scale and translate change, so the page never repaints */
+@keyframes ny-burst {
+  0% {
+    opacity: 0;
+    scale: 0.05;
+  }
+  6% {
+    opacity: 0.55;
+  }
+  45% {
+    opacity: 0.4;
+    scale: 1;
+  }
+  75%,
+  100% {
+    opacity: 0;
+    scale: 1.08;
+  }
+}
+
+/* The next burst goes off somewhere else */
+@keyframes ny-move {
+  0% {
+    translate: var(--ny-1);
+  }
+  33.333% {
+    translate: var(--ny-2);
+  }
+  66.667% {
+    translate: var(--ny-3);
+  }
+}
+
+/* Sparklers behind the logo: two uneven spark layers turning opposite ways. ::before replaces the logo's usual glow. */
+:root[data-theme="new_years"] .logo-overlay-container {
+  --ny-sparks: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23000'%3E%3Ccircle cx='100' cy='100' r='40' stroke-width='50' pathLength='100' stroke-dasharray='.5 2.1 .4 3.3 .6 1.7 .4 2.6'/%3E%3Ccircle cx='100' cy='100' r='70' stroke-width='22' pathLength='100' stroke-dasharray='.3 3.4 .25 2.2 .3 4.7 .25 1.9'/%3E%3Ccircle cx='100' cy='100' r='84' stroke-width='14' pathLength='100' stroke-dasharray='.2 5.3 .25 3.1 .2 7.2'/%3E%3Ccircle cx='100' cy='100' r='94' stroke-width='3' stroke-linecap='round' pathLength='100' stroke-dasharray='.01 4.3 .01 6.9 .01 2.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-theme="new_years"] .logo-overlay-container::before,
+:root[data-theme="new_years"] .logo-overlay-container::after {
+  content: "";
+  position: absolute;
+  inset: -32%;
+  z-index: -1;
+  border-radius: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background: radial-gradient(circle closest-side, transparent 25%, #ffffff 50%, var(--imm-highlight) 70%, var(--imm-cyan) 100%);
+  -webkit-mask: var(--ny-sparks) center / contain no-repeat;
+  mask: var(--ny-sparks) center / contain no-repeat;
+}
+
+:root[data-theme="new_years"] .logo-overlay-container::after {
+  inset: -20%;
+  rotate: 47deg;
+}
+
+/* Keeps the title in front of the sparks */
+:root[data-theme="new_years"] .title-fx {
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme="new_years"] .logo-overlay-container::before {
+    animation:
+      ny-turn 14s linear infinite,
+      ny-fizz 1.1s linear infinite;
+  }
+
+  :root[data-theme="new_years"] .logo-overlay-container::after {
+    animation:
+      ny-turn 9s linear infinite reverse,
+      ny-fizz 0.8s linear -0.3s infinite;
+  }
+}
+
+@keyframes ny-turn {
+  from {
+    rotate: 0deg;
+  }
+  to {
+    rotate: 360deg;
+  }
+}
+
+/* A soft crackle, never fully dark, so it does not strobe */
+@keyframes ny-fizz {
+  0%,
+  100% {
+    opacity: 0.85;
+    scale: 1;
+  }
+  30% {
+    opacity: 0.55;
+    scale: 0.93;
+  }
+  55% {
+    opacity: 0.95;
+    scale: 1.05;
+  }
+  80% {
+    opacity: 0.65;
+    scale: 0.97;
+  }
+}

@@ -21,15 +21,17 @@ import { showRecoveryCodes } from "./RecoveryCodes";
 import { selectUserdata } from "../../state/User";
 import { OAuthButtons } from "./OAuthButtons";
 import { AuthModal } from "./AuthModal";
+import { sentenceOf } from "./account/accountErrors";
+import { withInvite } from "./invite";
 import { TwoFactorForm } from "./login/TwoFactorForm";
 import type { TwoFactorChallenge } from "../../requests/Account";
 
-interface RegisterModalProps {
+export interface RegisterModalProps {
   visible: boolean;
   onCancel: () => void;
 }
 
-// Field errors go on the form; anything else becomes one message
+/** Field errors go on the form; anything else becomes one message */
 const fieldsOf = (errors: Record<string, string | string[]>) =>
   Object.keys(errors).map((field) => ({
     name: field,
@@ -59,7 +61,7 @@ const showRegisterError = (error: any, form: ReturnType<typeof Form.useForm>[0])
     case !!data?.errors:
       return void message.error("Registration failed. Please check your input.");
     case !!(data?.error || data?.message):
-      return void message.error(data.error || data.message);
+      return void message.error(sentenceOf(data.error || data.message));
     default:
       return void message.error(statusMessage(error));
   }
@@ -69,13 +71,13 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
   const dispatch = useDispatch<Dispatch>(),
     [form] = Form.useForm(),
     [loading, setLoading] = useState(false),
-    // require_2fa: the new account's email is verified before it is signed in
+    /** require_2fa: the new account's email is verified before it is signed in */
     [pending, setPending] = useState<TwoFactorChallenge | null>(null),
     userdata = useSelector(selectUserdata),
-    // Passkey sign-up needs only the email field, no password.
+    /** Passkey sign-up needs only the email field, no password. */
     passkeySignup = (email: string) =>
-      registerPasskey(email, dispatch, new URLSearchParams(window.location.search).get("invite")),
-    // The first account on a fresh instance needs the operator's setup code.
+      withInvite((token) => registerPasskey(email, dispatch, token)),
+    /** The first account on a fresh instance needs the operator's setup code. */
     withSetupCode = (email: string) => (error: Error) => {
       const code =
         error.message === "setup_authorization_required" && window.prompt("Operator setup code");
@@ -100,9 +102,8 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
     }) => {
       setLoading(true);
       try {
-        const res = await registerUser(
-            { email: values.email, password: values.password },
-            dispatch,
+        const res = await withInvite((token) =>
+            registerUser({ email: values.email, password: values.password }, dispatch, token),
           ),
           challenge = (res as { two_factor?: TwoFactorChallenge }).two_factor;
         setLoading(false);
@@ -121,10 +122,12 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
     handleOAuthLogin = (provider: string) =>
       initiateOAuth(provider, window.location.origin + window.location.pathname);
 
-  // Close once a user is signed in, e.g. after OAuth completes in the popup
-  useEffect(() => {
-    if (visible && userdata?.id) onCancel();
-  }, [visible, userdata?.id, onCancel]);
+  useEffect(
+    function closeOnceSignedIn() {
+      if (visible && userdata?.id) onCancel();
+    },
+    [visible, userdata?.id, onCancel],
+  );
 
   return (
     <AuthModal
@@ -147,7 +150,11 @@ export const RegisterModal: React.FC<RegisterModalProps> = ({ visible, onCancel 
         <Form
           form={form}
           // DEMO ONLY: fields are locked to sample values
-          initialValues={{ email: "demo@immutablestack.dev", password: "demo-password-123", password_confirmation: "demo-password-123" }}
+          initialValues={{
+            email: "new.user@immutablestack.dev",
+            password: "demo-password-123",
+            password_confirmation: "demo-password-123",
+          }}
           name="register"
           onFinish={handleEmailRegister}
           layout="vertical"

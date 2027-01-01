@@ -10,27 +10,27 @@
  * ```
  */
 export const THEMES = {
-  "christmas": {
-    "label": "Christmas",
-    "dark": true,
-    "bg": "#0b2418",
-    "surface": "#12361f",
-    "surface2": "#0f2d1a",
-    "sunken": "rgba(5, 20, 12, 0.55)",
-    "text": "#f6f1e7",
-    "strong": "#ffffff",
-    "muted": "rgba(246, 241, 231, 0.65)",
-    "accent": "#e63946",
-    "accent2": "#f4c542",
-    "accent3": "#2a9d5c",
-    "success": "#7bd88f",
-    "danger": "#ff6b6b",
-    "warn": "#f4c542",
-    "info": "#9fd3ff",
-    "highlight": "#f4c542",
-    "onAccent": "#ffffff",
-    "line": "rgba(244, 197, 66, 0.3)",
-    "lineStrong": "rgba(244, 197, 66, 0.6)"
+  new_years: {
+    label: "New Year's",
+    dark: true,
+    bg: "#0a0a1f",
+    surface: "#16163a",
+    surface2: "#10102c",
+    sunken: "rgba(4, 4, 18, 0.6)",
+    text: "#eceaf8",
+    strong: "#ffffff",
+    muted: "rgba(236, 234, 248, 0.65)",
+    accent: "#ffcf5c",
+    accent2: "#ff5fa8",
+    accent3: "#4cc9f0",
+    success: "#5fe3a1",
+    danger: "#ff7b7b",
+    warn: "#ffb347",
+    info: "#8ab8ff",
+    highlight: "#ffe39a",
+    onAccent: "#0a0a1f",
+    line: "rgba(255, 207, 92, 0.28)",
+    lineStrong: "rgba(255, 207, 92, 0.6)",
   },
   default: {
     label: "Immutable Neon",
@@ -186,14 +186,37 @@ export const THEMES = {
     line: "rgba(176, 150, 130, 0.25)",
     lineStrong: "rgba(176, 150, 130, 0.45)",
   },
+  "christmas": {
+    "label": "Christmas",
+    "dark": true,
+    "bg": "#0b2418",
+    "surface": "#12361f",
+    "surface2": "#0f2d1a",
+    "sunken": "rgba(5, 20, 12, 0.55)",
+    "text": "#f6f1e7",
+    "strong": "#ffffff",
+    "muted": "rgba(246, 241, 231, 0.65)",
+    "accent": "#e63946",
+    "accent2": "#f4c542",
+    "accent3": "#2a9d5c",
+    "success": "#7bd88f",
+    "danger": "#ff6b6b",
+    "warn": "#f4c542",
+    "info": "#9fd3ff",
+    "highlight": "#f4c542",
+    "onAccent": "#ffffff",
+    "line": "rgba(244, 197, 66, 0.3)",
+    "lineStrong": "rgba(244, 197, 66, 0.6)"
+  },
 } as const;
 
 export type ThemeName = keyof typeof THEMES;
 
 /** The theme a page starts with, and the one mobile uses */
-export const DEFAULT_THEME: ThemeName = "christmas";
+export const DEFAULT_THEME: ThemeName = "new_years";
 
-const STORAGE_KEY = "imm-theme";
+/** Holds only a theme the visitor picked. The older "imm-theme" key also held defaults, so it is not read. */
+const STORAGE_KEY = "imm-theme-picked";
 
 const hasDom = () => typeof document !== "undefined";
 
@@ -208,16 +231,20 @@ export const currentTheme = (): ThemeName => {
 /** The plain colors of a theme, the active one by default */
 export const themeColors = (name: ThemeName = currentTheme()) => THEMES[name];
 
-/** Applies a theme to the page and remembers it */
-export const setTheme = (name: ThemeName) => {
+const applyTheme = (name: ThemeName) => {
   if (!hasDom()) return;
   document.documentElement.dataset.theme = name;
-  localStorage.setItem(STORAGE_KEY, name);
   window.dispatchEvent(new Event("imm-theme"));
 };
 
-/** Applies the remembered theme, or DEFAULT_THEME */
+/** Applies a theme to the page and remembers it */
+export const setTheme = (name: ThemeName) => {
+  if (hasDom()) localStorage.setItem(STORAGE_KEY, name);
+  applyTheme(name);
+};
+
+/** Applies the remembered theme, or DEFAULT_THEME without remembering it, so a new default reaches everyone who never picked */
 export const initTheme = () => {
   const saved = hasDom() ? localStorage.getItem(STORAGE_KEY) : null;
-  setTheme(isTheme(saved) ? saved : DEFAULT_THEME);
+  applyTheme(isTheme(saved) ? saved : DEFAULT_THEME);
 };

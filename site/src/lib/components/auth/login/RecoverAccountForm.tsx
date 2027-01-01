@@ -5,7 +5,7 @@
  * @example
  * ```tsx
  * import { RecoverAccountForm } from "./login/RecoverAccountForm";
- * <RecoverAccountForm onSignedIn={finish} onBack={back} />;
+ * <RecoverAccountForm onSignedIn={finish} onLocked={showLocked} onBack={back} />;
  * ```
  */
 import React from "react";
@@ -14,22 +14,26 @@ import { KeyOutlined } from "@ant-design/icons";
 import { useDispatch } from "react-redux";
 import type { Dispatch } from "redux";
 import { recoverWithCode } from "../../../requests/Passkeys";
+import type { Locked } from "../../../requests/AdminLog";
 import { showRecoveryCodes } from "../RecoveryCodes";
+import { lockedIn } from "./LockedNotice";
 
-interface RecoverAccountFormProps {
+export interface RecoverAccountFormProps {
   onSignedIn: () => void;
+  onLocked: (locked: Locked) => void;
   onForgotPassword: () => void;
   onBack: () => void;
 }
 
-// Lost every passkey and password: a recovery code signs in once, then set things up again in Account.
+/** Lost every passkey and password: a recovery code signs in once, then set things up again in Account. */
 export const RecoverAccountForm: React.FC<RecoverAccountFormProps> = ({
   onSignedIn,
+  onLocked,
   onForgotPassword,
   onBack,
 }) => {
   const dispatch = useDispatch<Dispatch>(),
-    // Codes are lower case letters and digits; take the first if a whole list was pasted
+    /** Codes are lower case letters and digits; take the first if a whole list was pasted */
     normalize = (text: string) =>
       (text.trim().split(/\s+/)[0] || "").replace(/-/g, "").toLowerCase(),
     recover = ({ code }: { code: string }) =>
@@ -39,9 +43,12 @@ export const RecoverAccountForm: React.FC<RecoverAccountFormProps> = ({
           message.success("Signed in. Add a new passkey or password under Account → Security.");
           onSignedIn();
         })
-        .catch((e) =>
-          message.error(e.message === "invalid_code" ? "That code is not valid" : e.message),
-        );
+        .catch((e) => {
+          const locked = lockedIn(e);
+          showRecoveryCodes(e.data?.recovery_codes);
+          if (locked) return onLocked(locked);
+          message.error(e.message === "invalid_code" ? "That code is not valid" : e.message);
+        });
 
   return (
     <>

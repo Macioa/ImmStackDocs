@@ -14,7 +14,7 @@ import { regenerateRecoveryCodes } from "../../../requests/Passkeys";
 import { RecoveryCodeList } from "../RecoveryCodes";
 import { PanelHeader, attempt, type PanelProps } from "./panel";
 
-// Codes are only ever shown once, so a fresh batch is the only way to see codes again.
+/** Codes are only ever shown once, so a fresh batch is the only way to see codes again. */
 export const RecoveryCodesPanel: React.FC<PanelProps> = ({ security, refresh }) => {
   const [codes, setCodes] = useState<string[]>([]),
     regenerate = () =>

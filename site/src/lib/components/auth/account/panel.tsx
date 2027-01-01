@@ -1,6 +1,6 @@
 /**
- * Shared pieces of the account panels: the panel header and attempt, which runs a request and
- * shows its error.
+ * Shared pieces of the account panels: the panel header, when something happened, and attempt,
+ * which runs a request and shows its error.
  *
  * @module components/auth/account/panel
  * @example
@@ -14,7 +14,7 @@ import React from "react";
 import { Typography, message } from "antd";
 import type { Security } from "../../../requests/Account";
 
-// Every account panel shares the security status loaded by the modal.
+/** Every account panel shares the security status loaded by the modal. */
 export type PanelProps = {
   email: string;
   security: Security | null;
@@ -33,7 +33,11 @@ export const PanelHeader: React.FC<{ title: string; children?: React.ReactNode }
   </header>
 );
 
-// Runs a request, reports failures, and passes the result through.
+/** A server timestamp as a local date and time. */
+export const when = (at: string) =>
+  new Date(at).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+/** Runs a request, reports failures, and passes the result through. */
 export const attempt = <T,>(request: Promise<T>) =>
   request.catch((e: Error) => {
     message.error(e.message);
