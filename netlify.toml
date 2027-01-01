@@ -2,3 +2,14 @@
   base = "site"
   command = "npm run build"
   publish = "dist"
+
+# The game runs on its own server, as Netlify has no long-running processes
+[[redirects]]
+  from = "/infinimud"
+  to = "https://infinimud.immutablestack.com/"
+  status = 302
+
+[[redirects]]
+  from = "/infinimud/*"
+  to = "https://infinimud.immutablestack.com/:splat"
+  status = 302
